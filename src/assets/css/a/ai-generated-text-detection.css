@@ -171,7 +171,7 @@
 @keyframes kaigene-rvIn{from{opacity:.001;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes kaigene-ruleDraw{from{transform:scaleX(.04)}to{transform:scaleX(1)}}
 .lg .l-js-on .l-rv{opacity:.001;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,.7,.3,1)}
-.lg .l-js-on .l-rv.seen{opacity:1;transform:none}
+.lg .l-js-on .l-rv.l-seen{opacity:1;transform:none}
 @keyframes kaigene-glowPulse{0%,100%{opacity:.35}50%{opacity:1}}
 .lg .l-spark{animation:kaigene-glowPulse 2.4s ease-in-out infinite}
 .lg .l-wire{stroke-dasharray:6 5;animation:kaigene-dashMove 1.6s linear infinite}
@@ -203,7 +203,7 @@
 @media (max-width:560px){.lg .l-tablewrap{overflow-x:auto}}
 @media (max-width:560px){.lg .l-tablewrap table{min-width:30rem}}
 .lg .l-js-on .l-bar-fill{transform:scaleX(.02);transition:transform .9s cubic-bezier(.2,.7,.3,1)}
-.lg .l-js-on .l-bar-fill.grew{transform:none}
+.lg .l-js-on .l-bar-fill.l-grew{transform:none}
 @media (prefers-reduced-motion:reduce){.lg .l-js-on .l-bar-fill{transform:none !important}}
 .lg .l-opine{display:flex;gap:1.15rem;align-items:center;flex-wrap:wrap;margin:0 0 2.2rem}
 .lg .l-opine img{width:5.4rem;height:5.4rem;border-radius:50%;flex:none;display:block;object-fit:cover;border:2px solid var(--brand);box-shadow:var(--shadow)}

@@ -68,7 +68,7 @@
 .lg .l-steps li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;line-height:1.85}
 .lg .l-steps li::before{content:"";width:18px;height:18px;margin-top:6px;border-radius:5px;border:2px solid var(--good);background:var(--good-soft)}
 .lg .l-note{background:var(--surface);border:1px solid var(--line);border-right:4px solid var(--accent);border-radius:10px;padding:14px 16px;margin:18px 0;font-size:.96rem;max-width:none}
-.lg .l-note.warn{border-right-color:var(--bad)}
+.lg .l-note.l-warn{border-right-color:var(--bad)}
 .lg .l-note p{margin:0}
 .lg .l-note p + p{margin-top:10px}
 .lg .l-cta{margin:44px 0 6px;background:var(--cta-bg);color:var(--cta-fg);border-radius:20px;padding:26px 22px;display:grid;gap:12px}

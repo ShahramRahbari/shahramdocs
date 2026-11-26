@@ -164,7 +164,7 @@
 @keyframes kgoogle-rvIn{from{opacity:.001;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes kgoogle-ruleDraw{from{transform:scaleX(.04)}to{transform:scaleX(1)}}
 .lg .l-js-on .l-rv{opacity:.001;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,.7,.3,1)}
-.lg .l-js-on .l-rv.seen{opacity:1;transform:none}
+.lg .l-js-on .l-rv.l-seen{opacity:1;transform:none}
 @keyframes kgoogle-glowPulse{0%,100%{opacity:.35}50%{opacity:1}}
 .lg .l-spark{animation:kgoogle-glowPulse 2.4s ease-in-out infinite}
 .lg .l-wire{stroke-dasharray:6 5;animation:kgoogle-dashMove 1.6s linear infinite}
