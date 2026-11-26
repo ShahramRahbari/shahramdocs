@@ -1,0 +1,31 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+<link rel="canonical" href="{{ site.url }}{{ canonicalPath or page.url | replace('.html','') }}">
+<meta name="robots" content="{{ robots or 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1' }}">
+<meta name="author" content="{{ site.author.name }}">
+<meta name="theme-color" content="#0E1621" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F6F8FB" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="{{ 'article' if layout == 'layouts/article.njk' else 'website' }}">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:title" content="{{ ogTitle or h1 or title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ site.url }}{{ canonicalPath or page.url | replace('.html','') }}">
+{%- if ogImage %}
+<meta property="og:image" content="{{ site.url }}{{ ogImage }}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+{%- else %}
+<meta name="twitter:card" content="summary">
+{%- endif %}
+<script>(function(r){try{var t=localStorage.getItem('sd-theme');if(t)r.setAttribute('data-theme',t);var f=localStorage.getItem('sd-fs');if(f&&f!=='m')r.setAttribute('data-fs',f)}catch(e){}})(document.documentElement)</script>
+<link rel="preload" href="/assets/fonts/Vazirmatn-FD-NL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/docs.css">
+{%- if extraCss %}
+<link rel="stylesheet" href="{{ extraCss }}">{% endif %}
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">

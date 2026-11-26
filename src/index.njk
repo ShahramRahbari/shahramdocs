@@ -1,0 +1,72 @@
+---
+layout: layouts/base.njk
+permalink: index.html
+title: "تحلیل های مستند سئو | شهرام رهبری"
+description: "تحلیل الگوریتم های گوگل بر پایه پتنت ها، اسناد دادگاه و مستندات رسمی. بدون کلیشه و بدون حدس."
+h1: "تحلیل مستند الگوریتم های گوگل"
+eleventyComputed:
+  schema:
+    "@context": "https://schema.org"
+    "@type": "WebSite"
+    name: "{{ site.name }}"
+    url: "{{ site.url }}/"
+    inLanguage: "fa-IR"
+    publisher: { "@type": "Person", "@id": "{{ site.url }}/about#person", name: "{{ site.author.name }}" }
+---
+{%- from "partials/icons.njk" import socials -%}
+<div class="hero home-hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <h1>تحلیل مستند الگوریتم های گوگل</h1>
+        <p class="lead">هر چیزی که اینجا می خونی از سند اومده: پتنت های گوگل، اسناد پرونده ضدانحصار، مستندات رسمی و اسناد لو رفته. هر جا برداشت خودم یا حرف بقیه اومده، جدا برچسب خورده تا بدونی به کدوم می شه تکیه کرد.</p>
+        <div class="links">{{ socials(site) }}</div>
+      </div>
+      <aside class="me-card" aria-label="نویسنده">
+        <img src="{{ site.author.thumb }}" alt="{{ site.author.name }}" width="88" height="88">
+        <b>{{ site.author.name }}</b>
+        <p>{{ site.author.role }}</p>
+        <a class="btn" href="/about">درباره من</a>
+      </aside>
+    </div>
+  </div>
+</div>
+<div class="statbar"><div class="wrap">{% for s in site.stats %}<div><strong>{{ s.value }}</strong><span>{{ s.label }}</span></div>{% endfor %}</div></div>
+
+<main class="wrap home" id="main">
+  <section id="articles" class="home-sec">
+    <h2>مقاله ها بر اساس موضوع</h2>
+    {%- for t in site.topics %}
+    {%- set list = collections.articles | byTopic(t.id) %}
+    {%- if list.length %}
+    <div class="topic" id="{{ t.id }}" style="--c:var(--{{ t.c }})">
+      <div class="topic-h"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ t.icon | safe }}</svg></span><h3>{{ t.label }}</h3><small>{{ list.length }} مقاله</small></div>
+      <div class="cards2">
+        {%- for a in list %}
+        {%- set u = a.url | replace('.html','') %}
+        <article class="pc">
+          <div class="pc-top"><span class="pc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ t.icon | safe }}</svg></span><span class="chip">{{ t.label }}</span></div>
+          <h4><a href="{{ u }}">{{ a.data.h1 }}</a></h4>
+          <p>{{ a.data.description }}</p>
+          <div class="pc-meta"><span>{{ a.data.dateFa }}</span><span>{{ a.content | readingTime }} دقیقه مطالعه</span>{% if a.data.sources and a.data.sources.length %}<span>{{ a.data.sources.length }} منبع</span>{% endif %}</div>
+          <a class="pc-go" href="{{ u }}" aria-label="خوندن مقاله {{ a.data.h1 }}">خوندن مقاله<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+        </article>
+        {%- endfor %}
+      </div>
+    </div>
+    {%- endif %}
+    {%- endfor %}
+  </section>
+
+  <section class="home-sec">
+    <h2>برچسب ها رو چطور بخونی</h2>
+    <div class="legend">{% for e in site.evidence %}<span class="ev ev-{{ e.id }}">{{ e.label }}</span>{% endfor %}</div>
+    <p class="small">شش برچسب اول نوع سند رو نشون می دن. برداشت یعنی نتیجه ای که خودم از کنار هم گذاشتن سندها گرفتم، و تجربه میدانی یعنی چیزی که تو پروژه ها دیدم و سند مستقیم نداره.</p>
+  </section>
+
+  <aside class="cta" aria-label="عضویت در کانال">
+    <h3>تحلیل بعدی اول تو تلگرام میاد</h3>
+    <p>هر سند و سیستم تازه گوگل رو تو کانال تلگرام با همین روش سندمحور تحلیل می کنم.</p>
+    <div class="btns"><a class="btn btn-tg" href="{{ site.social.telegram }}" target="_blank" rel="noopener">عضویت در کانال تلگرام</a></div>
+  </aside>
+</main>

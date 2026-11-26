@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+{% include "partials/head.njk" %}
+{%- if schema %}
+<script type="application/ld+json">{{ schema | json | safe }}</script>
+{%- endif %}
+</head>
+<body>
+{% include "partials/header.njk" %}
+{{ content | safe }}
+{%- if not footerPosts %}{% set footerPosts = collections.articles | latestExcept(page, []) %}{% endif %}
+{% include "partials/footer.njk" %}
+</body>
+</html>

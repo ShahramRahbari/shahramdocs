@@ -1,0 +1,695 @@
+---
+slug: google-site-quality-core-update
+title: "گوگل کیفیت سایت رو چطور می سنجه؟ راهنمای آپدیت هسته"
+description: "گوگل کیفیت سایت رو با چه سیگنال هایی میسنجه و قبل، حین و بعد از آپدیت هسته چیکار کنیم. بر پایه اسناد دادگاه، پتنت ها و لیک"
+h1: "گوگل کیفیت سایت رو چطور می سنجه؟ راهنمای آپدیت هسته"
+lead: "گوگل کیفیت یه سایت رو چطور می سنجه، اثرش از کجا شروع می شه و وقتی آپدیت هسته میاد دقیقا چی کار کنیم. همه چیز از اسناد دادگاه ضدانحصار، یادداشت های مصاحبه با مهندس های گوگل، اسناد لو رفته، پتنت ها و مستندات رسمی. هر جا حرف از سند اومده، از برداشت جدا شده."
+topic: quality
+date: 2026-11-10
+ogImage: /assets/og/google-site-quality-core-update.png
+extraCss: /assets/css/a/google-site-quality-core-update.css
+legacy: true
+toc:
+  - { id: "ch1", label: "منابع این کتاب و درجه اعتبارشون" }
+  - { id: "s2", label: "گوگل کیفیت رو چطور می سنجه" }
+  - { id: "ch2", label: "اولین غربال گوگل قبل از رتبه بندی اتفاق میفته" }
+  - { id: "ch3", label: "امتیاز نهایی گوگل از چی ساخته می شه" }
+  - { id: "ch4", label: "سیگنال Q* و کیفیت سطح سایت" }
+  - { id: "ch5", label: "ریشه Panda و جنگ گوگل با مزرعه های محتوا" }
+  - { id: "ch6", label: "رفتار کاربر: NavBoost و Glue" }
+  - { id: "ch7", label: "مدل های یادگیری عمیق: RankBrain ، DeepRank و RankEmbed" }
+  - { id: "ch8", label: "امتیاز اسپم و دمشن ها" }
+  - { id: "ch9", label: "تازگی محتوا و ارتباطش با طبقه بندی ایندکس" }
+  - { id: "ch10", label: "پتنت های کیفیت، از کلاسیک تا 2024" }
+  - { id: "s12", label: "موقع آپدیت هسته چی کار کنیم" }
+  - { id: "ch11", label: "آپدیت هسته چیه و چی نیست" }
+  - { id: "ch12", label: "قبل از آپدیت: نتیجه از قبل ساخته شده" }
+  - { id: "ch13", label: "حین رول اوت: دست نزن ولی چشم هم نبند" }
+  - { id: "ch14", label: "بعد از آپدیت: تشخیص درست" }
+  - { id: "ch15", label: "اگه افت کردی: اقدام، نه انتظار" }
+  - { id: "ch16", label: "اگه رشد کردی: چطور نگهش داری" }
+  - { id: "ch17", label: "باورهای غلط درباره آپدیت هسته" }
+  - { id: "gloss", label: "واژه نامه" }
+---
+{% raw %}<div class="lg">
+<figure aria-label="نقشه کتاب" class="l-fig">
+<svg role="img" viewbox="0 0 720 230">
+<path class="l-ln-a l-flow" d="M80 95 H640"></path>
+<g><rect class="l-box" height="80" rx="14" width="120" x="20" y="55"></rect>
+<text class="l-t-b" text-anchor="middle" x="80" y="90">خزش</text><text class="l-t-en" text-anchor="middle" x="80" y="114">Crawl</text></g>
+<g><rect class="l-box" height="80" rx="14" width="120" x="160" y="55"></rect>
+<text class="l-t-b" text-anchor="middle" x="220" y="90">برچسب و طبقه</text><text class="l-t-en" text-anchor="middle" x="220" y="114">Annotate · Tier</text></g>
+<g><rect class="l-box-a l-pulse" height="80" rx="14" width="120" x="300" y="55"></rect>
+<text class="l-t-b" text-anchor="middle" x="360" y="90">کیفیت</text><text class="l-t-en" text-anchor="middle" x="360" y="114">Q* · PageRank</text></g>
+<g><rect class="l-box-g" height="80" rx="14" width="120" x="440" y="55"></rect>
+<text class="l-t-b" text-anchor="middle" x="500" y="90">رفتار کاربر</text><text class="l-t-en" text-anchor="middle" x="500" y="114">NavBoost · Glue</text></g>
+<g><rect class="l-box" height="80" rx="14" width="120" x="580" y="55"></rect>
+<text class="l-t-b" text-anchor="middle" x="640" y="90">نتایج</text><text class="l-t-en" text-anchor="middle" x="640" y="114">Final IR</text></g>
+<path class="l-ln-r" d="M300 175 H420" stroke-dasharray="4 5"></path>
+<text class="l-t-sm" text-anchor="middle" x="360" y="200">آپدیت هسته وزن این ایستگاه ها رو عوض می کنه</text>
+<text class="l-t-sm" text-anchor="middle" x="360" y="222">و اثرش از خزش و ایندکس شروع می شه، نه فقط از رتبه</text>
+</svg>
+<figcaption>مسیر یه صفحه از خزش تا نتایج. قسمت اول کتاب هر ایستگاه رو با سند باز می کنه و قسمت دوم می گه موقع آپدیت هسته با این دونسته ها چی کار کنیم.</figcaption>
+</figure>
+<section class="l-chapter" data-short="منابع این کتاب" id="ch1">
+<div class="l-ch-head"><div class="l-ch-num">فصل 01</div><h2>منابع این کتاب و درجه اعتبارشون</h2></div>
+<div class="l-prose">
+<p>این کتاب هیچ ادعایی رو از تجربه شخصی نمیاره. هر حرفی یا از یه سند میاد یا برداشتی از سنده، و کنارش یکی از این دو برچسب هست:</p>
+<p><span class="l-tag l-tag-doc">سند</span> یعنی خود سند صریح گفته، مثل شهادت زیر قسم، یادداشت رسمی دادگاه، متن اسناد لو رفته، پتنت یا مستندات رسمی گوگل. <span class="l-tag l-tag-inf">برداشت</span> یعنی نتیجه ای که از کنار هم گذاشتن سندها گرفتیم ولی هیچ سندی صریح نگفته.</p>
+<p>بخش بزرگی از منابع این کتاب پرونده هایی هستن که تو مرحله تعیین جریمه دادگاه ضدانحصار آمریکا در سال 2025 و مرحله تجدید نظر در 2026 عمومی شدن و تقریبا کسی از جامعه سئو سراغشون نرفته.</p>
+</div>
+<div class="l-srcs">
+<div><b>یادداشت های تماس با <bdi>HJ Kim</bdi></b><span>مهندس ارشد گوگل که تیم کیفیت صفحه رو راه انداخت، فوریه 2025</span><code>PXR0356</code></div>
+<div><b>یادداشت های تماس با <bdi>Pandu Nayak</bdi></b><span>معاون سابق جستجوی گوگل، ژانویه 2025</span><code>PXR0357</code></div>
+<div><b>شهادت نامه <bdi>Elizabeth Reid</bdi></b><span>رئیس جستجوی گوگل، ژانویه 2026، برای توقف اجرای حکم</span><code>Doc 1471-2</code></div>
+<div><b>یافته های پیشنهادی گوگل</b><span>روایت خود گوگل از کرال، ایندکس و اسپم، می 2025</span><code>Doc 1373 · 1374</code></div>
+<div><b>یافته های پیشنهادی دادستان ها</b><span>با ارجاع به ده ها سند داخلی گوگل، می 2025</span><code>Doc 1370 · 1371</code></div>
+<div><b>اسلایدها و ارائه های داخلی</b><span>شهادت <bdi>Lehman</bdi>، ارائه <bdi>Lessons from the Deep</bdi></span><code>PXRD016 · UPX0191</code></div>
+<div><b>اسناد لو رفته 2024</b><span>اسم فیلدها و توضیح کوتاهشون، بدون وزن ها</span><code>Content Warehouse</code></div>
+<div><b>پتنت ها و مستندات رسمی</b><span>پتنت های کیفیت سایت و صفحه آپدیت هسته گوگل</span><code>Patents · Search Central</code></div>
+</div>
+<div class="l-cred">
+<div class="l-cred-row"><div>شهادت و پرونده دادگاه<small>زیر قسم یا با مسئولیت حقوقی</small></div><div class="l-bar"><i style="width:95%"></i></div></div>
+<div class="l-cred-row"><div>یادداشت مصاحبه با مهندس ها<small>نقل غیرمستقیم، ولی رسمی و ثبت شده</small></div><div class="l-bar"><i style="width:88%"></i></div></div>
+<div class="l-cred-row"><div>مستندات رسمی گوگل<small>دقیق، ولی با دقت کلمه بخون</small></div><div class="l-bar"><i style="width:84%"></i></div></div>
+<div class="l-cred-row"><div>اسناد لو رفته<small>ساختار داده، نه وزن ها</small></div><div class="l-bar"><i style="width:74%"></i></div></div>
+<div class="l-cred-row"><div>پتنت ها<small>طراحی، نه لزوما استفاده امروز</small></div><div class="l-bar"><i style="width:66%"></i></div></div>
+</div>
+<div class="l-prose">
+<p>یه نکته مهم درباره پرونده های دادگاه. هر طرف دعوا روایت خودش رو داره. دادستان ها می خوان نشون بدن داده کاربر خیلی مهمه تا گوگل مجبور به اشتراکش بشه، و گوگل می خواد نشون بده سیگنال هاش دارایی فکری ارزشمندیه که نباید لو بره. هر دو طرف به نفع خودشون اغراق می کنن. هر جا این دو روایت با هم فرق داشتن، تو این کتاب هر دو رو آوردم.</p>
+<p>یادداشت های تماس با <bdi>HJ Kim</bdi> و <bdi>Pandu Nayak</bdi> رو تیم وکلای گوگل و کارشناس گوگل نوشتن، نه خود مهندس ها. یعنی خلاصه حرف اونهاست نه نقل قول کلمه به کلمه، و بخش هایی ازش هم سانسور شده.</p>
+</div>
+</section>
+<div class="l-part" id="part1">
+<div class="l-pn">PART ONE</div>
+<h2 id="s2">گوگل کیفیت رو چطور می سنجه</h2>
+<p>از لحظه ای که خزنده یه صفحه رو می بینه تا لحظه ای که تو نتایج جا می گیره. این قسمت پایه ایه که قسمت دوم روش ساخته می شه.</p>
+</div>
+<section class="l-chapter" data-short="اولین غربال: خزش و ایندکس" id="ch2">
+<div class="l-ch-head"><div class="l-ch-num">فصل 02</div><h2>اولین غربال گوگل قبل از رتبه بندی اتفاق میفته</h2></div>
+<div class="l-prose">
+<p>بیشتر سئوکارها کیفیت رو چیزی می دونن که تو رتبه بندی اثر می ذاره. ولی اسناد دادگاه نشون می دن گوگل خیلی قبل تر، یعنی همون موقع خزش و ساختن ایندکس، بیشتر صفحه های وب رو کنار می ذاره.</p>
+<p><span class="l-tag l-tag-doc">سند</span><bdi>Elizabeth Reid</bdi> تو شهادت نامه ژانویه 2026 گفته ساختن ایندکس سه مرحله داره. اول خزش، که سیستم خزش گوگل برای تمرکز روی صفحه هایی که احتمالا به درد کاربر می خورن «به سیگنال های اختصاصی کیفیت صفحه و تازگی» تکیه می کنه. دوم تحلیل، که گوگل روی صفحه های خزیده شده برچسب های اختصاصی می زنه، از جمله سیگنال هایی برای تشخیص اسپم و صفحه تکراری. سوم ساختن یه ایندکس طبقه بندی شده.</p>
+</div>
+<figure aria-label="سه مرحله ساختن ایندکس" class="l-fig">
+<svg role="img" viewbox="0 0 720 250">
+<path class="l-ln-a l-flow" d="M120 90 H600"></path>
+<g><rect class="l-box" height="90" rx="14" width="200" x="20" y="45"></rect>
+<text class="l-t-b" text-anchor="middle" x="120" y="80">1. خزش</text>
+<text class="l-t-sm" text-anchor="middle" x="120" y="104">با سیگنال کیفیت و تازگی</text>
+<text class="l-t-en" text-anchor="middle" x="120" y="124">page quality · freshness</text></g>
+<g><rect class="l-box-a" height="90" rx="14" width="200" x="260" y="45"></rect>
+<text class="l-t-b" text-anchor="middle" x="360" y="80">2. برچسب زدن</text>
+<text class="l-t-sm" text-anchor="middle" x="360" y="104">اسپم، تکراری، درک صفحه</text>
+<text class="l-t-en" text-anchor="middle" x="360" y="124">annotations · spam score</text></g>
+<g><rect class="l-box-g" height="90" rx="14" width="200" x="500" y="45"></rect>
+<text class="l-t-b" text-anchor="middle" x="600" y="80">3. ایندکس طبقه بندی شده</text>
+<text class="l-t-sm" text-anchor="middle" x="600" y="104">شارد و طبقه</text>
+<text class="l-t-en" text-anchor="middle" x="600" y="124">shards · tiers · DocID</text></g>
+<circle class="l-fill-r l-blink" cx="120" cy="175" r="6"></circle><text class="l-t-sm" x="135" y="180">بیش از نصف چیزی که خزیده می شه اسپمه</text>
+<circle class="l-fill-a l-blink" cx="360" cy="205" r="6"></circle><text class="l-t-sm" x="375" y="210">صفحه تکراری و اسپم برچسب می خوره</text>
+<circle class="l-fill-g l-blink" cx="600" cy="235" r="6"></circle><text class="l-t-sm" text-anchor="end" x="586" y="240">فقط یه زیرمجموعه کوچیک وارد ایندکس می شه</text>
+</svg>
+<figcaption>سه مرحله ای که <bdi>Reid</bdi> تو بند 8 شهادت نامه و تو جلسه دادگاه توضیح داده.</figcaption>
+</figure>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span>تو یافته های پیشنهادی خود گوگل، به نقل از شهادت <bdi>Reid</bdi>، اومده که «بیش از نصف چیزی که گوگل می خزه اسپمه». گوگل اسپم های خزیده شده رو با سیگنال های اسپم برچسب می زنه و «موقع نمایش نتایج» هم سیگنال های لحظه ای برای تشخیص و پایین آوردن اسپم به کار می بره، و با این کارها اسپم تو نتایج نهایی به کمتر از یک درصد می رسه.</p>
+</div>
+<figure aria-label="نسبت صفحه های ایندکس شده به خزیده شده" class="l-fig">
+<svg role="img" viewbox="0 0 720 300">
+<circle class="l-fill-r" cx="250" cy="150" opacity=".88" r="120"></circle>
+<path class="l-fill-g l-pulse" d="M250 150 L362 107 A120 120 0 0 1 366 120 Z"></path>
+<text class="l-t-b" style="fill:#fff" text-anchor="middle" x="250" y="140">اسپم، تکراری</text>
+<text class="l-t-b" style="fill:#fff" text-anchor="middle" x="250" y="166">و صفحه کم کیفیت</text>
+<path class="l-ln-g" d="M370 112 L470 80"></path>
+<text class="l-t-b" style="fill:var(--good)" x="480" y="76">صفحه های ایندکس شده</text>
+<text class="l-t-sm" x="480" y="100">چند صد میلیارد از چند تریلیون</text>
+<text class="l-t-sm" x="480" y="124">عدد دقیق تو سند سانسور شده</text>
+<text class="l-t-sm" x="480" y="200">ایندکس گوگل در 2020 حدود</text>
+<text class="l-t-b" x="480" y="224">400 میلیارد سند</text>
+<text class="l-t-sm" x="480" y="248">به گفته Pandu Nayak</text>
+</svg>
+<figcaption>بازسازی تصویر اسلاید گوگل با عنوان «نتیجه فرایند خزش و ایندکس گوگل» که تو شهادت نامه <bdi>Reid</bdi> آورده شده (<bdi>RDXD-28.005</bdi>). نسبت ها تقریبیه چون عددها سانسور شدن.</figcaption>
+</figure>
+<h3>طبقه بندی ایندکس و فاصله کرال</h3>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span><bdi>Reid</bdi> می گه ایندکس گوگل یه ساختار طبقه بندی اختصاصی داره که صفحه ها رو بر اساس دو چیز می چینه: گوگل انتظار داره چند وقت یه بار لازم بشه به اون محتوا دسترسی پیدا کنه، و اون محتوا چقدر باید تازه باشه. هر چی محتوا باید تازه تر باشه، گوگل باید بیشتر بخزدش. گوگل تو یافته هاش اضافه کرده که این طبقه بندی برای صرفه جویی در منابع محاسباتیه.</p>
+<p><span class="l-tag l-tag-doc">سند</span>بند 11 شهادت نامه از این هم جلوتر رفته: گوگل تعداد دفعات خزش یه صفحه رو بر اساس اینکه اطلاعاتش چقدر باید تازه باشه و «چند وقت یه بار انتظار داره اون صفحه رو تو نتایج برگردونه» تعیین می کنه. صفحه هایی که کمتر از همه خزیده می شن «احتمالا اونهایی هستن که تازگی براشون کمترین اهمیت رو داره یا گوگل تو طبقه های کم استفاده تر نگهشون می داره».</p>
+</div>
+<figure aria-label="طبقه های ایندکس" class="l-fig">
+<svg role="img" viewbox="0 0 720 260">
+<rect class="l-box-g" height="52" rx="12" width="420" x="150" y="20"></rect>
+<text class="l-t-b" text-anchor="middle" x="360" y="44">طبقه پراستفاده و تازه</text>
+<text class="l-t-sm" text-anchor="middle" x="360" y="64">زیاد نشون داده می شه، زیاد خزیده می شه</text>
+<rect class="l-box" height="52" rx="12" width="500" x="110" y="86"></rect>
+<text class="l-t-b" text-anchor="middle" x="360" y="110">طبقه میانی</text>
+<text class="l-t-sm" text-anchor="middle" x="360" y="130">کمتر لازم می شه، کمتر بازسازی می شه</text>
+<rect class="l-box-r" height="52" rx="12" width="580" x="70" y="152"></rect>
+<text class="l-t-b" text-anchor="middle" x="360" y="176">طبقه کم استفاده</text>
+<text class="l-t-sm" text-anchor="middle" x="360" y="196">به ندرت خزیده می شه</text>
+<path class="l-ln-a" d="M680 190 V40" marker-end="url(#ar1)"></path>
+<defs><marker id="ar1" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="5" refy="5" viewbox="0 0 10 10"><path class="l-fill-a" d="M0 0 L10 5 L0 10 z"></path></marker></defs>
+<text class="l-t-en" text-anchor="middle" transform="rotate(-90 690 120)" x="690" y="120">crawl frequency</text>
+<text class="l-t-sm" text-anchor="middle" x="360" y="240">دفعات خزش هر صفحه نشونه طبقه ایه که گوگل براش در نظر گرفته</text>
+</svg>
+<figcaption>طبقه بندی ایندکس بر اساس بندهای 8 و 11 شهادت نامه <bdi>Reid</bdi> و بند 542 یافته های گوگل. اسم طبقه ها رو ما گذاشتیم و تعدادشون معلوم نیست.</figcaption>
+</figure>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span>قاضی <bdi>Mehta</bdi> هم تو رای پرونده نوشته: «داده سمت کاربر کمک می کنه تعیین بشه یه صفحه کجای ایندکس بزرگ تر قرار بگیره... هر صفحه بر اساس اینکه چقدر باید تازه باشه به یه طبقه اختصاص داده می شه و طبقه های تازه تر بیشتر بازسازی می شن.»</p>
+<p><span class="l-tag l-tag-doc">سند</span>ولی اینجا دو طرف اختلاف دارن. <bdi>Reid</bdi> تو دادگاه گفته داده کاربر تو سه مرحله ساختن ایندکس «نقش خیلی کمی» داره. دادستان ها و رای قاضی می گن داده کاربر تو تعیین ترتیب و دفعات خزش و جای صفحه تو ایندکس نقش داره. هر دو روایت تو پرونده ثبت شده.</p>
+<p><span class="l-tag l-tag-inf">برداشت</span>اگه دفعات خزش به انتظار گوگل از نمایش صفحه تو نتایج گره خورده، کم شدن ناگهانی خزش یه بخش از سایت بعد از آپدیت هسته فقط یه مشکل فنی نیست. می تونه نشونه این باشه که گوگل دیگه انتظار نداره اون صفحه ها رو زیاد نشون بده. برای همین تو قسمت دوم کتاب، گزارش <bdi>Crawl Stats</bdi> سرچ کنسول یکی از ابزارهای اصلی تشخیصه.</p>
+</div>
+<div class="l-quote">
+<q>بیش از نصف چیزی که گوگل می خزه اسپمه. گوگل بعد اسپم های خزیده شده رو با سیگنال های اسپم اضافه برچسب می زنه. موقع نمایش نتایج هم گوگل سیگنال های لحظه ای رو برای تشخیص و پایین آوردن بیشتر اسپم به کار می بره.</q>
+<div class="l-en-q">“more than half of what Google crawls is spam. Google then marks up crawled spam with additional spam signals. At serving time, Google also incorporates real-time signals to further detect and demote spam.”</div>
+<div class="l-src">یافته های پیشنهادی گوگل، بند 545، به نقل از شهادت <bdi>Reid</bdi></div>
+</div>
+</section>
+<section class="l-chapter" data-short="معماری امتیاز نهایی" id="ch3">
+<div class="l-ch-head"><div class="l-ch-num">فصل 03</div><h2>امتیاز نهایی گوگل از چی ساخته می شه</h2></div>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span><bdi>HJ Kim</bdi> تو تماس فوریه 2025 گفته اگه گوگل مجبور بشه داده کلیک و آدرس و کوئری رو بده، رقبا راحت می فهمن امتیاز نهایی که گوگل بهش <bdi>Final IR</bdi> می گه از چه دسته های بزرگی ساخته شده. بعد خودش این دسته ها رو اسم برده: <bdi>ABC</bdi> یعنی <bdi>Topicality</bdi>، سیستم <bdi>NavBoost</bdi>، و <bdi>Quality.</bdi></p>
+<p><span class="l-tag l-tag-doc">سند</span><bdi>ABC</bdi> سه سیگنال بنیادی گوگله. <bdi>Anchors</bdi> یعنی لینک هایی که از یه صفحه به صفحه دیگه داده می شن. <bdi>Body</bdi> یعنی کلمه های داخل خود سند. <bdi>Clicks</bdi> یعنی به طور تاریخی اینکه کاربر چقدر تو صفحه لینک شده مونده قبل از اینکه به نتایج برگرده. <bdi>Kim</bdi> می گه این سه تا اجزای اصلی <bdi>Topicality</bdi> هستن، یعنی تشخیص گوگل از اینکه سند چقدر به کوئری ربط داره، و سیگنالی به اسم <bdi>T*</bdi> این ها رو به شکل نسبتا دست ساز ترکیب می کنه.</p>
+</div>
+<figure aria-label="سه دسته امتیاز نهایی" class="l-fig">
+<svg role="img" viewbox="0 0 720 300">
+<rect class="l-box-a" height="56" rx="14" width="180" x="270" y="20"></rect>
+<text class="l-t-b" text-anchor="middle" x="360" y="46">امتیاز نهایی</text>
+<text class="l-t-en" text-anchor="middle" x="360" y="66">Final IR</text>
+<path class="l-ln l-flow" d="M360 76 V110 M120 110 H600 M120 110 V140 M360 110 V140 M600 110 V140"></path>
+<rect class="l-box" height="70" rx="14" width="180" x="30" y="140"></rect>
+<text class="l-t-b" text-anchor="middle" x="120" y="168">ربط به کوئری</text>
+<text class="l-t-en" text-anchor="middle" x="120" y="192">ABC → T*</text>
+<rect class="l-box-g" height="70" rx="14" width="180" x="270" y="140"></rect>
+<text class="l-t-b" text-anchor="middle" x="360" y="168">رفتار کاربر</text>
+<text class="l-t-en" text-anchor="middle" x="360" y="192">NavBoost</text>
+<rect class="l-box-a l-pulse" height="70" rx="14" width="180" x="510" y="140"></rect>
+<text class="l-t-b" text-anchor="middle" x="600" y="168">کیفیت</text>
+<text class="l-t-en" text-anchor="middle" x="600" y="192">Quality · Q*</text>
+<text class="l-t-sm" text-anchor="middle" x="120" y="236">وابسته به کوئری</text>
+<text class="l-t-sm" text-anchor="middle" x="360" y="236">کوئری و سند با هم</text>
+<text class="l-t-sm" text-anchor="middle" x="600" y="236">معمولا ثابت</text>
+<text class="l-t-en" text-anchor="middle" x="120" y="276">Anchors · Body · Clicks</text>
+<text class="l-t-en" text-anchor="middle" x="360" y="276">13 months</text>
+<text class="l-t-en" text-anchor="middle" x="600" y="276">site-level</text>
+</svg>
+<figcaption>دسته های بزرگ امتیاز نهایی به گفته <bdi>HJ Kim.</bdi> بعد از این ها <bdi>Twiddler</bdi> ها نتایج انتخاب شده رو دوباره مرتب می کنن.</figcaption>
+</figure>
+<h3>سیگنال ها چطور با هم جمع می شن</h3>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span><bdi>Pandu Nayak</bdi> تو تماس ژانویه 2025 گفته گوگل از بیش از صد سیگنال خام استفاده می کنه. سیگنال های سطح بالا ترکیب این سیگنال های خام هستن و به گفته یادداشت ها «سیگنال های سطح بالا ترکیب خطی لگاریتم سیگنال های خام هستن» و «طوری طراحی شدن که اثرشون روی رتبه یکنوا باشه». یعنی بیشتر شدن یه سیگنال هیچوقت باعث بدتر شدن رتبه نمی شه.</p>
+<p><span class="l-tag l-tag-doc">سند</span><bdi>Nayak</bdi> تو همون تماس یه ابزار داخلی دیباگ رو نشون داده که برای ده لینک آبی، امتیاز هر سیگنال سطح بالا و امتیاز کل یعنی <bdi>Final IR</bdi> رو کنار هم نشون می داد و می شد دو نتیجه رو سیگنال به سیگنال مقایسه کرد.</p>
+<p><span class="l-tag l-tag-doc">سند</span><bdi>Kim</bdi> می گه تقریبا همه سیگنال ها، به جز <bdi>RankBrain</bdi> و <bdi>DeepRank</bdi> که مبتنی بر مدل زبانی هستن، دست ساز هستن تا مهندس ها بتونن تحلیل و تنظیمشون کنن. مهندس ها به داده نگاه می کنن، یه منحنی سیگموید یا تابع دیگه انتخاب می کنن و آستانه رو پیدا می کنن. برای بیشتر سیگنال ها گوگل داده های مرتبط، یعنی محتوا و ساختار صفحه، کلیک کاربرها و برچسب های ارزیاب های انسانی، رو برمی داره و روشون رگرسیون می زنه.</p>
+</div>
+<figure aria-label="منحنی سیگموید و آستانه" class="l-fig">
+<svg role="img" viewbox="0 0 720 280">
+<path class="l-ln" d="M70 230 H660 M70 230 V30"></path>
+<path class="l-ln-a" d="M70 222 C 260 222, 300 220, 340 180 S 400 60, 460 44 S 620 38, 660 38" stroke-dasharray="900" stroke-dashoffset="900"><animate attributename="stroke-dashoffset" dur="2.4s" fill="freeze" from="900" to="0"></animate></path>
+<path class="l-ln-r" d="M365 230 V30" stroke-dasharray="5 6"></path>
+<text class="l-t-sm" style="fill:var(--bad)" x="372" y="26">آستانه دست ساز</text>
+<text class="l-t-en" text-anchor="end" x="660" y="252">raw signal →</text>
+<text class="l-t-en" x="80" y="22">contribution</text>
+<text class="l-t-sm" text-anchor="middle" x="200" y="200">زیر آستانه اثر کم</text>
+<text class="l-t-sm" text-anchor="middle" x="540" y="80">بالای آستانه اشباع</text>
+</svg>
+<figcaption>شکل کلی منحنی هایی که <bdi>Kim</bdi> توصیف کرده. آستانه ها و منحنی های واقعی محرمانه هستن و به گفته خود <bdi>Kim</bdi> تو اسناد لو رفته هم نیومدن.</figcaption>
+</figure>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span>چرا دست ساز؟ <bdi>Kim</bdi> می گه دلیلش اینه که اگه چیزی خراب بشه، گوگل می دونه کجا رو باید درست کنه. به گفته اون این یه برتری بزرگ گوگل نسبت به <bdi>Bing</bdi> هست، که سیستم های پیچیده یادگیری ماشینی می سازه و پیدا کردن جای خرابی توش سخته.</p>
+<p><span class="l-tag l-tag-doc">سند</span>یه جمله از <bdi>Kim</bdi> تو همین یادداشت ها برای کسایی که با اسناد لو رفته کار می کنن خیلی مهمه: «یه لیک از اسناد گوگل بود که اسم بعضی اجزای سیستم رتبه بندی گوگل رو آورده، ولی وارد جزئیات منحنی ها و آستانه ها نمی شه.» یعنی یه مهندس ارشد گوگل تو یه سند رسمی دادگاه وجود اون اسناد رو به رسمیت شناخته، و همزمان گفته اسم یه فیلد به تنهایی نشون نمی ده چطور و با چه آستانه ای کار می کنه.</p>
+<p><span class="l-tag l-tag-inf">برداشت</span>یکنوا بودن سیگنال ها و آستانه های سیگموید یعنی بهتر کردن یه سیگنال تا یه جایی اثر داره و بعد اشباع می شه. برای همین بهتر کردن مداوم یه چیز، مثلا فقط لینک یا فقط طول محتوا، از یه جایی به بعد اثر کمی داره و باید رفت سراغ سیگنال های دیگه.</p>
+</div>
+</section>
+<section class="l-chapter" data-short="Q* و کیفیت سطح سایت" id="ch4">
+<div class="l-ch-head"><div class="l-ch-num">فصل 04</div><h2>سیگنال <bdi>Q*</bdi> و کیفیت سطح سایت</h2></div>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span>به گفته <bdi>HJ Kim</bdi>، سیگنال <bdi>Q*</bdi> یعنی کیفیت صفحه با مفهوم قابل اعتماد بودن، و «فوق العاده مهمه». <bdi>Kim</bdi> گفته «امتیاز کیفیت حتی امروز هم خیلی مهمه» و «کیفیت صفحه چیزیه که مردم بیشتر از همه ازش شکایت دارن».</p>
+<p><span class="l-tag l-tag-doc">سند</span><bdi>Kim</bdi> درباره ماهیت این سیگنال گفته کیفیت «معمولا بین کوئری های مختلف ثابته و به یه کوئری خاص وصل نیست» و <bdi>Q*</bdi> «عمدتا ثابته و عمدتا به سایت مربوطه نه به کوئری». به همین دلیل گفته اگه رقبا لاگ ها رو ببینن، یه تصور از «اعتبار» هر سایت پیدا می کنن.</p>
+</div>
+<div class="l-quote">
+<q><bdi>Q*</bdi> عمدتا ثابته و عمدتا به سایت مربوطه نه به کوئری.</q>
+<div class="l-en-q">“Q is largely static and largely related to the site rather than the query.”</div>
+<div class="l-src">یادداشت های تماس با <bdi>HJ Kim</bdi>، صفحه 3، <bdi>PXR0356</bdi></div>
+</div>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span>ولی یه استثنا هم گفته. «در بعضی موارد سیگنال کیفیت علاوه بر بخش ثابت، اطلاعاتی از کوئری هم می گیره.» مثالش اینه که یه سایت ممکنه کیفیت بالایی داشته باشه ولی اطلاعات عمومی بده، و برای کوئری ای که دنبال اطلاعات خیلی تخصصی و فنیه، کاربر به سایت باکیفیتی هدایت می شه که فنی تره. برای همین <bdi>Q*</bdi> در بعضی حالت ها باید همون لحظه جستجو حساب بشه.</p>
+</div>
+<figure aria-label="ورودی های Q*" class="l-fig">
+<svg role="img" viewbox="0 0 720 300">
+<rect class="l-box-a l-pulse" height="80" rx="16" width="170" x="275" y="110"></rect>
+<text class="l-t-b" text-anchor="middle" x="360" y="146">Q*</text>
+<text class="l-t-sm" text-anchor="middle" x="360" y="170">کیفیت و اعتماد</text>
+<g><rect class="l-box-g" height="60" rx="12" width="200" x="20" y="20"></rect>
+<text class="l-t-b" text-anchor="middle" x="120" y="46">PageRank</text>
+<text class="l-t-sm" text-anchor="middle" x="120" y="68">فاصله از منبع خوب شناخته شده</text></g>
+<g><rect class="l-box" height="60" rx="12" width="200" x="20" y="120"></rect>
+<text class="l-t-b" text-anchor="middle" x="120" y="146">محتوا و ساختار صفحه</text>
+<text class="l-t-en" text-anchor="middle" x="120" y="168">content · structure</text></g>
+<g><rect class="l-box" height="60" rx="12" width="200" x="20" y="220"></rect>
+<text class="l-t-b" text-anchor="middle" x="120" y="246">برچسب ارزیاب ها</text>
+<text class="l-t-en" text-anchor="middle" x="120" y="268">human rater labels</text></g>
+<g><rect class="l-box" height="60" rx="12" width="200" x="500" y="20"></rect>
+<text class="l-t-b" text-anchor="middle" x="600" y="46">کلیک کاربرها</text>
+<text class="l-t-en" text-anchor="middle" x="600" y="68">user clicks</text></g>
+<g><rect class="l-box" height="60" rx="12" width="200" x="500" y="120"></rect>
+<text class="l-t-b" text-anchor="middle" x="600" y="146">محبوبیت از Chrome</text>
+<text class="l-t-en" text-anchor="middle" x="600" y="168">popularity signal</text></g>
+<g><rect class="l-box" height="60" rx="12" width="200" x="500" y="220"></rect>
+<text class="l-t-b" text-anchor="middle" x="600" y="246">نیاز تخصصی کوئری</text>
+<text class="l-t-sm" text-anchor="middle" x="600" y="268">فقط در بعضی موارد</text></g>
+<path class="l-ln-a l-flow" d="M220 50 L275 125 M220 150 H275 M220 250 L275 175 M500 50 L445 125 M500 150 H445 M500 250 L445 175"></path>
+</svg>
+<figcaption>ورودی هایی که تو یادداشت های <bdi>Kim</bdi> و <bdi>Nayak</bdi> به کیفیت ربط داده شدن. اینکه سیگنال محبوبیت مستقیم وارد <bdi>Q*</bdi> می شه یا جدا استفاده می شه، تو سند مشخص نیست.</figcaption>
+</figure>
+<h3><bdi>PageRank</bdi> هنوز زنده ست</h3>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span><bdi>Kim</bdi> درباره <bdi>PageRank</bdi> گفته «یه سیگنال واحده که به فاصله از یه منبع خوب شناخته شده مربوطه و به عنوان ورودی امتیاز کیفیت استفاده می شه». <bdi>Nayak</bdi> هم گفته <bdi>PageRank</bdi>، یکی از سیگنال های اولیه گوگل، «همچنان یکی از عوامل سیگنال های کیفیت صفحه ست». یه پتنت 2024 گوگل هم که تو فصل 10 می بینیم، <bdi>PageRank</bdi> رو صریح «نمونه ای از امتیاز کیفیت یه سند» معرفی کرده.</p>
+<p><span class="l-tag l-tag-inf">برداشت</span>فاصله از منبع خوب یعنی کیفیت لینکی که می گیری بیشتر از تعدادشون مهمه. یه لینک از سایتی که خودش نزدیک منابع معتبره، تو این مدل بیشتر از ده ها لینک از سایت هایی ارزش داره که هیچ مسیری به منابع معتبر ندارن.</p>
+</div>
+<h3>سیگنال محبوبیت و <bdi>Chrome</bdi></h3>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span>تو یادداشت های <bdi>Kim</bdi> اسم یه سیگنال محبوبیت سانسور شده ولی توضیحش مونده: سیگنال محبوبیتی که از داده <bdi>Chrome</bdi> استفاده می کنه. دادستان ها تو بند 595 یافته هاشون با ارجاع به همین یادداشت و یه سند داخلی دیگه گوگل نوشتن محبوبیت «بر اساس بازدیدهای <bdi>Chrome</bdi> یه سایته». گوگل هم تو یکی از پاسخ هاش به «سیگنال های محبوبیتی که برای رتبه بندی نتایج جستجوی گوگل استفاده می شن» اشاره کرده.</p>
+<p><span class="l-tag l-tag-doc">سند</span>این با فیلد <code>chromeInTotal</code> در اسناد لو رفته جور درمیاد، که تعداد بازدیدهای <bdi>Chrome</bdi> از سایت رو نگه می داره.</p>
+</div>
+<h3>کیفیت سطح سایت در اسناد لو رفته</h3>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span>تو اسناد لو رفته، فیلد <code>siteAuthority</code> داخل مجموعه <code>CompressedQualitySignals</code> نشسته و طبق توضیح خود سند از <bdi>NSR</bdi> تبدیل شده و «تو <bdi>Qstar</bdi> اعمال می شه». <bdi>NSR</bdi> مخفف <bdi>New Site Rank</bdi> هست و امتیاز سطح سایته. پس سه منبع مستقل، یعنی یادداشت <bdi>Kim</bdi>، اسناد لو رفته و توضیح کارشناس گوگل، به یه نتیجه می رسن: گوگل یه امتیاز کیفیت داره که عمدتا به کل سایت بسته ست.</p>
+<p><span class="l-tag l-tag-doc">سند</span>کارشناس خود گوگل یعنی <bdi>Prof. James Allan</bdi> تو دادگاه گفته «بخشی از سیگنال کیفیت از خود صفحه درمیاد» و گوگل تو یافته هاش نوشته «سیگنال کیفیت به طور خاص حجم عظیمی از دارایی فکری گوگل رو تو خودش داره».</p>
+<p><span class="l-tag l-tag-inf">برداشت</span>چون <bdi>Q*</bdi> عمدتا ثابت و سطح سایته، وقتی آپدیت هسته وزن یا محاسبه این سیگنال رو عوض می کنه، اثرش معمولا کل سایت رو می گیره نه چند تا صفحه رو. این مهم ترین کلید تشخیص تو قسمت دوم کتابه.</p>
+</div>
+</section>
+<section class="l-chapter" data-short="ریشه Panda و مزرعه محتوا" id="ch5">
+<div class="l-ch-head"><div class="l-ch-num">فصل 05</div><h2>ریشه <bdi>Panda</bdi> و جنگ گوگل با مزرعه های محتوا</h2></div>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span><bdi>HJ Kim</bdi> گفته خودش تیم کیفیت صفحه رو هفده سال پیش راه انداخته، یعنی حدود سال 2008، همون زمانی که مشکل مزرعه های محتوا پیدا شد. به گفته اون مزرعه های محتوا به دانشجوها برای هر مقاله پنجاه سنت می دادن و هزاران مقاله درباره هر موضوع می نوشتن، و گوگل با این مشکل بزرگی داشت. برای همین گوگل تیمی ساخت تا منبع معتبر رو پیدا کنه. جمله بعدیش برای امروز خیلی مهمه: «امروز هم مردم از کیفیت شکایت دارن و هوش مصنوعی بدترش می کنه.»</p>
+<p><span class="l-tag l-tag-doc">سند</span><bdi>Nayak</bdi> هم همین داستان رو از زاویه دیگه گفته. سیگنال <bdi>Anchor</bdi> کیفیت یه سند رو تا حدی با تعداد لینک هایی که بهش داده شده می سنجید. تبلیغ کننده ها سایت های بزرگی ساختن که محتوای بی ارزش فقط برای اومدن تو نتایج و گرفتن ترافیک و نشون دادن تبلیغ تولید می کردن، و این مشکل مهندس های گوگل رو مجبور کرد سیگنال های جدیدی برای بالا آوردن محتوای باکیفیت تر بسازن.</p>
+</div>
+<figure aria-label="خط زمانی کیفیت" class="l-fig">
+<svg role="img" viewbox="0 0 720 220">
+<path class="l-ln" d="M40 110 H680"></path>
+<g><circle class="l-fill-a" cx="80" cy="110" r="9"></circle><text class="l-t-b" text-anchor="middle" x="80" y="80">حدود 2008</text><text class="l-t-sm" text-anchor="middle" x="80" y="145">تیم کیفیت صفحه</text><text class="l-t-sm" text-anchor="middle" x="80" y="165">مزرعه های محتوا</text></g>
+<g><circle class="l-fill-a" cx="250" cy="110" r="9"></circle><text class="l-t-b" text-anchor="middle" x="250" y="80">2011</text><text class="l-t-sm" text-anchor="middle" x="250" y="145">آپدیت Panda</text><text class="l-t-en" text-anchor="middle" x="250" y="165">site quality</text></g>
+<g><circle class="l-fill-a" cx="420" cy="110" r="9"></circle><text class="l-t-b" text-anchor="middle" x="420" y="80">2022 تا 2024</text><text class="l-t-sm" text-anchor="middle" x="420" y="145">Helpful Content</text><text class="l-t-sm" text-anchor="middle" x="420" y="165">و ادغامش در هسته</text></g>
+<g><circle class="l-fill-r l-pulse" cx="600" cy="110" r="11"></circle><text class="l-t-b" text-anchor="middle" x="600" y="80">امروز</text><text class="l-t-sm" text-anchor="middle" x="600" y="145">محتوای انبوه هوش مصنوعی</text><text class="l-t-sm" text-anchor="middle" x="600" y="165">«بدترش می کنه»</text></g>
+</svg>
+<figcaption>مشکل همون مشکل 2008 هست، فقط ابزار تولیدش عوض شده.</figcaption>
+</figure>
+<h3>پتنت <bdi>Panda</bdi> چی می گه</h3>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span>پتنت <bdi>Ranking search results</bdi> با شماره <code>US8682892</code> که <bdi>Navneet Panda</bdi> یکی از مخترع هاشه، یه ضریب اصلاح برای هر گروه از صفحه ها، مثلا یه سایت، تعریف می کنه. این ضریب از نسبت دو چیز ساخته می شه: تعداد لینک های مستقلی که به اون گروه داده شده، و تعداد کوئری های ارجاعی، یعنی جستجوهایی که مستقیم به اون سایت اشاره می کنن، مثل جستجوی اسم سایت.</p>
+</div>
+<figure aria-label="ضریب پتنت Panda" class="l-fig">
+<svg role="img" viewbox="0 0 720 230">
+<rect class="l-box-g" height="64" rx="14" width="250" x="60" y="40"></rect>
+<text class="l-t-b" text-anchor="middle" x="185" y="68">لینک های مستقل</text>
+<text class="l-t-en" text-anchor="middle" x="185" y="90">independent links</text>
+<path class="l-ln-a" d="M60 125 H310"></path>
+<rect class="l-box" height="64" rx="14" width="250" x="60" y="146"></rect>
+<text class="l-t-b" text-anchor="middle" x="185" y="174">کوئری های ارجاعی</text>
+<text class="l-t-en" text-anchor="middle" x="185" y="196">reference queries</text>
+<text class="l-t-b" style="font-size:22px" x="345" y="133">=</text>
+<rect class="l-box-a l-pulse" height="70" rx="16" width="270" x="390" y="90"></rect>
+<text class="l-t-b" text-anchor="middle" x="525" y="120">ضریب اصلاح سطح گروه</text>
+<text class="l-t-en" text-anchor="middle" x="525" y="144">group modification factor</text>
+</svg>
+<figcaption>ساده شده مفهوم پتنت. جزئیات محاسبه، مثل نرمال سازی و حدها، تو متن پتنت هست.</figcaption>
+</figure>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span>تو اسناد لو رفته هم فیلدهای <code>pandaDemotion</code> و <code>babyPandaV2Demotion</code> داخل همون مجموعه سیگنال های فشرده کیفیت هستن. یعنی مفهوم <bdi>Panda</bdi> از بین نرفته و هنوز جایی تو داده های کیفیت داره.</p>
+<p><span class="l-tag l-tag-inf">برداشت</span>ایده پشت <bdi>Panda</bdi> با حرف <bdi>Kim</bdi> درباره مزرعه های محتوا می خونه. سایتی که حجم زیادی محتوا داره ولی مردم مستقیم دنبالش نمی گردن و لینک مستقل نمی گیره، از نظر این مدل مشکوکه. سایتی که مردم اسمش رو سرچ می کنن و بقیه بدون درخواست بهش لینک می دن، نشون می ده یه منبع واقعیه.</p>
+</div>
+</section>
+<section class="l-chapter" data-short="NavBoost و Glue" id="ch6">
+<div class="l-ch-head"><div class="l-ch-num">فصل 06</div><h2>رفتار کاربر: <bdi>NavBoost</bdi> و <bdi>Glue</bdi></h2></div>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span><bdi>Eric Lehman</bdi>، مهندس سابق گوگل، تو دادگاه گفته: «<bdi>NavBoost</bdi> یه سیستم یادگیری ماشینی نیست. فقط یه جدول بزرگه. می گه برای این کوئری، این سند دو تا کلیک گرفت، برای این کوئری این سند سه تا کلیک، و همینطور. جمع زده شده و یه کم داده اضافه هم داره. ولی می تونی مثل یه جدول غول پیکر بهش فکر کنی.»</p>
+<p><span class="l-tag l-tag-doc">سند</span>یادداشت های <bdi>Nayak</bdi> دو تا جزئیات به این اضافه می کنن. <bdi>NavBoost</bdi> معیاریه از اینکه کاربرها، به تفکیک موقعیت مکانی و نوع دستگاه، چقدر روی یه سند برای یه کوئری کلیک می کنن و از سیزده ماه اخیر داده استفاده می کنه. و یه جدول کوئری به سند هست که از هر دو طرف استفاده می شه.</p>
+</div>
+<figure aria-label="جدول NavBoost" class="l-fig">
+<svg role="img" viewbox="0 0 720 260">
+<rect class="l-box" height="40" rx="10" width="640" x="40" y="20"></rect>
+<text class="l-t-b" text-anchor="middle" x="560" y="46">کوئری</text>
+<text class="l-t-b" text-anchor="middle" x="360" y="46">سند</text>
+<text class="l-t-b" text-anchor="middle" x="160" y="46">شمارش کلیک ها</text>
+<g class="l-t-sm">
+<text class="l-t-en" text-anchor="middle" x="560" y="92">"best laptop"</text><text class="l-t-en" text-anchor="middle" x="360" y="92">site-a.com/review</text>
+<rect class="l-fill-g l-grow" height="16" rx="4" width="140" x="90" y="80"></rect>
+<text class="l-t-en" text-anchor="middle" x="560" y="132">"best laptop"</text><text class="l-t-en" text-anchor="middle" x="360" y="132">site-b.com/list</text>
+<rect class="l-fill-g l-grow" height="16" rx="4" style="animation-delay:.2s" width="60" x="90" y="120"></rect>
+<text class="l-t-en" text-anchor="middle" x="560" y="172">"laptop deals"</text><text class="l-t-en" text-anchor="middle" x="360" y="172">site-a.com/review</text>
+<rect class="l-fill-g l-grow" height="16" rx="4" style="animation-delay:.4s" width="95" x="90" y="160"></rect>
+</g>
+<path class="l-ln" d="M40 196 H680"></path>
+<text class="l-t-sm" text-anchor="middle" x="360" y="224">تفکیک شده به موقعیت مکانی و نوع دستگاه، در پنجره سیزده ماهه</text>
+<text class="l-t-en" text-anchor="middle" x="360" y="248">query ⇄ document lookup table</text>
+</svg>
+<figcaption>مدل ساده جدول کوئری به سند که <bdi>Lehman</bdi> و <bdi>Nayak</bdi> توصیف کردن. اعدادش نمادینه.</figcaption>
+</figure>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span>یه ارائه داخلی گوگل به اسم <bdi>Lessons from the Deep</bdi> که دادستان ها ازش نقل کردن، <bdi>NavBoost</bdi> رو «یه سیستم شمارشی پرزرق و برق برای حفظ کردن کلیک ها» توصیف کرده.</p>
+<h3><bdi>Glue</bdi>: همون <bdi>NavBoost</bdi> برای کل صفحه نتایج</h3>
+<p><span class="l-tag l-tag-doc">سند</span><bdi>Nayak</bdi> تو دادگاه گفته «<bdi>Glue</bdi> فقط اسم دیگه <bdi>NavBoost</bdi> هست که بقیه اجزای صفحه رو هم شامل می شه». <bdi>Lehman</bdi> توضیح داده <bdi>NavBoost</bdi> کلیک روی نتایج برای کوئری ها رو ثبت می کنه، ولی صفحه نتایج انواع دیگه تعامل هم داره، و <bdi>Glue</bdi> سعی می کنه همه این تعامل ها رو روی بقیه اجزای صفحه ثبت کنه. یه سند داخلی هم از «<bdi>Glue Cache</bdi> (13 <bdi>months</bdi>)» اسم برده.</p>
+<p><span class="l-tag l-tag-doc">سند</span><bdi>Reid</bdi> تو شهادت نامه ش داده هایی که برای ساختن <bdi>Glue</bdi> استفاده می شن رو اینطوری شمرده: کوئری کاربر، موقعیت مکانی، زمان جستجو، اینکه کاربر چطور با چیزی که دیده تعامل کرده مثل <bdi>hover</bdi> و کلیک، همه نتایج وب که برگشتن و ترتیبشون، و همه اجزای ویژه صفحه نتایج و ترتیبشون، برای سیزده ماه گذشته. یافته های دادستان ها هم می گن مدل <bdi>Tangram</bdi> که تصمیم می گیره کدوم اجزای ویژه نشون داده بشن، از سیگنال های <bdi>Glue</bdi> استفاده می کنه.</p>
+</div>
+<figure aria-label="پنجره سیزده ماهه" class="l-fig">
+<svg role="img" viewbox="0 0 720 200">
+<g>
+<rect class="l-box" height="34" rx="8" width="640" x="40" y="70"></rect>
+<g class="l-t-en">
+<text x="60" y="130">-13m</text><text x="356" y="130">-6m</text><text x="650" y="130">now</text>
+</g>
+<rect class="l-fill-a" height="34" opacity=".35" rx="8" width="380" x="40" y="70">
+<animate attributename="x" dur="9s" repeatcount="indefinite" values="40;300;40"></animate>
+</rect>
+</g>
+<text class="l-t-b" text-anchor="middle" x="360" y="40">کلیک های قدیمی تا سیزده ماه تو حساب می مونن</text>
+<text class="l-t-sm" text-anchor="middle" x="360" y="170">تغییر امروز صفحه، با رفتار کاربرهای ماه های قبل میانگین گرفته می شه</text>
+</svg>
+<figcaption>پنجره داده <bdi>NavBoost</bdi> و <bdi>Glue.</bdi> برداشت این شکل تو متن پایین اومده.</figcaption>
+</figure>
+<h3>گوگل کلیک رو مستقیم پیش بینی نمی کنه</h3>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span>یادداشت های <bdi>Nayak</bdi> یه جمله مهم دارن: «گوگل از اینکه صرفا کلیک رو پیش بینی کنه پرهیز می کنه، چون کلیک راحت دستکاری می شه و معیار ضعیفی برای بهتر کردن تجربه کاربره.» <bdi>Nayak</bdi> یه داستان هم تعریف کرده. یه سیگنال قدیمی تعداد نمایش یه لینک رو با تعداد کلیک روش مقایسه می کرد. معلوم شد این معیار به جایگاه لینک وابسته ست، چون لینک جایگاه یک فقط به خاطر جایگاهش کلیک بیشتری می گیره. یه مهندس گوگل نسخه اصلاح شده ای ساخت که اثر جایگاه رو کنار می ذاشت.</p>
+<p><span class="l-tag l-tag-doc">سند</span>از طرف دیگه، یه مهندس گوگل به اسم <bdi>Parakh</bdi> تو دادگاه تایید کرده گوگل از سیگنال های کیفیتی که از جلسه های جستجوی کاربر درمیاد استفاده می کنه تا اعتبار نتایج مختلف رو تعیین کنه، و <bdi>Reid</bdi> گفته گوگل از بازخورد کاربر به عنوان سیگنال استفاده می کنه تا تصمیم بگیره نتیجه باکیفیت چیه.</p>
+<p><span class="l-tag l-tag-inf">برداشت</span>این دو تا با هم تناقض ندارن. گوگل کلیک خام رو هدف قرار نمی ده، ولی الگوی رفتار کاربر بعد از کلیک، یعنی برگشتن یا نبرگشتن و ادامه دادن یا ندادن جستجو، رو به عنوان یکی از ورودی های کیفیت و رتبه استفاده می کنه. برای همین ربات کلیک و بالا بردن مصنوعی <bdi>CTR</bdi> هم با سیستمی طراحی شده برای مقاومت در برابر دستکاری روبرو می شه، هم با پنجره سیزده ماهه که اثر کوتاه مدت رو رقیق می کنه.</p>
+<p><span class="l-tag l-tag-inf">برداشت</span>پنجره سیزده ماهه یه پیامد دیگه هم داره. اگه امروز صفحه ای رو بهتر کنی، رفتار کاربرهای ماه های گذشته هنوز تو جدول هست و تا جایگزین شدنش زمان می بره. این یکی از دلایلیه که برگشت بعد از افت کنده.</p>
+</div>
+</section>
+<section class="l-chapter" data-short="مدل های یادگیری عمیق" id="ch7">
+<div class="l-ch-head"><div class="l-ch-num">فصل 07</div><h2>مدل های یادگیری عمیق: <bdi>RankBrain</bdi>، <bdi>DeepRank</bdi> و <bdi>RankEmbed</bdi></h2></div>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span>به گفته <bdi>Nayak</bdi>، رتبه بندی سنتی گوگل به سبک <bdi>Okapi BM25</bdi> بود، یعنی یه تابع کلاسیک برای سنجیدن ربط سند به کوئری. بعد کم کم به سمت یادگیری ماشین و یادگیری عمیق رفت: <bdi>RankEmbed</bdi>، <bdi>RankBrain</bdi> و <bdi>DeepRank.</bdi> گوگل فهمید سیگنال های مدل <bdi>DeepRank</bdi> که بر پایه <bdi>BERT</bdi> هست رو می شه به سیگنال هایی شبیه سیگنال های سنتی تجزیه کرد، و ترکیب سیگنال های سنتی با سیگنال های پیش بینی شده نتیجه بهتری می ده.</p>
+<p><span class="l-tag l-tag-doc">سند</span>طبق یه سند داخلی گوگل که دادستان ها ازش نقل کردن، <bdi>RankBrain</bdi> «روی میلیاردها ترجیح دوتایی کلیک بین عنوان ها و سندها آموزش دیده».</p>
+</div>
+<figure aria-label="مدل دو رمزگذار RankEmbed" class="l-fig">
+<svg role="img" viewbox="0 0 720 270">
+<rect class="l-box" height="56" rx="12" width="170" x="40" y="30"></rect><text class="l-t-b" text-anchor="middle" x="125" y="63">کوئری</text>
+<rect class="l-box" height="56" rx="12" width="170" x="40" y="180"></rect><text class="l-t-b" text-anchor="middle" x="125" y="213">سند</text>
+<rect class="l-box-a" height="56" rx="12" width="150" x="250" y="30"></rect><text class="l-t-en" text-anchor="middle" x="325" y="63">encoder</text>
+<rect class="l-box-a" height="56" rx="12" width="150" x="250" y="180"></rect><text class="l-t-en" text-anchor="middle" x="325" y="213">encoder</text>
+<path class="l-ln-a l-flow" d="M210 58 H250 M210 208 H250 M400 58 L520 120 M400 208 L520 146"></path>
+<circle class="l-box-g" cx="560" cy="133" r="44"></circle>
+<text class="l-t-b" text-anchor="middle" x="560" y="128">فاصله</text>
+<text class="l-t-en" text-anchor="middle" x="560" y="150">dot product</text>
+<text class="l-t-sm" text-anchor="middle" x="560" y="210">خیلی سریع</text>
+<text class="l-t-sm" text-anchor="middle" x="560" y="232">قوی روی کوئری پرتکرار</text>
+<text class="l-t-sm" text-anchor="middle" x="560" y="254">ضعیف روی دم بلند</text>
+</svg>
+<figcaption><bdi>RankEmbed</bdi> کوئری و سند رو جدا جدا تو یه فضای برداری می بره و ربطشون رو با فاصله می سنجه.</figcaption>
+</figure>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span><bdi>Nayak</bdi> گفته <bdi>RankEmbed</bdi> یه مدل دو رمزگذاره که کوئری و سند رو تو فضای برداری می بره، و این فضا ویژگی های معنایی کوئری و سند رو همراه با سیگنال های دیگه در نظر می گیره. بازیابی و رتبه بندی بعد با یه ضرب داخلی انجام می شه. به گفته اون خیلی سریعه، روی کوئری های رایج کیفیت بالایی داره ولی روی کوئری های دم بلند ممکنه ضعیف عمل کنه. گوگل <bdi>RankEmbed</bdi> رو با نمونه ای از داده جستجوی فقط یک ماه آموزش داده. قاضی <bdi>Mehta</bdi> هم تو رای نوشته محصولی به اسم <bdi>FastSearch</bdi> بر پایه سیگنال های <bdi>RankEmbed</bdi> ساخته شده و برای پاسخ های مدل های هوش مصنوعی گوگل استفاده می شه.</p>
+<p><span class="l-tag l-tag-doc">سند</span><bdi>Nayak</bdi> گفته گوگل برای مدل های یادگیری ماشین از داده کمتر و کمتری استفاده می کنه، مثلا 90 روز یا 60 روز. و گفته گوگل در حال بازطراحی کل سیستم جستجو از پایه ست، طوری که مدل زبانی نقش پررنگ تری داشته باشه، و داره فکر می کنه اجزای بنیادی مثل رتبه بندی، بازیابی و نمایش نتایج با وجود مدل های زبانی چطور می تونن از نو طراحی بشن.</p>
+<p><span class="l-tag l-tag-doc">سند</span><bdi>Nayak</bdi> یه نکته دیگه هم گفته که به آپدیت ها ربط داره: گوگل بعضی سیگنال ها رو کنار می ذاره، مثلا وقتی سیگنال بهتری ساخته می شه، وقتی یه سیگنال بد عمل می کنه، یا وقتی کارایی یه سیگنال با تغییر ماهیت اینترنت در طول زمان کم می شه.</p>
+<p><span class="l-tag l-tag-inf">برداشت</span>سیستم ها با سرعت های مختلف عوض می شن. سیگنال هایی مثل <bdi>NavBoost</bdi> سیزده ماه حافظه دارن، مدل های یادگیری ماشین با پنجره های کوتاه تر مثل یکی دو ماه دوباره آموزش می بینن، و <bdi>Q*</bdi> تقریبا ثابته. آپدیت هسته می تونه هر کدوم از این ها رو جابه جا کنه یا یه سیگنال قدیمی رو با جدید عوض کنه. برای همین دو آپدیت هسته ممکنه روی یه سایت اثر کاملا متفاوت داشته باشن.</p>
+</div>
+</section>
+<section class="l-chapter" data-short="اسپم و دمشن ها" id="ch8">
+<div class="l-ch-head"><div class="l-ch-num">فصل 08</div><h2>امتیاز اسپم و دمشن ها</h2></div>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span>طبق حکم دادگاه، گوگل باید برای هر سند تو ایندکسش یه <bdi>spam score</bdi> به رقبای واجد شرایط می داد. یعنی هر صفحه ذخیره شده یه امتیاز اسپم داره. <bdi>Reid</bdi> تو شهادت نامه ش گفته «مبارزه با اسپم به پنهان موندنش وابسته ست، چون اطلاع بیرونی از مکانیزم ها یا سیگنال های مبارزه با اسپم ارزش اون ها رو از بین می بره».</p>
+<p><span class="l-tag l-tag-doc">سند</span><bdi>Reid</bdi> یه سناریوی مشخص هم آورده: اسپمرها معمولا سایت های معتبر رو می خرن یا هک می کنن و محتواشون رو با اسپم عوض می کنن، و اگه به امتیازهای اسپم گوگل دسترسی داشته باشن، دقیقا می رن سراغ صفحه هایی که گوگل کم خطر تشخیص داده. همچنین گفته روند ساختن و بهتر کردن این سیگنال ها و بقیه سیگنال های رتبه بندی، کار مداوم صدها مهندس و میلیون ها دلار هزینه سالانه برای ارزیاب های انسانیه که عملکرد سیگنال ها رو می سنجن.</p>
+</div>
+<div class="l-quote">
+<q>مبارزه با اسپم به پنهان موندنش وابسته ست، چون اطلاع بیرونی از مکانیزم ها یا سیگنال های مبارزه با اسپم ارزش اون مکانیزم ها و سیگنال ها رو از بین می بره.</q>
+<div class="l-en-q">“Fighting spam depends on obscurity, as external knowledge of spam-fighting mechanisms or signals eliminates the value of those mechanisms and signals.”</div>
+<div class="l-src">شهادت نامه <bdi>Elizabeth Reid</bdi>، بند 15، ژانویه 2026</div>
+</div>
+<h3>دمشن هایی که اسمشون تو اسناد لو رفته اومده</h3>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span>اسناد لو رفته کلی فیلد دارن که اسمشون صریحا <bdi>demotion</bdi> یعنی پایین آوردن رتبه ست. وجود این فیلدها یعنی گوگل این امتیازها رو ذخیره می کنه، ولی وزنشون و اینکه کجا و چطور اعمال می شن رو نشون نمی ده.</p>
+</div>
+<dl class="l-gloss">
+<div><dt>pandaDemotion · babyPandaV2Demotion</dt><dd>دمشن های خانواده <bdi>Panda</bdi> در سیگنال های فشرده کیفیت</dd></div>
+<div><dt>navDemotion</dt><dd>دمشن مرتبط با سیستم <bdi>nav</bdi>، توضیحش تو سند کوتاهه</dd></div>
+<div><dt>serpDemotion</dt><dd>دمشن مرتبط با سیگنال های صفحه نتایج، توضیحش تو سند کوتاهه</dd></div>
+<div><dt>productReviewPDemotePage · Site</dt><dd>دمشن نقدهای محصول کم کیفیت، در سطح صفحه و سایت</dd></div>
+<div><dt>exactMatchDomainDemotion</dt><dd>دمشن دامنه ای که دقیقا عین کلمه کلیدیه</dd></div>
+<div><dt>anchorMismatchDemotion</dt><dd>اسمش به ناهمخوانی انکر لینک و صفحه مقصد اشاره داره</dd></div>
+<div><dt>unauthoritativeScore · lowQuality</dt><dd>امتیازهای غیرمعتبر بودن و کیفیت پایین</dd></div>
+<div><dt>scamness</dt><dd>امتیاز کلاهبرداری بودن صفحه</dd></div>
+</dl>
+<div class="l-prose" style="margin-top:16px">
+<p><span class="l-tag l-tag-inf">برداشت</span>سه لایه ای که <bdi>Reid</bdi> توضیح داده، یعنی پرهیز از خزیدن اسپم شناخته شده، برچسب زدن موقع ایندکس و دمشن لحظه ای موقع نمایش، نشون می ده اسپم و کیفیت پایین فقط تو رتبه بندی جریمه نمی شن. یه صفحه ممکنه هیچوقت ایندکس نشه، یا ایندکس بشه و برچسب بخوره و تو طبقه کم استفاده بمونه، یا تو نتایج بیاد و همون لحظه پایین کشیده بشه. برای همین علامت افت هم می تونه هر کدوم از این سه شکل باشه.</p>
+</div>
+</section>
+<section class="l-chapter" data-short="تازگی و طبقه بندی" id="ch9">
+<div class="l-ch-head"><div class="l-ch-num">فصل 09</div><h2>تازگی محتوا و ارتباطش با طبقه بندی ایندکس</h2></div>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span><bdi>Reid</bdi> گفته فناوری خزش گوگل اجازه می ده صفحه های تازه مثل سایت های خبری بیشتر خزیده بشن، و همزمان سایت ها زیر بار نرن. گوگل علاوه بر سیگنال ها، برای گرفتن سریع محتوای تازه فید داده هم تهیه می کنه. اون گفته اطلاعات زمان بندی خزش گوگل «بینشی درباره سیگنال های اختصاصی تازگی و ساختار طبقه بندی ایندکس» به رقبا می ده.</p>
+<p><span class="l-tag l-tag-doc">سند</span>دادستان ها هم نوشتن سیگنال های تازگی گوگل از داده کلیک و کوئری درمیان و یه کارشناس توضیح داده سیستمی به اسم <bdi>Instant Glue</bdi> از داده کلیک و کوئری استفاده می کنه تا تشخیص بده کدوم نتایج جدید یا تازه به کوئری کاربر مربوط هستن.</p>
+<p><span class="l-tag l-tag-doc">سند</span>تو اسناد لو رفته هم برای هر صفحه چند تاریخ جدا ذخیره می شه: <code>bylineDate</code> یعنی تاریخی که تو صفحه نوشته شده، <code>syntacticDate</code> یعنی تاریخی که از آدرس یا عنوان درمیاد، و <code>semanticDate</code> یعنی تاریخی که از خود محتوا حساب می شه. کنارشون <code>lastSignificantUpdate</code> هم هست، یعنی تاریخ آخرین تغییر معنادار.</p>
+</div>
+<figure aria-label="چند تاریخ یک صفحه" class="l-fig">
+<svg role="img" viewbox="0 0 720 230">
+<rect class="l-box" height="190" rx="16" width="220" x="250" y="20"></rect>
+<rect class="l-fill-m" height="14" rx="4" width="180" x="270" y="40"></rect>
+<rect class="l-fill-a" height="10" rx="4" width="110" x="270" y="64"></rect>
+<rect class="l-fill-m" height="8" rx="4" width="180" x="270" y="90"></rect><rect class="l-fill-m" height="8" rx="4" width="160" x="270" y="106"></rect><rect class="l-fill-m" height="8" rx="4" width="170" x="270" y="122"></rect><rect class="l-fill-m" height="8" rx="4" width="120" x="270" y="138"></rect>
+<path class="l-ln-a" d="M380 69 H520"></path><text class="l-t-en" x="530" y="74">bylineDate</text>
+<path class="l-ln-a" d="M450 47 H520"></path><text class="l-t-en" x="530" y="52">syntacticDate</text>
+<path class="l-ln-g" d="M450 126 H520"></path><text class="l-t-en" x="530" y="131">semanticDate</text>
+<path class="l-ln-g" d="M250 180 H200"></path><text class="l-t-en" text-anchor="end" x="190" y="185">lastSignificantUpdate</text>
+<text class="l-t-sm" text-anchor="end" x="190" y="80">اگه تاریخ نوشته شده</text>
+<text class="l-t-sm" text-anchor="end" x="190" y="102">با محتوا نخونه</text>
+<text class="l-t-sm" text-anchor="end" x="190" y="124">ناهمخوانی دیده می شه</text>
+</svg>
+<figcaption>گوگل تاریخ ادعا شده و تاریخ واقعی تغییر محتوا رو جدا نگه می داره.</figcaption>
+</figure>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span>گوگل تو مستندات رسمی خودش پرسیده آیا تاریخ صفحه رو عوض می کنی تا تازه به نظر برسه در حالی که محتوا عوض نشده، و آیا کلی محتوا اضافه یا حذف می کنی فقط به امید اینکه سایت تازه تر به نظر برسه. این ها رو تو لیست کارهایی آورده که به جای مردم، برای موتور جستجو انجام می شن.</p>
+<p><span class="l-tag l-tag-inf">برداشت</span>تازگی یه سیگنال تنها نیست. هم روی دفعات خزش اثر داره، هم روی طبقه ایندکس، هم موقع جستجو روی چیدن نتایج. صفحه ای که محتواش واقعا به روز می شه، با این چند تا تاریخ همخوانی نشون می ده. صفحه ای که فقط تاریخش عوض می شه، ناهمخوانی نشون می ده.</p>
+</div>
+</section>
+<section class="l-chapter" data-short="پتنت های کیفیت" id="ch10">
+<div class="l-ch-head"><div class="l-ch-num">فصل 10</div><h2>پتنت های کیفیت، از کلاسیک تا 2024</h2></div>
+<div class="l-prose">
+<p>یادت باشه پتنت طراحی رو نشون می ده نه لزوما استفاده امروز. ولی وقتی مفهوم یه پتنت با یادداشت های دادگاه و اسناد لو رفته جور درمیاد، ارزشش خیلی بیشتر می شه.</p>
+<h3>پتنت های کلاسیک کیفیت سایت</h3>
+<p><span class="l-tag l-tag-doc">سند</span>پتنت <bdi>Site quality score</bdi> با شماره <code>US9031929</code> روشی رو توضیح می ده که در اون امتیاز کیفیت یه سایت از رفتار کاربر حساب می شه، از جمله اینکه کاربرها چقدر جستجوهایی انجام می دن که به اون سایت اشاره داره و وقتی نتیجه ای از اون سایت می بینن چقدر انتخابش می کنن. پتنت <bdi>Predicting site quality</bdi> با شماره <code>US9767157</code> روشی رو توضیح می ده که در اون کیفیت سایتی که هنوز داده کافی نداره، از روی سایت های مشابهی که داده دارن پیش بینی می شه.</p>
+<p><span class="l-tag l-tag-inf">برداشت</span>این دو پتنت با حرف <bdi>Kim</bdi> که <bdi>Q*</bdi> عمدتا سطح سایته، و با فیلد <code>predictedDefaultNsr</code> در اسناد لو رفته جور درمیان. سایت تازه ممکنه قبل از اینکه داده کافی جمع بشه، امتیاز پیش بینی شده بگیره.</p>
+<h3>پتنت 2024: <bdi>PageRank</bdi> به عنوان امتیاز کیفیت</h3>
+<p><span class="l-tag l-tag-doc">سند</span>پتنت <code>US20250348498A1</code> با عنوان <bdi>Providing context for an image</bdi>، که اولویتش می 2024 هست و هنوز در حال بررسیه، درباره پیدا کردن منشا و زمینه یه تصویره. ولی یه جمله کلیدی داره: «فیلتر کیفیت ممکنه برای حذف سندهایی استفاده بشه که امتیاز کیفیتشون زیر آستانه کیفیت سنده. امتیاز کیفیت ممکنه امتیازی رو نشون بده که سیستم ایندکس به سند داده. <bdi>PageRank</bdi> نمونه ای از امتیاز کیفیت یه سنده.»</p>
+</div>
+<div class="l-quote">
+<q>امتیاز کیفیت ممکنه امتیازی رو نشون بده که سیستم ایندکس به سند داده. <bdi>PageRank</bdi> نمونه ای از امتیاز کیفیت یه سنده.</q>
+<div class="l-en-q">“The quality score may reflect a score assigned to the document by the indexing system 128. PageRank is an example of a quality score for a document.”</div>
+<div class="l-src">پتنت <bdi>US20250348498A1</bdi>، گوگل، اولویت می 2024</div>
+</div>
+<figure aria-label="فیلتر کیفیت پیش از رتبه بندی" class="l-fig">
+<svg role="img" viewbox="0 0 720 220">
+<g class="l-fill-m">
+<circle cx="60" cy="60" r="8"></circle><circle cx="90" cy="90" r="8"></circle><circle cx="60" cy="120" r="8"></circle><circle cx="100" cy="150" r="8"></circle><circle cx="70" cy="170" r="8"></circle><circle cx="110" cy="50" r="8"></circle>
+</g>
+<path class="l-ln-a l-flow" d="M140 110 H260"></path>
+<path class="l-box-a" d="M260 40 L380 90 V130 L260 180 Z"></path>
+<text class="l-t-b" text-anchor="middle" x="315" y="104">فیلتر</text>
+<text class="l-t-en" text-anchor="middle" x="315" y="126">quality ≥ threshold</text>
+<path class="l-ln-g l-flow" d="M380 110 H500"></path>
+<g class="l-fill-g"><circle cx="540" cy="90" r="8"></circle><circle cx="570" cy="125" r="8"></circle></g>
+<text class="l-t-sm" x="610" y="100">کاندیدای رتبه بندی</text>
+<path class="l-ln-r" d="M320 180 V205 H520" stroke-dasharray="4 5"></path>
+<text class="l-t-sm" style="fill:var(--bad)" x="530" y="210">حذف قبل از رتبه بندی</text>
+</svg>
+<figcaption>مفهوم فیلتر کیفیت تو این پتنت: سندهای زیر آستانه حتی به مرحله رتبه بندی نمی رسن.</figcaption>
+</figure>
+<div class="l-prose">
+<p><span class="l-tag l-tag-inf">برداشت</span>این پتنت درباره جستجوی تصویره و نباید عینا به جستجوی وب تعمیم داد. ولی دو چیز رو تایید می کنه که با بقیه اسناد این کتاب جور درمیاد: گوگل در 2024 هنوز <bdi>PageRank</bdi> رو امتیاز کیفیت سند می دونه، و این امتیاز تو سیستم ایندکس ذخیره می شه و می تونه به عنوان آستانه برای کنار گذاشتن سندها قبل از رتبه بندی استفاده بشه.</p>
+<h3>پتنت 2025: امتیاز اعتبار منبع در پاسخ هوش مصنوعی</h3>
+<p><span class="l-tag l-tag-doc">سند</span>پتنت <code>US20260211889A1</code> با عنوان <bdi>System for controlling response reliability</bdi> روشی رو توضیح می ده که در اون هر تیکه متنی که برای جواب دادن به کوئری بازیابی شده یه <bdi>credibility score</bdi> داره، و مدل زبانی تو تولید جواب، وزن توجه بیشتری به منابع معتبرتر می ده. وضعیت این درخواست تو <bdi>Google Patents</bdi> «رها شده» ثبت شده.</p>
+<p><span class="l-tag l-tag-inf">برداشت</span>این پتنت درباره رتبه بندی ارگانیک نیست و رها هم شده، پس نباید روش حساب کرد. فقط نشون می ده ایده امتیاز اعتبار منبع از رتبه بندی ارگانیک به طراحی جواب های هوش مصنوعی هم کشیده شده.</p>
+</div>
+</section>
+<div class="l-part" id="part2">
+<div class="l-pn">PART TWO</div>
+<h2 id="s12">موقع آپدیت هسته چی کار کنیم</h2>
+<p>صبر فقط برای دو هفته ای که آپدیت در حال انتشاره درسته. قبلش آماده می شیم، حینش داده جمع می کنیم و بعدش با همون سیستم هایی که تو قسمت اول دیدیم تشخیص می دیم و اقدام می کنیم.</p>
+</div>
+<section class="l-chapter" data-short="آپدیت هسته چیه" id="ch11">
+<div class="l-ch-head"><div class="l-ch-num">فصل 11</div><h2>آپدیت هسته چیه و چی نیست</h2></div>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span>طبق صفحه رسمی گوگل، آپدیت هسته تغییرات گسترده ایه که چند بار در سال تو سیستم های جستجو داده می شه و «هدفش سایت ها یا صفحه های خاصی نیست». گوگل اضافه کرده آپدیت های هسته کوچیک تری هم انجام می ده که اعلام نمی شن چون به طور گسترده دیده نمی شن، و بهبودهای یه سایت می تونه بعد از همین آپدیت های کوچیک هم اثرش رو نشون بده.</p>
+<p><span class="l-tag l-tag-doc">سند</span>گوگل درباره زمان گفته بعضی تغییرات ظرف چند روز اثر می ذارن، ولی ممکنه سیستم ها چند ماه لازم داشته باشن تا مطمئن بشن یه سایت به طور مداوم محتوای مفید تولید می کنه. اگه بعد از چند ماه اثری ندیدی، آپدیت هسته بعدی فرصت بعدیه. و صریح گفته ایجاد تغییر تضمینی برای اثر قابل توجه نیست.</p>
+</div>
+<figure aria-label="جای آپدیت هسته در سیستم" class="l-fig">
+<svg role="img" viewbox="0 0 720 240">
+<g><rect class="l-box" height="70" rx="14" width="150" x="20" y="40"></rect><text class="l-t-b" text-anchor="middle" x="95" y="72">خزش و طبقه</text><text class="l-t-en" text-anchor="middle" x="95" y="96">crawl · tier</text></g>
+<g><rect class="l-box-a" height="70" rx="14" width="150" x="195" y="40"></rect><text class="l-t-b" text-anchor="middle" x="270" y="72">کیفیت</text><text class="l-t-en" text-anchor="middle" x="270" y="96">Q* · PageRank</text></g>
+<g><rect class="l-box-g" height="70" rx="14" width="150" x="370" y="40"></rect><text class="l-t-b" text-anchor="middle" x="445" y="72">رفتار کاربر</text><text class="l-t-en" text-anchor="middle" x="445" y="96">NavBoost · Glue</text></g>
+<g><rect class="l-box" height="70" rx="14" width="150" x="545" y="40"></rect><text class="l-t-b" text-anchor="middle" x="620" y="72">مدل ها</text><text class="l-t-en" text-anchor="middle" x="620" y="96">RankEmbed · DeepRank</text></g>
+<path class="l-ln-r l-flow" d="M95 150 V110 M270 150 V110 M445 150 V110 M620 150 V110 M95 150 H620"></path>
+<rect class="l-box-r l-pulse" height="56" rx="14" width="230" x="245" y="160"></rect>
+<text class="l-t-b" text-anchor="middle" x="360" y="186">آپدیت هسته</text>
+<text class="l-t-sm" text-anchor="middle" x="360" y="206">وزن، آستانه یا خود سیگنال رو عوض می کنه</text>
+</svg>
+<figcaption>آپدیت هسته به یه سیستم خاص محدود نیست و می تونه هر کدوم از این ایستگاه ها رو جابه جا کنه. این شکل برداشته و خود گوگل نگفته هر آپدیت دقیقا کدوم ها رو عوض می کنه.</figcaption>
+</figure>
+<div class="l-prose">
+<p><span class="l-tag l-tag-inf">برداشت</span>با دونسته های قسمت اول، سه نوع اثر آپدیت هسته قابل تصوره. اگه محاسبه کیفیت سطح سایت عوض بشه، اثرش کل سایت رو می گیره. اگه آستانه ها و منحنی های ربط به کوئری عوض بشن، اثرش دسته ای از کوئری ها رو می گیره. و اگه آستانه کیفیت ایندکس عوض بشه، اثرش به شکل کم شدن خزش و بیرون افتادن صفحه ها از ایندکس دیده می شه. قسمت دوم کتاب روی تشخیص همین سه نوع اثر ساخته شده.</p>
+</div>
+</section>
+<section class="l-chapter" data-short="قبل از آپدیت" id="ch12">
+<div class="l-ch-head"><div class="l-ch-num">فصل 12</div><h2>قبل از آپدیت: نتیجه از قبل ساخته شده</h2></div>
+<div class="l-prose">
+<p><span class="l-tag l-tag-inf">برداشت</span>نتیجه یه آپدیت هسته تو روز آپدیت ساخته نمی شه. <bdi>Q*</bdi> تقریبا ثابته و از ماه ها رفتار و محتوای سایت ساخته شده، <bdi>NavBoost</bdi> و <bdi>Glue</bdi> سیزده ماه حافظه دارن، و برچسب های اسپم و کیفیت موقع ایندکس روی صفحه ها نشستن. یعنی کاری که سال گذشته کردی، بیشتر از کاری که هفته قبل از آپدیت می کنی تعیین کننده ست.</p>
+<p>چیزی که قبل از آپدیت از دستت برمیاد، ساختن یه خط مبنای دقیقه تا بعد از آپدیت بتونی مقایسه درست کنی:</p>
+</div>
+<ul class="l-checks">
+<li><span>از گزارش <bdi>Performance</bdi> سرچ کنسول خروجی بگیر، جدا برای کوئری ها، صفحه ها، کشورها و دستگاه ها، برای چهار هفته اخیر. سرچ کنسول فقط 16 ماه داده نگه می داره و خروجی خودت تنها نسخه دائمیه.</span></li>
+<li><span>از گزارش <bdi>Crawl Stats</bdi> عکس بگیر: تعداد درخواست های خزش در روز، میانگین زمان پاسخ و توزیع بر اساس نوع فایل و هدف خزش. طبق فصل 2، دفعات خزش نشونه طبقه ایه که گوگل برای صفحه ها در نظر گرفته.</span></li>
+<li><span>از گزارش <bdi>Page indexing</bdi> وضعیت فعلی رو ثبت کن، مخصوصا تعداد <bdi>Crawled currently not indexed</bdi> و <bdi>Discovered currently not indexed.</bdi></span></li>
+<li><span>اگه به لاگ سرور دسترسی داری، دفعات خزش <bdi>Googlebot</bdi> به تفکیک پوشه های سایت رو ثبت کن. این دقیق ترین داده برای دیدن تغییر طبقه یه بخش از سایته.</span></li>
+<li><span>یه دفتر تغییرات داشته باش: هر تغییر قالب، ساختار آدرس، حذف یا ادغام محتوا، تغییر هاست و هر کمپین لینک با تاریخ. بدون این، بعد از آپدیت نمی تونی اثر آپدیت رو از اثر کار خودت جدا کنی.</span></li>
+<li><span>کوئری های مهم رو به چند دسته تقسیم کن: برندی، تجاری، اطلاعاتی و هر دسته مهم دیگه. افت کوئری های برندی معمولا یه داستان کاملا متفاوت از افت کوئری های اطلاعاتیه.</span></li>
+</ul>
+</section>
+<section class="l-chapter" data-short="حین رول اوت" id="ch13">
+<div class="l-ch-head"><div class="l-ch-num">فصل 13</div><h2>حین رول اوت: دست نزن ولی چشم هم نبند</h2></div>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span>انتشار آپدیت هسته معمولا حدود دو هفته طول می کشه و گوگل شروع و پایانش رو تو <bdi>Search Status Dashboard</bdi> اعلام می کنه. تو این مدت نوسان طبیعیه، چون تغییرات به تدریج تو مراکز داده و سیستم های مختلف پخش می شن.</p>
+</div>
+<div class="l-phase">
+<div><i>WEEK −4…0</i><b>قبل</b><span>خط مبنا، دفتر تغییرات، دسته بندی کوئری ها</span></div>
+<div><i>ROLLOUT ~2W</i><b>حین انتشار</b><span>تغییر بزرگ نده، فقط داده جمع کن</span></div>
+<div><i>+1 WEEK</i><b>یه هفته صبر</b><span>بعد از اعلام پایان، تا داده پایدار بشه</span></div>
+<div><i>ANALYZE</i><b>تشخیص و اقدام</b><span>مقایسه با هفته قبل از شروع</span></div>
+</div>
+<div class="l-pair">
+<div class="l-lo"><b>حین رول اوت نکن</b>تغییر ساختار آدرس، حذف دسته جمعی صفحه ها، عوض کردن قالب، کمپین لینک سازی سنگین، یا بازنویسی عجولانه صفحه هایی که روز اول افت کردن. هر تغییر بزرگ، تشخیص اثر آپدیت رو غیرممکن می کنه.</div>
+<div class="l-hi"><b>حین رول اوت بکن</b>هر روز <bdi>Crawl Stats</bdi> و <bdi>Page indexing</bdi> رو ثبت کن، صفحه ها و کوئری هایی که جابه جا می شن رو یادداشت کن، و ببین کدوم سایت ها تو نتایج کوئری های اصلیت جای تو رو گرفتن. این داده ها بعدا مواد اصلی تشخیص هستن.</div>
+</div>
+<div class="l-prose">
+<p><span class="l-tag l-tag-inf">برداشت</span>طبق فصل 2، دفعات خزش به انتظار گوگل از نمایش صفحه تو نتایج وصله. اگه حین یا بعد از آپدیت خزش یه بخش از سایت به طور پایدار کم شد، این علامت رو جدی بگیر، حتی قبل از اینکه افت رتبه کامل دیده بشه. ولی قبلش مطمئن شو مشکل فنی مثل خطای سرور یا کندی پاسخ نداری، چون اون ها هم خزش رو کم می کنن.</p>
+</div>
+</section>
+<section class="l-chapter" data-short="تشخیص بعد از آپدیت" id="ch14">
+<div class="l-ch-head"><div class="l-ch-num">فصل 14</div><h2>بعد از آپدیت: تشخیص درست</h2></div>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span>گوگل تو صفحه رسمی آپدیت هسته گفته اول مطمئن شو انتشار تموم شده، بعد «حداقل یه هفته کامل بعد از تموم شدن آپدیت هسته صبر کن» و بعد داده سرچ کنسول رو با هفته قبل از شروع انتشار مقایسه کن. همچنین گفته افت کوچیک، مثلا از جایگاه 2 به 4، اقدام شدید لازم نداره، ولی افت بزرگ و پایدار، مثلا از 4 به 29، بررسی عمیق کل سایت و صفحه هایی که بیشترین اثر رو گرفتن لازم داره.</p>
+</div>
+<figure aria-label="افت کوچک و بزرگ" class="l-fig">
+<svg role="img" viewbox="0 0 720 230">
+<text class="l-t-b" text-anchor="middle" x="180" y="28">افت کوچیک</text>
+<text class="l-t-b" text-anchor="middle" x="540" y="28">افت بزرگ و پایدار</text>
+<path class="l-ln" d="M60 50 V200 M420 50 V200"></path>
+<g class="l-t-en"><text text-anchor="end" x="50" y="62">1</text><text text-anchor="end" x="50" y="200">30</text><text text-anchor="end" x="410" y="62">1</text><text text-anchor="end" x="410" y="200">30</text></g>
+<path class="l-ln-a" d="M70 63 H180 L200 72 H300"></path>
+<circle class="l-fill-a" cx="180" cy="63" r="5"></circle><circle class="l-fill-a" cx="200" cy="72" r="5"></circle>
+<text class="l-t-sm" text-anchor="middle" x="190" y="110">2 به 4</text>
+<text class="l-t-sm" text-anchor="middle" x="190" y="132">اقدام شدید لازم نیست</text>
+<path class="l-ln-r" d="M430 72 H540 L560 190 H660"></path>
+<circle class="l-fill-r" cx="540" cy="72" r="5"></circle><circle class="l-fill-r l-pulse" cx="560" cy="190" r="5"></circle>
+<text class="l-t-sm" text-anchor="middle" x="620" y="120">4 به 29</text>
+<text class="l-t-sm" text-anchor="middle" x="620" y="142">بررسی عمیق کل سایت</text>
+</svg>
+<figcaption>دو مثال خود گوگل از صفحه رسمی آپدیت هسته.</figcaption>
+</figure>
+<h3>الگوی افتت رو پیدا کن</h3>
+<div class="l-prose"><p>روی هر الگو بزن تا ببینی با دونسته های قسمت اول، کدوم سیستم ها احتمال بیشتری دارن و چی رو باید چک کنی. این ها برداشت از اسناد هستن نه نسخه قطعی.</p></div>
+<div class="l-diag" id="diag">
+<div class="l-diag-tabs" role="tablist">
+<button aria-selected="true" data-t="d1" role="tab">کل سایت افت کرده</button>
+<button aria-selected="false" data-t="d2" role="tab">یه بخش یا پوشه</button>
+<button aria-selected="false" data-t="d3" role="tab">دسته ای از کوئری ها</button>
+<button aria-selected="false" data-t="d4" role="tab">صفحه ها از ایندکس رفتن</button>
+</div>
+<div class="l-diag-panel l-on" id="d1" role="tabpanel">
+<h4>افت یکنواخت در اکثر صفحه ها و کوئری ها</h4>
+<p>این الگو با سیگنال هایی جور درمیاد که به کل سایت بسته ان. <bdi>Kim</bdi> گفته <bdi>Q*</bdi> عمدتا ثابت و سطح سایته، و تو اسناد لو رفته <code>siteAuthority</code> از <bdi>NSR</bdi> میاد و تو <bdi>Q*</bdi> اعمال می شه.</p>
+<p>چک کن: آیا کیفیت کلی سایت، نسبت محتوای ضعیف به قوی، و اعتبار منبع از نگاه یه آدم بی طرف دچار مشکله؟ آیا سایت حجم زیادی محتوای انبوه و تکراری داره، همون مشکلی که <bdi>Kim</bdi> و <bdi>Panda</bdi> باهاش شروع کردن؟</p>
+<div class="l-sys"><code>Q*</code><code>siteAuthority</code><code>NSR</code><code>pandaDemotion</code></div>
+</div>
+<div class="l-diag-panel" id="d2" role="tabpanel">
+<h4>افت متمرکز روی یه پوشه، زیردامنه یا نوع صفحه</h4>
+<p>این الگو نشون می ده مشکل به یه بخش محدوده. تو اسناد لو رفته، کیفیت برای تیکه های سایت مثل پوشه ها هم جدا حساب می شه، و <bdi>Reid</bdi> گفته طبقه ایندکس برای هر صفحه جدا تعیین می شه.</p>
+<p>چک کن: <bdi>Crawl Stats</bdi> و لاگ سرور همون بخش رو با قبل مقایسه کن. اگه خزش همون بخش کم شده، احتمالا طبقه ش پایین اومده. محتوای اون بخش رو با رقبای برنده مقایسه کن.</p>
+<div class="l-sys"><code>sitechunk</code><code>tiering</code><code>crawl rate</code></div>
+</div>
+<div class="l-diag-panel" id="d3" role="tabpanel">
+<h4>افت فقط برای یه نوع کوئری، با بقیه سالم</h4>
+<p>این الگو با سیگنال های وابسته به کوئری جور درمیاد، یعنی <bdi>Topicality</bdi> و <bdi>NavBoost.</bdi> ممکنه گوگل برداشتش از نیت اون کوئری ها رو عوض کرده باشه، یا رفتار کاربرها روی اون کوئری ها به نفع رقیب بوده.</p>
+<p>چک کن: صفحه اول اون کوئری ها رو قبل و بعد مقایسه کن. نوع نتایج عوض شده؟ مثلا جای مقاله ها رو صفحه محصول یا انجمن گرفته؟ اگه بله، نیت جستجو عوض شده، نه کیفیت تو.</p>
+<div class="l-sys"><code>T*</code><code>ABC</code><code>NavBoost</code><code>Glue</code></div>
+</div>
+<div class="l-diag-panel" id="d4" role="tabpanel">
+<h4>افزایش <bdi>Crawled currently not indexed</bdi> و کم شدن صفحه های ایندکس شده</h4>
+<p>این همون غربال اولیه ایه که تو فصل 2 دیدیم. <bdi>Reid</bdi> گفته خزش با سیگنال های کیفیت صفحه هدایت می شه و صفحه ها موقع ایندکس برچسب اسپم و تکراری می خورن. پتنت 2024 هم یه فیلتر کیفیت با آستانه رو توضیح می ده.</p>
+<p>چک کن: صفحه هایی که بیرون افتادن چه وجه مشترکی دارن؟ نازک، تکراری، تولید انبوه یا بی ارزش برای کاربر؟ اگه آستانه کیفیت بالا رفته باشه، این صفحه ها اولین قربانی هستن.</p>
+<div class="l-sys"><code>spam score</code><code>duplicate</code><code>quality threshold</code></div>
+</div>
+</div>
+<ul class="l-checks">
+<li><span>نتایج برنده ها رو ببین: چه کسی جای تو رو گرفته و چه چیزی داره که تو نداری. گوگل خودش پیشنهاد داده از چند نفر بی طرف و قابل اعتماد بخوای سایتت رو ارزیابی کنن.</span></li>
+<li><span>افت رو با فصل های سال قبل مقایسه کن تا فصلی بودن رو با اثر آپدیت قاطی نکنی.</span></li>
+<li><span>اگه همزمان با آپدیت تغییری تو دفتر تغییراتت ثبت شده، اون رو اول بررسی کن.</span></li>
+</ul>
+</section>
+<section class="l-chapter" data-short="اگه افت کردی" id="ch15">
+<div class="l-ch-head"><div class="l-ch-num">فصل 15</div><h2>اگه افت کردی: اقدام، نه انتظار</h2></div>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span>توصیه های گوگل تو صفحه رسمی آپدیت هسته اینه: از راه حل های سریع که سراغ فاکتورهای فرضی سئو می رن پرهیز کن و روی ارزش ماندگار برای کاربر تمرکز کن. محتوا رو به شکل معنادار بهتر کن، مثلا با بازنویسی یا تغییر ساختار برای خوانایی و پیمایش بهتر. حذف محتوا آخرین راهه و بیشتر برای بخش هاییه که برای موتور جستجو ساخته شدن نه برای آدم ها.</p>
+<p><span class="l-tag l-tag-inf">برداشت</span>با کنار هم گذاشتن اسناد قسمت اول، این توصیه ها معنی دقیق تری پیدا می کنن:</p>
+</div>
+<div class="l-pair">
+<div class="l-hi"><b>اگه مشکل کیفیت سطح سایته</b><bdi>Q*</bdi> ثابته و از ورودی هایی مثل محتوا، برچسب ارزیاب ها، کلیک ها و <bdi>PageRank</bdi> ساخته می شه. بهبود چند صفحه کافی نیست. باید نسبت محتوای ضعیف به قوی تو کل سایت عوض بشه، و لینک هایی بگیری که از مسیر منابع معتبر میان.</div>
+<div class="l-hi"><b>اگه مشکل رفتار کاربره</b><bdi>NavBoost</bdi> و <bdi>Glue</bdi> سیزده ماه حافظه دارن. صفحه ای که کاربر ازش راضی برنمی گرده و جستجوش رو ادامه نمی ده، به مرور جای داده قدیمی رو می گیره. این کند ولی پایداره.</div>
+<div class="l-hi"><b>اگه صفحه ها از ایندکس رفتن</b>اول صفحه های نازک و تکراری رو ادغام یا بهتر کن. حذف آخرین راهه، ولی برای محتوای انبوه بی ارزش که فقط برای موتور جستجو ساخته شده، خود گوگل هم پیشنهادش داده.</div>
+<div class="l-hi"><b>اگه نیت جستجو عوض شده</b>مشکل کیفیت نیست. صفحه ای بساز که با نوع نتایج جدید جور باشه، یا روی کوئری هایی تمرکز کن که نیتشون هنوز با محتوای تو می خونه.</div>
+</div>
+<h3>برگشت چقدر طول می کشه</h3>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span>گوگل گفته بعضی تغییرات ظرف چند روز اثر می کنن ولی ممکنه چند ماه طول بکشه تا سیستم ها مطمئن بشن، و آپدیت های کوچیک بدون اعلام هم فرصت برگشت هستن.</p>
+<p><span class="l-tag l-tag-inf">برداشت</span>سرعت برگشت به سیستمی بستگی داره که مشکل داشته. مدل های یادگیری ماشین با پنجره های یکی دو ماهه دوباره آموزش می بینن و ممکنه زودتر تغییر رو ببینن. <bdi>NavBoost</bdi> و <bdi>Glue</bdi> تا سیزده ماه داده قدیمی رو نگه می دارن. <bdi>Q*</bdi> تقریبا ثابته و احتمالا با آپدیت های بعدی دوباره حساب می شه. برای همین برگشت معمولا مرحله ای اتفاق میفته، نه یک باره.</p>
+</div>
+<figure aria-label="برگشت مرحله ای" class="l-fig">
+<svg role="img" viewbox="0 0 720 230">
+<path class="l-ln" d="M60 190 H680 M60 190 V30"></path>
+<path class="l-ln-g" d="M60 170 L170 170 L200 150 L320 146 L350 112 L520 106 L550 62 L680 58" stroke-dasharray="1000" stroke-dashoffset="1000"><animate attributename="stroke-dashoffset" dur="3s" fill="freeze" from="1000" to="0"></animate></path>
+<circle class="l-fill-a" cx="200" cy="150" r="5"></circle><text class="l-t-sm" text-anchor="middle" x="200" y="214">مدل ها</text>
+<circle class="l-fill-a" cx="350" cy="112" r="5"></circle><text class="l-t-sm" text-anchor="middle" x="350" y="214">آپدیت کوچیک</text>
+<circle class="l-fill-a" cx="550" cy="62" r="5"></circle><text class="l-t-sm" text-anchor="middle" x="550" y="214">آپدیت هسته بعدی</text>
+<text class="l-t-en" text-anchor="end" x="660" y="44">visibility</text>
+</svg>
+<figcaption>شکل فرضی برگشت مرحله ای. زمان بندی دقیق تو هیچ سندی نیومده و برای هر سایت فرق می کنه.</figcaption>
+</figure>
+</section>
+<section class="l-chapter" data-short="اگه رشد کردی" id="ch16">
+<div class="l-ch-head"><div class="l-ch-num">فصل 16</div><h2>اگه رشد کردی: چطور نگهش داری</h2></div>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span>گوگل گفته جایگاه ها پویا هستن و رشد یا افت می تونه مستقل از تغییرات تو اتفاق بیفته. <bdi>Nayak</bdi> هم گفته سیگنال ها با تغییر ماهیت اینترنت در طول زمان ممکنه کارایی شون کم بشه و کنار گذاشته بشن.</p>
+<p><span class="l-tag l-tag-inf">برداشت</span>رشد بعد از آپدیت یعنی سیستم ها در حال حاضر سایت تو رو به رقبا ترجیح می دن، نه اینکه جایگاهت تضمین شده. چند نکته برای نگه داشتنش:</p>
+</div>
+<ul class="l-checks">
+<li><span>چیزی که جواب داده رو عوض نکن. تغییر ساختار یا بازطراحی بزرگ درست بعد از رشد، ریسک از دست دادن همون سیگنال هایی رو داره که رشد رو ساختن.</span></li>
+<li><span>ترافیک تازه یعنی داده رفتار تازه برای <bdi>NavBoost.</bdi> صفحه هایی که حالا کاربر بیشتری می بینن باید واقعا جواب بدن، وگرنه داده جدید به ضررت جمع می شه.</span></li>
+<li><span>خزش رو زیر نظر بگیر. افزایش خزش بعد از رشد طبیعیه. <bdi>Reid</bdi> گفته خزش گوگل طوری طراحی شده که سایت ها زیر بار نرن، پس خطای سرور و کندی پاسخ می تونه خزش رو کم کنه.</span></li>
+<li><span>بفهم چرا رشد کردی. صفحه ها و کوئری هایی که رشد کردن رو با رقبایی که افت کردن مقایسه کن. این همون نقشه راه آپدیت بعدیه.</span></li>
+<li><span>کیفیت رو تو کل سایت گسترش بده. اگه رشد تو یه بخش بوده، همون استاندارد رو به بخش های دیگه هم ببر، چون کیفیت عمدتا سطح سایته.</span></li>
+</ul>
+</section>
+<section class="l-chapter" data-short="باورهای غلط" id="ch17">
+<div class="l-ch-head"><div class="l-ch-num">فصل 17</div><h2>باورهای غلط درباره آپدیت هسته</h2></div>
+<div class="l-pair">
+<div class="l-lo"><b>باور غلط</b>فقط باید صبر کنی تا آپدیت بعدی.</div>
+<div class="l-hi"><b>سند</b>گوگل گفته بعضی تغییرات ظرف چند روز اثر می کنن و آپدیت های کوچیک بدون اعلام هم فرصت هستن. صبر بدون اصلاح، آپدیت بعدی رو هم به همون نتیجه می رسونه.</div>
+<div class="l-lo"><b>باور غلط</b>با عوض کردن تاریخ محتوا تازه به نظر می رسی.</div>
+<div class="l-hi"><b>سند</b>گوگل این کار رو تو لیست کارهای مخصوص موتور جستجو آورده، و اسناد لو رفته تاریخ نوشته شده و تاریخ محتوا رو جدا نگه می دارن.</div>
+<div class="l-lo"><b>باور غلط</b>با ربات کلیک و بالا بردن <bdi>CTR</bdi> می شه برگشت.</div>
+<div class="l-hi"><b>سند</b><bdi>Nayak</bdi> گفته گوگل عمدا کلیک رو مستقیم پیش بینی نمی کنه چون راحت دستکاری می شه، و <bdi>NavBoost</bdi> اثر جایگاه رو کنار می ذاره و سیزده ماه داده رو جمع می زنه.</div>
+<div class="l-lo"><b>باور غلط</b>گوگل امتیاز سطح سایت نداره چون گفته از <bdi>Domain Authority</bdi> استفاده نمی کنه.</div>
+<div class="l-hi"><b>سند</b><bdi>Domain Authority</bdi> متریک <bdi>Moz</bdi> هست. <bdi>Kim</bdi> گفته <bdi>Q*</bdi> عمدتا به سایت مربوطه، و اسناد لو رفته <bdi>siteAuthority</bdi> رو نشون می دن.</div>
+<div class="l-lo"><b>باور غلط</b>آپدیت هسته سایت من رو هدف گرفته.</div>
+<div class="l-hi"><b>سند</b>گوگل گفته آپدیت هسته هدفش سایت یا صفحه خاصی نیست. افت می تونه حاصل بهتر شدن رقبا یا تغییر برداشت از نیت جستجو باشه.</div>
+<div class="l-lo"><b>باور غلط</b>نصف سایت رو پاک کن تا کیفیت بالا بره.</div>
+<div class="l-hi"><b>سند</b>گوگل حذف رو آخرین راه دونسته. اول بهبود معنادار، ادغام و بازنویسی، و حذف فقط برای محتوایی که برای موتور جستجو ساخته شده.</div>
+<div class="l-lo"><b>باور غلط</b>اسناد لو رفته فرمول رتبه بندی گوگل رو نشون می دن.</div>
+<div class="l-hi"><b>سند</b><bdi>HJ Kim</bdi> گفته اون اسناد اسم اجزا رو آوردن ولی منحنی ها و آستانه ها رو نه. اسم یه فیلد یعنی این داده هست، نه اینکه چقدر وزن داره.</div>
+</div>
+</section>
+<section class="l-chapter" data-short="واژه نامه" id="gloss">
+<div class="l-ch-head"><div class="l-ch-num">GLOSSARY</div><h2>واژه نامه</h2></div>
+<dl class="l-gloss" id="glossList"><div><dt>Final IR</dt><dd>امتیاز نهایی که ده لینک آبی بر اساسش مرتب می شن</dd></div><div><dt>Raw signal</dt><dd>سیگنال خام، گوگل بیش از صد تا ازشون داره</dd></div><div><dt>ABC</dt><dd>سه سیگنال بنیادی: <bdi>Anchors</bdi>، <bdi>Body</bdi> و <bdi>Clicks</bdi></dd></div><div><dt>T*</dt><dd>سیگنال <bdi>Topicality</bdi>، ربط سند به کوئری</dd></div><div><dt>Q*</dt><dd>کیفیت صفحه با مفهوم قابل اعتماد بودن، عمدتا سطح سایت</dd></div><div><dt>PageRank</dt><dd>فاصله از یه منبع خوب شناخته شده، ورودی امتیاز کیفیت</dd></div><div><dt>NavBoost</dt><dd>جدول شمارش کلیک کوئری به سند در سیزده ماه</dd></div><div><dt>Glue</dt><dd>همون <bdi>NavBoost</bdi> برای همه اجزای صفحه نتایج</dd></div><div><dt>Instant Glue</dt><dd>سیستم تشخیص نتایج تازه با داده کلیک و کوئری</dd></div><div><dt>Tangram</dt><dd>سیستمی که تصمیم می گیره اجزای ویژه نتایج کی نشون داده بشن</dd></div><div><dt>RankBrain</dt><dd>مدل یادگیری عمیق آموزش دیده روی ترجیح های کلیک</dd></div><div><dt>DeepRank</dt><dd>مدل مبتنی بر <bdi>BERT</bdi> برای رتبه بندی</dd></div><div><dt>RankEmbed</dt><dd>مدل دو رمزگذار که کوئری و سند رو تو فضای برداری می بره</dd></div><div><dt>FastSearch</dt><dd>جستجوی سریع بر پایه <bdi>RankEmbed</bdi> برای پاسخ های هوش مصنوعی</dd></div><div><dt>Twiddler</dt><dd>ماژولی که نتایج انتخاب شده رو دوباره مرتب می کنه</dd></div><div><dt>Sigmoid</dt><dd>منحنی <bdi>S</bdi> شکل که سیگنال ها با آستانه روش تنظیم می شن</dd></div><div><dt>Annotation</dt><dd>برچسبی که گوگل موقع تحلیل به صفحه می زنه</dd></div><div><dt>Spam score</dt><dd>امتیاز اسپم هر صفحه ذخیره شده تو ایندکس</dd></div><div><dt>Index tier</dt><dd>طبقه ایندکس بر اساس نیاز به دسترسی و تازگی</dd></div><div><dt>Shard</dt><dd>تیکه ای از ایندکس برای بازیابی سریع تر</dd></div><div><dt>DocID</dt><dd>شناسه یکتای هر سند تو ایندکس</dd></div><div><dt>NSR</dt><dd>امتیاز کیفیت سطح سایت، مخفف <bdi>New Site Rank</bdi></dd></div><div><dt>siteAuthority</dt><dd>فیلد اعتبار سایت که تو <bdi>Q*</bdi> اعمال می شه</dd></div><div><dt>CompressedQualitySignals</dt><dd>مجموعه سیگنال های فشرده کیفیت در اسناد لو رفته</dd></div><div><dt>predictedDefaultNsr</dt><dd>امتیاز پیش بینی شده برای سایت یا صفحه بدون داده کافی</dd></div><div><dt>chromeInTotal</dt><dd>فیلد تعداد بازدیدهای <bdi>Chrome</bdi> از سایت</dd></div><div><dt>pandaDemotion</dt><dd>دمشن خانواده <bdi>Panda</bdi> در سیگنال های کیفیت</dd></div><div><dt>lastSignificantUpdate</dt><dd>تاریخ آخرین تغییر معنادار صفحه</dd></div><div><dt>semanticDate</dt><dd>تاریخی که از خود محتوا حساب می شه</dd></div><div><dt>Okapi BM25</dt><dd>تابع کلاسیک سنجش ربط سند به کوئری</dd></div><div><dt>Content farm</dt><dd>مزرعه محتوا، تولید انبوه مقاله کم ارزش</dd></div><div><dt>Core update</dt><dd>آپدیت هسته، تغییر گسترده سیستم های جستجو</dd></div><div><dt>Search Status Dashboard</dt><dd>صفحه رسمی گوگل برای اعلام شروع و پایان آپدیت ها</dd></div><div><dt>Crawl Stats</dt><dd>گزارش آمار خزش در سرچ کنسول</dd></div><div><dt>DOJ</dt><dd>وزارت دادگستری آمریکا، طرف پرونده ضدانحصار</dd></div><div><dt>PFOF</dt><dd>یافته های پیشنهادی هر طرف دعوا برای دادگاه</dd></div><div><dt>Affidavit</dt><dd>شهادت نامه کتبی زیر قسم</dd></div></dl>
+<div class="l-note" style="margin-top:22px"><p>این کتاب فقط از سند ساخته شده. اسناد دادگاه روایت طرفین دعوا هستن، یادداشت های مصاحبه نقل غیرمستقیم هستن، اسناد لو رفته ساختار داده رو نشون می دن نه وزن ها، و پتنت ها طراحی رو نشون می دن نه لزوما استفاده امروز. هر جا نتیجه گیری از کنار هم گذاشتن سندها بوده، با برچسب برداشت مشخص شده.</p></div>
+</section>
+
+</div>{% endraw %}

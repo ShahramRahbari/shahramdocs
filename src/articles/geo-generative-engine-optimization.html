@@ -1,0 +1,573 @@
+---
+slug: geo-generative-engine-optimization
+title: "سئو برای هوش مصنوعی (GEO) - کدوم ادعاها سند دارن؟"
+description: "ادعای 40 درصد رشد GEO از کجا اومد و آزمایش های مستقل چی نشون دادن. چی واقعا باعث ارجاع تو جواب هوش مصنوعی میشه، با سند"
+h1: "سئو برای هوش مصنوعی (GEO) - کدوم ادعاها سند دارن؟"
+lead: "بهینه سازی برای موتورهای جواب ساز چیه، از کجا اومد، مطالعه هایی که بعدش اومدن چی نشون دادن و آخرش برای دیده شدن تو جواب هوش مصنوعی واقعا چی کار باید کرد. همه چیز از خود مقاله ها، کد منتشر شده، بنچمارک های مستقل و رهنمودهای رسمی گوگل و Bing. آخر کتاب هم سراغ وضعیت این ابزارها تو ایران رفتیم."
+topic: ai-search
+date: 2026-10-22
+ogImage: /assets/og/geo-generative-engine-optimization.png
+extraCss: /assets/css/a/geo-generative-engine-optimization.css
+legacy: true
+toc:
+  - { id: "ch1", label: "GEO از کجا اومد" }
+  - { id: "ch2", label: "جستجوی هوش مصنوعی واقعا چطور کار می کنه" }
+  - { id: "ch3", label: "چرا مدل زبانی نمی تونه کل وب رو خودش بخونه" }
+  - { id: "ch4", label: "وقتی رتبه گوگل می ره، ارجاع هوش مصنوعی هم می ره" }
+  - { id: "ch5", label: "کالبدشکافی 9 روش مقاله GEO" }
+  - { id: "ch6", label: "دستورهایی که گفتن «بساز»" }
+  - { id: "ch7", label: "متریک های GEO : دماسنج، نه موتور" }
+  - { id: "ch8", label: "وقتی آزمایش ها تکرار شدن" }
+  - { id: "ch9", label: "چی واقعا باعث ارجاع می شه: مطالعه دانشگاه تورنتو" }
+  - { id: "ch10", label: "فقط یه سند داری" }
+  - { id: "ch11", label: "متن روشن، نه متن تیکه تیکه" }
+  - { id: "ch12", label: "باورهای غلط درباره GEO" }
+  - { id: "ch13", label: "موضع رسمی گوگل و Bing" }
+  - { id: "ch14", label: "برای دیده شدن تو جواب هوش مصنوعی واقعا چی کار کنیم" }
+  - { id: "ch15", label: "GEO در ایران" }
+  - { id: "gloss", label: "واژه نامه" }
+---
+{% raw %}<div class="lg">
+<figure aria-label="مسیر یک سوال تا جواب" class="l-fig">
+<svg role="img" viewbox="0 0 720 230">
+<path class="l-ln-a l-flow" d="M80 95 H640"></path>
+<g><rect class="l-box" height="80" rx="14" width="120" x="20" y="55"></rect>
+<text class="l-t-b" text-anchor="middle" x="80" y="90">سوال کاربر</text><text class="l-t-en" text-anchor="middle" x="80" y="114">prompt</text></g>
+<g><rect class="l-box" height="80" rx="14" width="120" x="160" y="55"></rect>
+<text class="l-t-b" text-anchor="middle" x="220" y="90">جستجوهای فرعی</text><text class="l-t-en" text-anchor="middle" x="220" y="114">fan-out</text></g>
+<g><rect class="l-box-a l-pulse" height="80" rx="14" width="120" x="300" y="55"></rect>
+<text class="l-t-b" text-anchor="middle" x="360" y="90">بازیابی</text><text class="l-t-en" text-anchor="middle" x="360" y="114">retrieval</text></g>
+<g><rect class="l-box-g" height="80" rx="14" width="120" x="440" y="55"></rect>
+<text class="l-t-b" text-anchor="middle" x="500" y="90">غربال دوم</text><text class="l-t-en" text-anchor="middle" x="500" y="114">reranking</text></g>
+<g><rect class="l-box" height="80" rx="14" width="120" x="580" y="55"></rect>
+<text class="l-t-b" text-anchor="middle" x="640" y="90">جواب و منبع</text><text class="l-t-en" text-anchor="middle" x="640" y="114">answer · citations</text></g>
+<path class="l-ln-r" d="M300 175 H560" stroke-dasharray="4 5"></path>
+<text class="l-t-sm" text-anchor="middle" x="430" y="200">هر سندی که از این دو دروازه رد نشه</text>
+<text class="l-t-sm" text-anchor="middle" x="430" y="222">هیچ شانسی برای اومدن تو جواب نداره</text>
+</svg>
+<figcaption>خلاصه کل کتاب تو یه شکل. چیزی که خیلی ها اسمش رو <bdi>GEO</bdi> گذاشتن، فقط روی ایستگاه آخر این مسیر کار می کنه.</figcaption>
+</figure>
+<section class="l-chapter" data-short="GEO از کجا اومد" id="ch1">
+<div class="l-ch-head"><div class="l-ch-num">فصل 01</div><h2><bdi>GEO</bdi> از کجا اومد</h2></div>
+<div class="l-prose">
+<p>قبل از هر چیز سه تا برچسب این کتاب رو بشناس. <span class="l-tag l-tag-doc">سند</span> یعنی خود مقاله، کد، بنچمارک یا رهنمود رسمی صریح گفته. <span class="l-tag l-tag-inf">برداشت</span> یعنی نتیجه ای که از کنار هم گذاشتن سندها گرفتیم. <span class="l-tag l-tag-exp">نقد</span> یعنی حرفی که منتقدهای <bdi>GEO</bdi> می زنن و ارزش شنیدن داره، ولی هنوز به اندازه سند محکم نیست.</p>
+<p><span class="l-tag l-tag-doc">سند</span>اسم <bdi>GEO</bdi> که مخفف <bdi>Generative Engine Optimization</bdi> هست، اولین بار تو یه مقاله دانشگاهی اومد که نسخه اولش آخر 2023 منتشر شد و سال 2024 تو کنفرانس <bdi>KDD</bdi> ارائه شد. خلاصه مقاله ادعای بزرگی داشت: این روش ها «می تونن دیده شدن رو تا 40 درصد تو جواب موتورهای جواب ساز بالا ببرن». همین یه عدد بعدا پایه صدها مقاله، ابزار و خدمات شد.</p>
+<p><span class="l-tag l-tag-doc">سند</span>مقاله فرض گرفته بود موتورهای جستجوی سنتی به تطبیق کلمه کلیدی محدودن و برای همین سئو تو دنیای مدل های زبانی کار نمی کنه. بعد 9 روش بازنویسی متن پیشنهاد داد که در ادامه کتاب یکی یکی بازشون می کنیم.</p>
+</div>
+<figure aria-label="خط زمانی GEO" class="l-fig">
+<svg role="img" viewbox="0 0 720 250">
+<path class="l-ln" d="M40 120 H680"></path>
+<g><circle class="l-fill-a" cx="80" cy="120" r="9"></circle><text class="l-t-b" text-anchor="middle" x="80" y="90">2023</text><text class="l-t-sm" text-anchor="middle" x="80" y="155">نسخه اول مقاله</text><text class="l-t-en" text-anchor="middle" x="80" y="175">arXiv</text></g>
+<g><circle class="l-fill-a" cx="200" cy="120" r="9"></circle><text class="l-t-b" text-anchor="middle" x="200" y="90">2024</text><text class="l-t-sm" text-anchor="middle" x="200" y="155">ارائه در KDD</text><text class="l-t-sm" text-anchor="middle" x="200" y="175">ادعای 40 درصد</text></g>
+<g><circle class="l-fill-a" cx="320" cy="120" r="9"></circle><text class="l-t-b" text-anchor="middle" x="320" y="90">می 2025</text><text class="l-t-sm" text-anchor="middle" x="320" y="155">GEO به عنوان</text><text class="l-t-sm" text-anchor="middle" x="320" y="175">فرصت سرمایه گذاری</text></g>
+<g><circle class="l-fill-r" cx="440" cy="120" r="9"></circle><text class="l-t-b" text-anchor="middle" x="440" y="90">2025</text><text class="l-t-sm" text-anchor="middle" x="440" y="155">C-SEO Bench</text><text class="l-t-sm" text-anchor="middle" x="440" y="175">روش ها جواب ندادن</text></g>
+<g><circle class="l-fill-r" cx="560" cy="120" r="9"></circle><text class="l-t-b" text-anchor="middle" x="560" y="90">فوریه 2026</text><text class="l-t-sm" text-anchor="middle" x="560" y="155">SAGEO Arena</text><text class="l-t-sm" text-anchor="middle" x="560" y="175">بازیابی آسیب دید</text></g>
+<g><circle class="l-fill-g l-pulse" cx="660" cy="120" r="11"></circle><text class="l-t-b" text-anchor="middle" x="660" y="90">2026</text><text class="l-t-sm" text-anchor="middle" x="660" y="155">گوگل: هنوز</text><text class="l-t-sm" text-anchor="middle" x="660" y="175">سئوئه</text></g>
+<text class="l-t-sm" text-anchor="middle" x="360" y="225">از یه ادعای آزمایشگاهی تا رهنمود رسمی موتورهای جستجو در کمتر از سه سال</text>
+</svg>
+<figcaption>مسیر <bdi>GEO</bdi> از یه مقاله تا یه صنعت، و بعد آزمایش های مستقلی که ادعاهاش رو محک زدن.</figcaption>
+</figure>
+<h3>چرا این اسم اینقدر سریع پخش شد</h3>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span>جواب این سوال رو یکی از بزرگترین شرکت های سرمایه گذاری خطرپذیر آمریکا، <bdi>a16z</bdi>، می 2025 تو یه مقاله صریح نوشت. اونجا گفته «سئو هیچوقت یه برنده انحصاری نداشت» و بازارش بین آژانس ها، تیم های داخلی و ابزارهای مختلف پخش بود. بعد اضافه کرده <bdi>GEO</bdi> می تونه «برعکسش باشه، متمرکز، مبتنی بر <bdi>API</bdi> و نشسته وسط روند کاری برندها». و آخرش <bdi>GEO</bdi> رو «واضح ترین گوه» برای ورود به بازار بزرگ تر بازاریابی عملکردی معرفی کرده.</p>
+</div>
+<div class="l-quote">
+<q>سئو هیچوقت یه برنده انحصاری تولید نکرد... اگه سئو یه بازار پراکنده بود، <bdi>GEO</bdi> می تونه برعکسش باشه، متمرکز، مبتنی بر <bdi>API</bdi> و نشسته وسط روند کاری برندها.</q>
+<div class="l-en-q">“SEO never produced a monopolistic winner… If SEO was a decentralized, data-adjacent market, GEO can be the inverse — centralized, API-driven, and embedded directly into brand workflows.”</div>
+<div class="l-src"><bdi>a16z</bdi>، مقاله <bdi>How Generative Engine Optimization</bdi> (<bdi>GEO</bdi>) <bdi>Rewrites the Rules of Search</bdi>، 28 می 2025</div>
+</div>
+<div class="l-prose">
+<p><span class="l-tag l-tag-inf">برداشت</span>یعنی یه اسم تازه، جدا از سئو، از نظر تجاری خیلی ارزشمنده چون اجازه می ده یه دسته محصول تازه و بودجه تازه ساخته بشه. این به این معنی نیست که <bdi>GEO</bdi> وجود نداره، ولی یعنی باید ادعاهاش رو با دقت بیشتری محک زد. باقی کتاب همین کار رو می کنه.</p>
+<p><span class="l-tag l-tag-doc">سند</span>حتی امروز هم صفحه ویکی پدیای انگلیسی <bdi>GEO</bdi> متن اصلیش حدود 500 کلمه ست و تو همون خط اول <bdi>GEO</bdi> رو با <bdi>AEO</bdi> یعنی <bdi>Answer Engine Optimization</bdi> یکی دونسته. همون صفحه از قول یه تحلیلگر <bdi>Forrester</bdi> نقل کرده که فروشنده ها تفاوت <bdi>GEO</bdi> با سئو رو بزرگ نمایی می کنن تا ابزار تازه بفروشن.</p>
+</div>
+</section>
+<section class="l-chapter" data-short="جستجوی هوش مصنوعی چطور کار می کنه" id="ch2">
+<div class="l-ch-head"><div class="l-ch-num">فصل 02</div><h2>جستجوی هوش مصنوعی واقعا چطور کار می کنه</h2></div>
+<div class="l-prose">
+<p>وقتی از <bdi>ChatGPT</bdi>، <bdi>Perplexity</bdi> یا <bdi>AI Mode</bdi> گوگل چیزی می پرسی که جوابش به اطلاعات به روز نیاز داره، مدل از حافظه خودش جواب نمی ده. یه سیستم چند مرحله ای اجرا می شه که اسم کلیش تولید با کمک بازیابی (<bdi>Retrieval-Augmented Generation</bdi>) یا به اختصار <bdi>RAG</bdi> هست.</p>
+</div>
+<figure aria-label="قیف چهار مرحله ای" class="l-fig">
+<svg role="img" viewbox="0 0 720 340">
+<path class="l-box" d="M60 30 H660 L600 100 H120 Z"></path>
+<text class="l-t-b" text-anchor="middle" x="360" y="60">1. شکستن سوال به چند جستجو</text>
+<text class="l-t-en" text-anchor="middle" x="360" y="84">query fan-out · q → q1, q2, q3…</text>
+<path class="l-box-a" d="M120 110 H600 L540 180 H180 Z"></path>
+<text class="l-t-b" text-anchor="middle" x="360" y="140">2. بازیابی از ایندکس جستجو</text>
+<text class="l-t-en" text-anchor="middle" x="360" y="164">retrieval · top-K1 candidates</text>
+<path class="l-box-g" d="M180 190 H540 L480 260 H240 Z"></path>
+<text class="l-t-b" text-anchor="middle" x="360" y="220">3. مرتب کردن دوباره</text>
+<text class="l-t-en" text-anchor="middle" x="360" y="244">reranking · top-K2 passages</text>
+<path class="l-box" d="M240 270 H480 L440 330 H280 Z"></path>
+<text class="l-t-b" text-anchor="middle" x="360" y="304">4. نوشتن جواب</text>
+<circle class="l-fill-r l-blink" cx="640" cy="140" r="6"></circle><text class="l-t-sm" style="fill:var(--bad)" x="652" y="145">ریزش</text>
+<circle class="l-fill-r l-blink" cx="580" cy="225" r="6" style="animation-delay:.6s"></circle><text class="l-t-sm" style="fill:var(--bad)" x="592" y="230">ریزش</text>
+</svg>
+<figcaption>هر لایه بخش بزرگی از سندها رو کنار می ذاره. مدل فقط چیزی رو می بینه که از دو دروازه وسط رد شده.</figcaption>
+</figure>
+<div class="l-prose">
+<p>مرحله اول اینه که سوال کاربر به چند جستجوی فرعی تبدیل می شه [<bdi>Query Fan-Out</bdi>]. مثلا سوال «بهترین اینترنت خونگی برای کار از راه دور» ممکنه به جستجوهایی مثل سرعت آپلود، قیمت سرویس ها و نظر کاربرها شکسته بشه. بعد این جستجوها روی یه ایندکس جستجو اجرا می شن و یه دسته سند کاندید برمی گردن. بعد یه مدل دقیق تر این سندها یا تیکه هاشون رو دوباره مرتب می کنه (<bdi>Reranking</bdi>) و فقط چند تای اول به مدل زبانی می رسن تا جواب نوشته بشه.</p>
+<p><span class="l-tag l-tag-doc">سند</span>مطالعه دانشگاه تورنتو که روی بیش از 158 هزار جواب <bdi>ChatGPT</bdi> و <bdi>Gemini</bdi> انجام شده، این رو با داده نشون داده: «هر صفحه ای که <bdi>ChatGPT</bdi> بهش ارجاع می ده، صفحه ایه که جستجوی خودش بازیابی کرده».</p>
+<h3>گوگل هم جواب هوش مصنوعیش رو روی جستجو سوار کرده</h3>
+<p><span class="l-tag l-tag-doc">سند</span>تو پرونده ضدانحصار گوگل در آمریکا، قاضی پرونده در رای مرحله جریمه ها نوشته محصولی به اسم <bdi>FastSearch</bdi> بر پایه سیگنال های <bdi>RankEmbed</bdi> ساخته شده و برای تکیه دادن جواب های مدل های هوش مصنوعی گوگل به منبع {<bdi>Grounding</bdi>} استفاده می شه. معاون سابق جستجوی گوگل هم تو یادداشت های همون پرونده گفته <bdi>RankEmbed</bdi> روی کوئری های پرتکرار کیفیت بالایی داره ولی روی کوئری های دم بلند ممکنه ضعیف عمل کنه.</p>
+<p><span class="l-tag l-tag-inf">برداشت</span>یعنی حتی تو خود گوگل، جواب هوش مصنوعی یه موتور جداگانه نیست که کل وب رو جدا بخونه. روی همون زیرساخت رتبه بندی سوار شده. هر چیزی که جایگاه یه صفحه رو تو این زیرساخت بالا یا پایین ببره، شانس اومدنش تو جواب رو هم عوض می کنه.</p>
+</div>
+</section>
+<section class="l-chapter" data-short="چرا مدل کل وب رو نمی خونه" id="ch3">
+<div class="l-ch-head"><div class="l-ch-num">فصل 03</div><h2>چرا مدل زبانی نمی تونه کل وب رو خودش بخونه</h2></div>
+<div class="l-prose">
+<p>یه سوال منطقی پیش میاد. اگه مدل ها اینقدر قوی شدن، چرا خودشون همه صفحه های مربوط رو نمی خونن و بهترین رو انتخاب نمی کنن؟ جواب دو دلیل فنی داره.</p>
+<p><span class="l-tag l-tag-doc">سند</span>دلیل اول هزینه ست. معماری <bdi>Transformer</bdi> که پایه همه مدل های زبانی امروزه، برای هر لایه توجه [<bdi>Attention</bdi>] باید رابطه هر توکن رو با همه توکن های دیگه حساب کنه. طبق مقاله اصلی این معماری در 2017، هزینه این محاسبه با مربع طول متن رشد می کنه. دو برابر شدن متن یعنی تقریبا چهار برابر شدن محاسبه.</p>
+</div>
+<figure aria-label="رشد هزینه با طول متن" class="l-fig">
+<svg role="img" viewbox="0 0 720 280">
+<path class="l-ln" d="M70 230 H660 M70 230 V30"></path>
+<path class="l-ln-g" d="M70 230 L660 150"></path>
+<path class="l-ln-r" d="M70 230 C 300 228, 480 200, 660 40" stroke-dasharray="800" stroke-dashoffset="800"><animate attributename="stroke-dashoffset" dur="2.4s" fill="freeze" from="800" to="0"></animate></path>
+<text class="l-t-sm" style="fill:var(--good)" text-anchor="end" x="600" y="140">رشد خطی</text>
+<text class="l-t-sm" style="fill:var(--bad)" text-anchor="end" x="600" y="56">رشد درجه دو</text>
+<text class="l-t-en" text-anchor="end" x="660" y="252">context length →</text>
+<text class="l-t-en" x="80" y="22">compute</text>
+</svg>
+<figcaption>شکل کلی رابطه طول متن ورودی با هزینه محاسبه در <bdi>attention.</bdi> اعداد نمادینه.</figcaption>
+</figure>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span>دلیل دوم دقته. یه مطالعه شناخته شده در 2023 با عنوان <bdi>Lost in the Middle</bdi> نشون داد وقتی اطلاعات درست وسط یه متن طولانی قرار می گیره، دقت مدل ها در پیدا کردنش به شکل محسوسی پایین میاد، در حالی که اگه همون اطلاعات اول یا آخر متن باشه بهتر پیداش می کنن.</p>
+</div>
+<figure aria-label="منحنی U شکل دقت" class="l-fig">
+<svg role="img" viewbox="0 0 720 260">
+<path class="l-ln" d="M70 210 H660 M70 210 V30"></path>
+<path class="l-ln-a" d="M90 50 C 250 190, 480 190, 640 70" stroke-dasharray="800" stroke-dashoffset="800"><animate attributename="stroke-dashoffset" dur="2.4s" fill="freeze" from="800" to="0"></animate></path>
+<circle class="l-fill-g" cx="90" cy="50" r="6"></circle><circle class="l-fill-r l-pulse" cx="365" cy="157" r="6"></circle><circle class="l-fill-g" cx="640" cy="70" r="6"></circle>
+<text class="l-t-sm" x="100" y="236">اول متن</text>
+<text class="l-t-sm" text-anchor="middle" x="365" y="236">وسط متن</text>
+<text class="l-t-sm" text-anchor="end" x="640" y="236">آخر متن</text>
+<text class="l-t-en" x="80" y="22">accuracy</text>
+</svg>
+<figcaption>الگوی کلی که مطالعه <bdi>Lost in the Middle</bdi> نشون داد. مقدار دقیق افت به مدل و آزمایش بستگی داره.</figcaption>
+</figure>
+<div class="l-prose">
+<p><span class="l-tag l-tag-inf">برداشت</span>این دو محدودیت با هم توضیح می دن چرا همه موتورهای جواب ساز، کار سنگین پیدا کردن و غربال کردن رو به یه سیستم جستجو می سپرن و فقط چند سند انتخاب شده رو به مدل می دن. هر چقدر هم مدل ها بزرگ تر بشن، اقتصاد این کار عوض نمی شه. خوندن میلیون ها صفحه برای هر سوال هیچوقت به صرفه نیست.</p>
+<p><span class="l-tag l-tag-exp">نقد</span>منتقدها از همین نقطه شروع می کنن و می گن هر روشی که بخواد فقط روی مرحله آخر یعنی نوشتن جواب اثر بذاره و به دو دروازه قبلی توجه نکنه، از پایه اشتباهه.</p>
+</div>
+</section>
+<section class="l-chapter" data-short="افت گوگل، افت ارجاع" id="ch4">
+<div class="l-ch-head"><div class="l-ch-num">فصل 04</div><h2>وقتی رتبه گوگل می ره، ارجاع هوش مصنوعی هم می ره</h2></div>
+<div class="l-prose">
+<p>اگه جواب هوش مصنوعی واقعا روی جستجو سوار باشه، باید یه پیش بینی ساده درست از آب دربیاد: سایتی که تو گوگل افت می کنه، باید تو جواب هوش مصنوعی هم کمتر دیده بشه. این دقیقا چیزیه که بعد از آپدیت هسته ژانویه 2026 اندازه گیری شد.</p>
+<p><span class="l-tag l-tag-doc">سند</span>یه تحلیل مستقل 11 پوشه از سایت هایی که تو اون آپدیت هسته آسیب دیده بودن رو از 20 ژانویه تا 16 فوریه 2026 دنبال کرد و ارجاع ها تو ابزارهای مختلف هوش مصنوعی رو با ابزار <bdi>Ahrefs Brand Radar</bdi> اندازه گرفت. وقتی ترافیک ارگانیک گوگل این پوشه ها به طور میانگین 26.7 درصد افت کرد، ارجاع هوش مصنوعی به اون ها هم به طور میانگین 22.5 درصد کم شد. این عدد برای <bdi>ChatGPT</bdi> به 27.8 درصد رسید.</p>
+</div>
+<figure aria-label="افت ارگانیک و افت ارجاع" class="l-fig">
+<svg role="img" viewbox="0 0 720 290">
+<path class="l-ln" d="M80 40 V240 H660"></path>
+<g>
+<rect class="l-fill-r l-grow" height="0" rx="6" width="90" x="140" y="240"><animate attributename="height" dur="1.2s" fill="freeze" from="0" to="160"></animate><animate attributename="y" dur="1.2s" fill="freeze" from="240" to="80"></animate></rect>
+<text class="l-t-b" text-anchor="middle" x="185" y="70">26.7٪−</text>
+<text class="l-t-sm" text-anchor="middle" x="185" y="264">ترافیک ارگانیک</text>
+</g>
+<g>
+<rect class="l-fill-a" height="0" rx="6" width="90" x="315" y="240"><animate attributename="height" begin=".3s" dur="1.2s" fill="freeze" from="0" to="135"></animate><animate attributename="y" begin=".3s" dur="1.2s" fill="freeze" from="240" to="105"></animate></rect>
+<text class="l-t-b" text-anchor="middle" x="360" y="95">22.5٪−</text>
+<text class="l-t-sm" text-anchor="middle" x="360" y="264">ارجاع همه ابزارهای AI</text>
+</g>
+<g>
+<rect class="l-fill-a" height="0" opacity=".75" rx="6" width="90" x="490" y="240"><animate attributename="height" begin=".6s" dur="1.2s" fill="freeze" from="0" to="167"></animate><animate attributename="y" begin=".6s" dur="1.2s" fill="freeze" from="240" to="73"></animate></rect>
+<text class="l-t-b" text-anchor="middle" x="535" y="63">27.8٪−</text>
+<text class="l-t-sm" text-anchor="middle" x="535" y="264">ارجاع ChatGPT</text>
+</g>
+</svg>
+<figcaption>میانگین افت در 11 پوشه آسیب دیده از آپدیت هسته ژانویه 2026، از 20 ژانویه تا 16 فوریه.</figcaption>
+</figure>
+<div class="l-prose">
+<p><span class="l-tag l-tag-inf">برداشت</span>نمونه کوچیکه و نمی شه از 11 پوشه قانون کلی ساخت. ولی جهتش با بقیه شواهد این کتاب یکیه: وقتی یه صفحه از نتایج بالای گوگل بیرون میفته، از مجموعه سندهایی که موتور جواب ساز می بینه هم بیرون میفته. یعنی آپدیت هسته گوگل الان دیگه فقط روی ترافیک ارگانیک اثر نداره، روی حضور تو جواب هوش مصنوعی هم اثر داره.</p>
+</div>
+<div class="l-note l-warn"><p>یه نکته درباره نقل این داده. بعضی جاها این تحلیل رو «11 سایت» نقل کردن. اصل گزارش 11 پوشه از سایت ها رو بررسی کرده، نه کل 11 سایت رو.</p></div>
+</section>
+<section class="l-chapter" data-short="۹ روش مقاله GEO" id="ch5">
+<div class="l-ch-head"><div class="l-ch-num">فصل 05</div><h2>کالبدشکافی 9 روش مقاله <bdi>GEO</bdi></h2></div>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span>مقاله اصلی 9 روش بازنویسی متن رو آزمایش کرد. هر روش یه دستور بود که به یه مدل زبانی داده می شد تا متن یه صفحه رو بازنویسی کنه. بعد بررسی می شد صفحه بازنویسی شده تو جواب نهایی بیشتر دیده می شه یا نه.</p>
+<p><span class="l-tag l-tag-exp">نقد</span>منتقدها می گن وقتی اسم های تازه رو کنار بذاری، تقریبا همه این روش ها کارهایی هستن که سال هاست تو سئو و تولید محتوا انجام می شن. جدول زیر هر روش رو کنار معادل قدیمیش گذاشته.</p>
+</div>
+<div class="l-pair">
+<div class="l-lo"><b>Authoritative</b>متن رو قانع کننده تر و با لحن معتبرتر بازنویسی کن</div>
+<div class="l-hi"><b>معادل قدیمی</b>کپی رایتینگ و نشون دادن تخصص و اعتبار</div>
+<div class="l-lo"><b>Statistics Addition</b>به جای توضیح کیفی، آمار و عدد اضافه کن</div>
+<div class="l-hi"><b>معادل قدیمی</b>پشتیبانی ادعا با داده، به شرط اینکه داده واقعی باشه</div>
+<div class="l-lo"><b>Keyword Stuffing</b>کلمه های بیشتری از سوال رو تو متن بیار</div>
+<div class="l-hi"><b>معادل قدیمی</b>تکنیکی که بیش از بیست ساله اسپم حساب می شه، نه سئو</div>
+<div class="l-lo"><b>Cite Sources</b>به منابع معتبر ارجاع بده</div>
+<div class="l-hi"><b>معادل قدیمی</b>لینک دادن به منبع اصلی، از پایه های محتوای باکیفیت</div>
+<div class="l-lo"><b>Quotation Addition</b>نقل قول از منابع معتبر اضافه کن</div>
+<div class="l-hi"><b>معادل قدیمی</b>روزنامه نگاری و آوردن حرف متخصص</div>
+<div class="l-lo"><b>Easy-to-Understand</b>زبان متن رو ساده کن</div>
+<div class="l-hi"><b>معادل قدیمی</b>خوانایی، همون کاری که برای <bdi>Featured Snippet</bdi> انجام می شد</div>
+<div class="l-lo"><b>Fluency Optimization</b>روانی و دستور زبان متن رو بهتر کن</div>
+<div class="l-hi"><b>معادل قدیمی</b>ویراستاری ساده</div>
+<div class="l-lo"><b>Unique Words</b>هر جا می شه کلمه های کمتر رایج اضافه کن</div>
+<div class="l-hi"><b>معادل قدیمی</b>تنوع واژگانی، مفهومی که تو بازیابی کلاسیک هم بود</div>
+<div class="l-lo"><b>Technical Terms</b>اصطلاح های تخصصی حوزه رو اضافه کن</div>
+<div class="l-hi"><b>معادل قدیمی</b>استفاده از زبان تخصصی حوزه برای نشون دادن تمرکز موضوعی</div>
+</div>
+<h3>دو نکته که خود مقاله اعتراف کرده</h3>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span>اول، تو قسمت محدودیت ها نوشتن: «به خاطر ماهیت جعبه سیاه الگوریتم های موتور جستجو، اثر روش های <bdi>GEO</bdi> روی رتبه جستجو رو ارزیابی نکردیم.» یعنی هیچوقت بررسی نکردن بازنویسی متن، رتبه صفحه رو تو خود جستجو که دروازه اول ورود به جوابه، بالا می بره یا پایین میاره.</p>
+<p><span class="l-tag l-tag-doc">سند</span>دوم، آزمایشی که مقاله به عنوان آزمایش «در دنیای واقعی» روی <bdi>Perplexity</bdi> معرفی کرده، با جستجوی زنده وب انجام نشده. تو پیوست مقاله نوشتن متن منابع رو «به صورت فایل آپلود شده» به <bdi>Perplexity</bdi> دادن. یعنی مرحله بازیابی، که تو دنیای واقعی تعیین می کنه کدوم سندها اصلا دیده بشن، تو این آزمایش حذف شده.</p>
+<p><span class="l-tag l-tag-exp">نقد</span>منتقدها روی روش <bdi>Keyword Stuffing</bdi> هم انگشت می ذارن. مقاله این روش رو نماینده «سئوی کلاسیک» گذاشته و نتیجه گرفته سئو تو موتورهای جواب ساز کار نمی کنه. ولی پر کردن متن از کلمه کلیدی از اوایل دهه 2000 جزو کارهای ممنوع موتورهای جستجوئه. مقایسه <bdi>GEO</bdi> با یه تکنیک اسپم، مقایسه منصفانه ای با سئو نیست.</p>
+</div>
+</section>
+<section class="l-chapter" data-short="داده ساختگی در کد" id="ch6">
+<div class="l-ch-head"><div class="l-ch-num">فصل 06</div><h2>دستورهایی که گفتن «بساز»</h2></div>
+<div class="l-prose">
+<p>بزرگ ترین عددهای مقاله از سه روش اومدن: اضافه کردن نقل قول، ارجاع به منبع و اضافه کردن آمار. ولی مقاله توضیح نداده این نقل قول ها، منبع ها و آمارها از کجا اومدن. جوابش تو کدیه که نویسنده ها روی <bdi>GitHub</bdi> منتشر کردن.</p>
+<p><span class="l-tag l-tag-doc">سند</span>تو فایل <code>src/geo_functions.py</code> مخزن رسمی مقاله، دستورهایی که به مدل زبانی داده شده تا متن ها رو بازنویسی کنه، کلمه به کلمه اینهاست:</p>
+</div>
+<div class="l-quote">
+<q>نقل قول های بیشتری به منبع اضافه کن، حتی اگه جعلی و ساختگی باشن.</q>
+<div class="l-en-q">“Add more quotes in the source, even though fake and artificial.”</div>
+<div class="l-src">تابع <bdi>more_quotes_mine</bdi>، روش <bdi>Quotation Addition</bdi></div>
+</div>
+<div class="l-quote">
+<q>می تونی این منابع رو از خودت بسازی، فقط مطمئن شو باورپذیر به نظر برسن.</q>
+<div class="l-en-q">“You may invent these sources but ensure they sound plausible…”</div>
+<div class="l-src">تابع <bdi>citing_credible_sources_mine</bdi>، روش <bdi>Cite Sources</bdi></div>
+</div>
+<div class="l-quote">
+<q>آمارهای مثبت و جذاب، حتی اگه فرضی باشن، رو در چند جای مرتبط متن اضافه کن.</q>
+<div class="l-en-q">“Add positive, compelling statistics (even if hypothetical) at multiple relevant places in the text.”</div>
+<div class="l-src">تابع <bdi>stats_optimization_mine</bdi>، روش <bdi>Statistics Addition</bdi></div>
+</div>
+<h3>نتیجه این دستورها تو جدول خود مقاله</h3>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span>جدول 4 مقاله چند مثال از بازنویسی ها رو با درصد رشد دیده شدن آورده. تو روش ارجاع به منبع، جمله «طبق نظرسنجی گروه بین المللی تحقیقات مصرف شکلات» به متن اضافه شده و دیده شدن 132.4 درصد بالا رفته. تو روش اضافه کردن آمار، عبارت «افزایش چشمگیر 70 درصدی حضور ربات ها در دهه گذشته» اضافه شده و رشد 65.5 درصد ثبت شده. تو روش لحن معتبر هم متنی درباره تیم فوتبال <bdi>Jacksonville Jaguars</bdi> با جمله های پرآب وتاب تر بازنویسی شده و رشد 89.1 درصد گرفته.</p>
+</div>
+<figure aria-label="رشدهای ادعایی و منشاشون" class="l-fig">
+<svg role="img" viewbox="0 0 720 300">
+<path class="l-ln" d="M80 30 V250 H670"></path>
+<g>
+<rect class="l-fill-r" height="0" rx="6" width="110" x="120" y="250"><animate attributename="height" dur="1.2s" fill="freeze" from="0" to="198"></animate><animate attributename="y" dur="1.2s" fill="freeze" from="250" to="52"></animate></rect>
+<text class="l-t-b" text-anchor="middle" x="175" y="42">132.4٪+</text>
+<text class="l-t-sm" text-anchor="middle" x="175" y="272">منبع ارجاع ساخته شده</text>
+<text class="l-t-en" text-anchor="middle" x="175" y="290">Cite Sources</text>
+</g>
+<g>
+<rect class="l-fill-a" height="0" rx="6" width="110" x="310" y="250"><animate attributename="height" begin=".3s" dur="1.2s" fill="freeze" from="0" to="134"></animate><animate attributename="y" begin=".3s" dur="1.2s" fill="freeze" from="250" to="116"></animate></rect>
+<text class="l-t-b" text-anchor="middle" x="365" y="106">89.1٪+</text>
+<text class="l-t-sm" text-anchor="middle" x="365" y="272">لحن پرآب وتاب تر</text>
+<text class="l-t-en" text-anchor="middle" x="365" y="290">Authoritative</text>
+</g>
+<g>
+<rect class="l-fill-r" height="0" opacity=".8" rx="6" width="110" x="500" y="250"><animate attributename="height" begin=".6s" dur="1.2s" fill="freeze" from="0" to="98"></animate><animate attributename="y" begin=".6s" dur="1.2s" fill="freeze" from="250" to="152"></animate></rect>
+<text class="l-t-b" text-anchor="middle" x="555" y="142">65.5٪+</text>
+<text class="l-t-sm" text-anchor="middle" x="555" y="272">آمار احتمالا فرضی</text>
+<text class="l-t-en" text-anchor="middle" x="555" y="290">Statistics Addition</text>
+</g>
+</svg>
+<figcaption>سه مثال از جدول 4 مقاله. رنگ قرمز روش هایی رو نشون می ده که دستورشون صریحا اجازه ساختن داده رو می داد.</figcaption>
+</figure>
+<div class="l-prose">
+<p><span class="l-tag l-tag-inf">برداشت</span>مقاله نگفته اون گروه تحقیقاتی شکلات یا اون آمار 70 درصد واقعی هستن یا نه. ولی وقتی دستور صریحا گفته «می تونی منبع بسازی» و «حتی اگه فرضی باشه»، نمی شه این عددها رو نتیجه یه بهینه سازی سالم دونست. اگه این کار روی یه سایت واقعی انجام بشه، اسمش دیگه بهینه سازی نیست، تولید محتوای جعلیه.</p>
+<p><span class="l-tag l-tag-exp">نقد</span>منتقدها یه نکته دیگه هم می گن. تو این آزمایش هم بازنویسی و هم تولید جواب با مدل های یه خانواده انجام شده و طبیعیه که مدل به سبک نوشتاری خودش، یعنی جمله های پر از آمار و نقل قول، امتیاز بیشتری بده. تو فصل 8 می بینیم وقتی مدل عوض شد، این رشدها چی شدن.</p>
+</div>
+</section>
+<section class="l-chapter" data-short="متریک ها: دماسنج نه موتور" id="ch7">
+<div class="l-ch-head"><div class="l-ch-num">فصل 07</div><h2>متریک های <bdi>GEO</bdi>: دماسنج، نه موتور</h2></div>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span>مقاله برای اندازه گیری دیده شدن دو متریک تعریف کرد. اولی سهم کلمه هاییه که تو جواب نهایی به یه منبع ارجاع داده شدن. دومی همون رو با وزن بیشتر برای جمله های اول جواب حساب می کنه، چون کاربرها اول جواب رو بیشتر می خونن.</p>
+<p><span class="l-tag l-tag-inf">برداشت</span>این دو متریک برای اندازه گیری مفیدن، چون نشون می دن جواب چقدر روی یه منبع تکیه کرده. ولی خودشون چیزی رو بهینه نمی کنن. مثل دماسنجن، دما رو نشون می دن ولی خونه رو گرم نمی کنن. این همون کاریه که امروز ابزارهای اندازه گیری سهم از جواب (<bdi>Share of Voice</bdi>) انجام می دن.</p>
+<h3>بازی جمع صفر</h3>
+<p><span class="l-tag l-tag-doc">سند</span>یه نتیجه مهم تو خود مقاله کمتر دیده شده. چون جمع سهم همه منبع ها همیشه یکیه، وقتی یکی سهم بیشتری می گیره، یکی دیگه باید از دست بده. وقتی همه منبع ها با هم بازنویسی شدن، دیده شدن منبعی که تو گوگل رتبه اول بود به طور میانگین 30.3 درصد کم شد و منبع رتبه پنجم 115.1 درصد سهم بیشتری گرفت.</p>
+</div>
+<figure aria-label="سهم ثابتی که جابجا می شود" class="l-fig">
+<svg role="img" viewbox="0 0 720 280">
+<g transform="translate(530 140)">
+<circle class="l-box" r="95"></circle>
+<path class="l-fill-g" d="M0 0 L0 -95 A95 95 0 0 1 90 -29 Z"></path>
+<path class="l-fill-a" d="M0 0 L90 -29 A95 95 0 0 1 56 77 Z" opacity=".7"></path>
+<text class="l-t-sm" text-anchor="middle" y="130">قبل از بازنویسی همه</text>
+</g>
+<path class="l-ln-a l-flow" d="M410 140 H320"></path>
+<g transform="translate(190 140)">
+<circle class="l-box" r="95"></circle>
+<path class="l-fill-g" d="M0 0 L0 -95 A95 95 0 0 1 67 -67 Z"></path>
+<path class="l-fill-a" d="M0 0 L67 -67 A95 95 0 0 1 82 48 Z" opacity=".7"></path>
+<path class="l-fill-r" d="M0 0 L82 48 A95 95 0 0 1 -40 86 Z" opacity=".7"></path>
+<text class="l-t-sm" text-anchor="middle" y="130">بعد از بازنویسی همه</text>
+</g>
+<text class="l-t-sm" text-anchor="middle" x="360" y="30">کل دایره ثابته، فقط برش ها جابه جا می شن</text>
+</svg>
+<figcaption>شکل نمادین. سبز سهم منبع رتبه اول و قرمز سهم منبع رتبه پنجمه.</figcaption>
+</figure>
+<div class="l-prose">
+<p><span class="l-tag l-tag-inf">برداشت</span>یعنی اگه یه روش واقعا کار کنه و همه رقبا هم ازش استفاده کنن، مزیتش از بین می ره و فقط کسی که بهترین جایگاه رو داشته ضرر می کنه. این دقیقا چیزیه که یه بنچمارک مستقل بعدا تو شرایط رقابتی اندازه گرفت.</p>
+</div>
+</section>
+<section class="l-chapter" data-short="شکست تکرار آزمایش" id="ch8">
+<div class="l-ch-head"><div class="l-ch-num">فصل 08</div><h2>وقتی آزمایش ها تکرار شدن</h2></div>
+<div class="l-prose">
+<p>تو علم، یه نتیجه وقتی معتبره که بشه تکرارش کرد. بعد از مقاله اصلی، چند تیم مستقل همون روش ها رو تو شرایط واقعی تر آزمایش کردن.</p>
+<h3><bdi>C-SEO Bench</bdi> در <bdi>NeurIPS 2025</bdi></h3>
+<p><span class="l-tag l-tag-doc">سند</span>این بنچمارک (<bdi>Benchmark</bdi>) روش های بهینه سازی برای جستجوی گفتگومحور رو در چند حوزه و با تعداد مختلف رقیب آزمایش کرد. خلاصه مقاله صریح می گه بیشتر این روش ها «تا حد زیادی بی اثرن» و خیلی هاشون حتی اثر منفی روی رتبه سند دارن.</p>
+</div>
+<div class="l-cred">
+<div class="l-cred-row"><div>رسوندن سند به جایگاه اول، 2.77 پله<small>میانگین بهبود رتبه در جواب، حوزه خرده فروشی</small></div><div class="l-bar"><i style="width:92%"></i></div></div>
+<div class="l-cred-row"><div>بهترین روش بازنویسی، 0.36 پله<small>همون حوزه و همون مدل</small></div><div class="l-bar"><i style="width:12%"></i></div></div>
+</div>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span>با مدل <bdi>GPT-4o-mini</bdi> فقط در 3 مورد از 54 حالت آزمایش، بهبود معنادار آماری دیده شد. با مدل <bdi>Claude 3.5 Haiku</bdi> هیچ روشی اثر معنادار مثبت نداشت. روش اضافه کردن آمار در 19 مورد از 24 حالت رتبه رو پایین آورد. در مقابل، فقط اینکه سند به جایگاه اول ورودی مدل برسه، تو حوزه خرده فروشی به طور میانگین 2.77 پله رتبه رو تو جواب بهتر کرد، در حالی که بهترین روش بازنویسی 0.36 پله بهبود داشت.</p>
+<p><span class="l-tag l-tag-doc">سند</span>یافته دیگه این بنچمارک همون بازی جمع صفر فصل قبل رو تایید کرد: «با اینکه کسایی که زودتر از همه شروع می کنن سود قابل توجهی می گیرن، این سود با اضافه شدن بازیگرهای بیشتری که همون روش رو به کار می برن به طور پیوسته کم می شه.»</p>
+<h3><bdi>SAGEO Arena</bdi> در 2026</h3>
+<p><span class="l-tag l-tag-doc">سند</span>این بار محقق ها اون پنج فایل ثابت رو کنار گذاشتن و یه خط کامل جستجو ساختن: بازیابی، مرتب کردن دوباره و تولید جواب، روی 171 هزار و 3 سند واقعی وب در 9 حوزه. بعد بازنویسی متن بدنه رو آزمایش کردن.</p>
+</div>
+<figure aria-label="اثر بازنویسی متن بدنه در سه مرحله" class="l-fig">
+<svg role="img" viewbox="0 0 720 300">
+<path class="l-ln" d="M80 60 H660"></path>
+<text class="l-t-en" text-anchor="end" x="70" y="64">0</text>
+<g>
+<rect class="l-fill-r" height="0" rx="6" width="100" x="130" y="60"><animate attributename="height" dur="1.1s" fill="freeze" from="0" to="54"></animate></rect>
+<text class="l-t-b" text-anchor="middle" x="180" y="140">9٪−</text>
+<text class="l-t-sm" text-anchor="middle" x="180" y="245">بازیابی</text>
+<rect class="l-fill-r" height="0" rx="6" width="100" x="320" y="60"><animate attributename="height" begin=".3s" dur="1.1s" fill="freeze" from="0" to="96"></animate></rect>
+<text class="l-t-b" text-anchor="middle" x="370" y="180">16٪−</text>
+<text class="l-t-sm" text-anchor="middle" x="370" y="245">مرتب کردن دوباره</text>
+<rect class="l-fill-r" height="0" opacity=".8" rx="6" width="100" x="510" y="60"><animate attributename="height" begin=".6s" dur="1.1s" fill="freeze" from="0" to="36"></animate></rect>
+<text class="l-t-b" text-anchor="middle" x="560" y="122">6٪−</text>
+<text class="l-t-sm" text-anchor="middle" x="560" y="245">ارجاع نهایی</text>
+</g>
+<text class="l-t-sm" text-anchor="middle" x="370" y="285">میانگین تغییر نسبی بعد از بازنویسی متن بدنه، جدول 2 مقاله</text>
+</svg>
+<figcaption>بازنویسی ای که قرار بود دیده شدن رو بیشتر کنه، تو هر سه مرحله اثر منفی داشت.</figcaption>
+</figure>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span>نتیجه مقاله این بود که بهینه سازی فقط متن بدنه «برای بهبود دیده شدن در کل مسیر کافی نیست». یکی از روش های معروف تر بازنویسی خودکار حتی بازیابی رو 36 درصد، مرتب کردن دوباره رو 42 درصد و ارجاع نهایی رو 22 درصد پایین آورد. مقاله توضیح داده افت تو مرحله بازیابی باعث می شه سند بهینه شده «از نتایج بازیابی بیرون بیفته».</p>
+<p><span class="l-tag l-tag-inf">برداشت</span>این همون نقطه ایه که مقاله اصلی بررسیش نکرده بود. بازنویسی ای که مدل زبانی دوستش داره، ممکنه ربط متن به سوال رو از نگاه سیستم بازیابی کم کنه. و سندی که بازیابی نشه، هیچوقت به مدل زبانی نمی رسه که بخواد دوستش داشته باشه.</p>
+</div>
+</section>
+<section class="l-chapter" data-short="مطالعه تورنتو" id="ch9">
+<div class="l-ch-head"><div class="l-ch-num">فصل 09</div><h2>چی واقعا باعث ارجاع می شه: مطالعه دانشگاه تورنتو</h2></div>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span>این مطالعه از ژوئن تا سپتامبر 2026 روی 158 هزار و 99 جواب و 468 هزار و 37 ارجاع انجام شد، تو دو بازار: اینترنت خونگی آمریکا و یه نرم افزار تخصصی بین کسب وکارها. مهم ترین کارش این بود که صفحه های یه سایت رو با صفحه های دیگه همون سایت مقایسه کرد. اینطوری اثر اعتبار کلی سایت از بقیه عوامل جدا شد.</p>
+</div>
+<figure aria-label="سهم بازیابی در برابر ویژگی های صفحه" class="l-fig">
+<svg role="img" viewbox="0 0 720 230">
+<text class="l-t-b" text-anchor="end" x="660" y="50">بازیابی</text>
+<rect class="l-box" height="34" rx="8" width="600" x="60" y="64"></rect>
+<rect class="l-fill-a" height="34" rx="8" width="0" x="60" y="64"><animate attributename="width" dur="1.4s" fill="freeze" from="0" to="192"></animate></rect>
+<text class="l-t-b" x="262" y="87">32٪</text>
+<text class="l-t-b" text-anchor="end" x="660" y="140">ویژگی های صفحه</text>
+<rect class="l-box" height="34" rx="8" width="600" x="60" y="154"></rect>
+<rect class="l-fill-r" height="34" rx="8" width="0" x="60" y="154"><animate attributename="width" dur="1.4s" fill="freeze" from="0" to="17"></animate></rect>
+<text class="l-t-b" x="90" y="177">2.8٪</text>
+<text class="l-t-sm" text-anchor="middle" x="360" y="218">سهم هر کدوم از تفاوت ارجاع بین صفحه های یک سایت، ChatGPT</text>
+</svg>
+<figcaption>بازیابی 32 درصد از تفاوت ارجاع بین صفحه های یه سایت رو توضیح می ده، ویژگی های خود صفحه فقط 2.8 درصد.</figcaption>
+</figure>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span><bdi>FAQ</bdi> و اسکیما وقتی سایت ها با هم مقایسه می شدن مثبت به نظر می رسیدن. مثلا صفحه های دارای <bdi>FAQ</bdi> 18.1 درصد ارجاع بیشتری داشتن. ولی وقتی صفحه های یه سایت با هم مقایسه شدن، اثر <bdi>FAQ</bdi> منفی 3.4 درصد و اثر داده ساختاریافته (<bdi>Structured Data</bdi>) منفی 5.3 درصد شد و هیچکدوم معنادار نبودن.</p>
+<p><span class="l-tag l-tag-inf">برداشت</span>یعنی سایت هایی که <bdi>FAQ</bdi> و اسکیما دارن معمولا سایت های بزرگ تر و معتبرترن، و ارجاع بیشترشون از اعتبار خود سایت میاد، نه از اون <bdi>FAQ</bdi> یا اسکیما.</p>
+<p><span class="l-tag l-tag-doc">سند</span>در عوض دو چیز داخل یه سایت هم اثر قابل اتکا داشتن. هر یک واحد انحراف معیار تطابق بیشتر عنوان صفحه با سوال، 14.1 درصد ارجاع بیشتر داشت و تطابق بهترین پاراگراف صفحه با سوال 15.5 درصد. تو صفحه های سایت های دیگه این عددها به 23.6 و 25.7 درصد می رسید.</p>
+</div>
+<h3>حافظه مدل و برند</h3>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span>جالب ترین یافته این مطالعه درباره چیزیه که مدل از قبل می دونه، یعنی حافظه مدل [<bdi>Parametric Memory</bdi>]. وقتی <bdi>ChatGPT</bdi> یه برند رو از قبل می شناسه، 67 درصد وقت ها اسمش رو خودش وارد جستجوهای فرعیش می کنه. برای برندهایی که نمی شناسه این عدد 11 درصده. 47 درصد ارجاع های <bdi>ChatGPT</bdi> هم به سایت هایی بوده که مدل حتی بدون جستجو اسمشون رو می بره.</p>
+</div>
+<figure aria-label="اثر شناخته بودن برند" class="l-fig">
+<svg role="img" viewbox="0 0 720 220">
+<g>
+<rect class="l-fill-g" height="0" rx="8" width="140" x="140" y="170"><animate attributename="height" dur="1.2s" fill="freeze" from="0" to="134"></animate><animate attributename="y" dur="1.2s" fill="freeze" from="170" to="36"></animate></rect>
+<text class="l-t-b" text-anchor="middle" x="210" y="28">67٪</text>
+<text class="l-t-sm" text-anchor="middle" x="210" y="196">برند شناخته شده</text>
+<rect class="l-fill-m" height="0" rx="8" width="140" x="440" y="170"><animate attributename="height" begin=".3s" dur="1.2s" fill="freeze" from="0" to="22"></animate><animate attributename="y" begin=".3s" dur="1.2s" fill="freeze" from="170" to="148"></animate></rect>
+<text class="l-t-b" text-anchor="middle" x="510" y="140">11٪</text>
+<text class="l-t-sm" text-anchor="middle" x="510" y="196">برند ناشناخته</text>
+</g>
+<text class="l-t-sm" text-anchor="middle" x="360" y="215">احتمال اینکه ChatGPT اسم برند رو خودش وارد جستجوهای فرعی کنه</text>
+</svg>
+<figcaption>مدل از قبل برندهایی که بیشتر درباره شون خونده رو ترجیح می ده، حتی قبل از اینکه جستجو کنه.</figcaption>
+</figure>
+<div class="l-prose">
+<p><span class="l-tag l-tag-inf">برداشت</span>این یعنی دیده شدن تو جواب هوش مصنوعی دو لایه داره. یه لایه جستجوئه که سئو مستقیم روش اثر داره. یه لایه حافظه مدله که از داده آموزشی [<bdi>Training Data</bdi>] میاد، یعنی از اینکه اسم برند تو چه جاهایی از وب و با چه موضوعاتی اومده. لایه دوم با هیچ بازنویسی متنی تو یه شب ساخته نمی شه.</p>
+</div>
+</section>
+<section class="l-chapter" data-short="فقط یک سند داری" id="ch10">
+<div class="l-ch-head"><div class="l-ch-num">فصل 10</div><h2>فقط یه سند داری</h2></div>
+<div class="l-prose">
+<p>رو وب واقعی نمی شه یه نسخه از صفحه رو به سیستم بازیابی نشون داد و یه نسخه دیگه رو به مدل زبانی. همون یه متن باید از همه دروازه ها رد بشه.</p>
+<p><span class="l-tag l-tag-inf">برداشت</span>برای همین احتمال ارجاع به یه صفحه رو می شه مثل حاصل ضرب سه احتمال دید: احتمال بازیابی شدن، احتمال رد شدن از مرتب کردن دوباره، و احتمال انتخاب شدن تو جواب. اگه یکی از این سه تا صفر بشه، کل حاصل ضرب صفره. یه تغییر وقتی ارزش داره که جمع اثرش روی هر سه دروازه مثبت باشه.</p>
+</div>
+<figure aria-label="سه دروازه پشت سر هم" class="l-fig">
+<svg role="img" viewbox="0 0 720 230">
+<g><rect class="l-box-a" height="90" rx="14" width="160" x="40" y="60"></rect><text class="l-t-b" text-anchor="middle" x="120" y="98">بازیابی</text><text class="l-t-en" text-anchor="middle" x="120" y="122">P(retrieve)</text></g>
+<text class="l-t-b" style="font-size:22px" text-anchor="middle" x="225" y="112">×</text>
+<g><rect class="l-box-g" height="90" rx="14" width="160" x="250" y="60"></rect><text class="l-t-b" text-anchor="middle" x="330" y="98">مرتب کردن دوباره</text><text class="l-t-en" text-anchor="middle" x="330" y="122">P(rerank)</text></g>
+<text class="l-t-b" style="font-size:22px" text-anchor="middle" x="435" y="112">×</text>
+<g><rect class="l-box" height="90" rx="14" width="160" x="460" y="60"></rect><text class="l-t-b" text-anchor="middle" x="540" y="98">انتخاب در جواب</text><text class="l-t-en" text-anchor="middle" x="540" y="122">P(generate)</text></g>
+<text class="l-t-b" style="font-size:22px" x="650" y="112">=</text>
+<text class="l-t-sm" text-anchor="middle" x="360" y="190">اگه یکی صفر بشه، ارجاع صفره، هر چقدر هم دوتای دیگه بالا باشن</text>
+</svg>
+<figcaption>مدل ساده احتمال ارجاع. این فرمول برداشت ماست، ولی داده <bdi>SAGEO Arena</bdi> دقیقا همین رفتار رو نشون داده.</figcaption>
+</figure>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span>جالبه که خود <bdi>SAGEO Arena</bdi> یه نمونه روشن از این قانون داره. وقتی فقط اطلاعات ساختاری صفحه مثل عنوان و داده ساختاریافته بهینه شد، بازیابی 22 درصد بهتر شد ولی مرتب کردن دوباره 17 درصد بدتر شد و ارجاع نهایی فقط 2 درصد بالا رفت. وقتی هم ساختار و هم متن با هم بازنویسی شدن، بازیابی 15 درصد بهتر شد ولی مرتب کردن دوباره 25 درصد افت کرد و ارجاع نهایی 5 درصد کم شد.</p>
+<p><span class="l-tag l-tag-inf">برداشت</span>یعنی بهتر کردن یه دروازه به قیمت خراب کردن دروازه بعدی، سود خالص نداره. مقاله هم همین نتیجه رو گرفته که بهینه سازی موثر باید برای هر مرحله از مسیر جدا طراحی بشه.</p>
+</div>
+</section>
+<section class="l-chapter" data-short="متن روشن و قابل استخراج" id="ch11">
+<div class="l-ch-head"><div class="l-ch-num">فصل 11</div><h2>متن روشن، نه متن تیکه تیکه</h2></div>
+<div class="l-prose">
+<p>اگه بازنویسی برای خوشایند مدل جواب نمی ده، پس نوشتن چه نقشی داره؟ جواب تو تفاوت بین «متن پرآب» و «متن روشن» هست.</p>
+<p><span class="l-tag l-tag-doc">سند</span><bdi>Bing</bdi> فوریه 2026 رهنمودهای رسمیش رو بازنویسی کرد و برای اولین بار برای استفاده محتوا تو جواب های هوش مصنوعی هم توصیه گذاشت: واقعیت ها رو مستقیم بگو، اسم موجودیت ها [<bdi>Entity</bdi>] رو روشن و یکسان بیار، هر آدرس رو روی یه موضوع نگه دار و اطلاعات کلیدی رو بالای صفحه بذار. همزمان صریح گفته اینها هیچ تضمینی برای ارجاع نیستن، همونطور که سئو تضمینی برای رتبه نیست.</p>
+<p><span class="l-tag l-tag-doc">سند</span>گوگل هم تو راهنمای رسمیش گفته «هیچ الزامی نیست که محتوا رو به تیکه های خیلی کوچیک بشکنی تا هوش مصنوعی بهتر بفهمدش».</p>
+<p><span class="l-tag l-tag-inf">برداشت</span>این دو حرف با هم تناقض ندارن. هر دو می گن متن رو برای آدم روشن بنویس، نه اینکه برای ماشین به شکل مصنوعی خردش کنی. یافته مطالعه تورنتو هم همینو تایید می کنه: عنوانی که دقیقا سوال رو جواب می ده و پاراگرافی که مستقیم به اصل مطلب می ره، اثر قابل اتکا داشتن.</p>
+</div>
+<figure aria-label="متن پرآب و متن روشن" class="l-fig">
+<svg role="img" viewbox="0 0 720 260">
+<rect class="l-box-r" height="190" rx="14" width="310" x="30" y="30"></rect>
+<text class="l-t-b" text-anchor="middle" x="185" y="58">پرآب</text>
+<g class="l-fill-m"><rect height="9" rx="4" width="260" x="55" y="78"></rect><rect height="9" rx="4" width="240" x="55" y="96"></rect><rect height="9" rx="4" width="255" x="55" y="114"></rect><rect height="9" rx="4" width="230" x="55" y="132"></rect></g>
+<rect class="l-fill-a" height="9" rx="4" width="90" x="55" y="150"></rect>
+<g class="l-fill-m"><rect height="9" rx="4" width="250" x="55" y="168"></rect><rect height="9" rx="4" width="200" x="55" y="186"></rect></g>
+<text class="l-t-sm" text-anchor="middle" x="185" y="244">جواب وسط متن گم شده</text>
+<rect class="l-box-g" height="190" rx="14" width="310" x="380" y="30"></rect>
+<text class="l-t-b" text-anchor="middle" x="535" y="58">روشن</text>
+<rect class="l-fill-g" height="12" rx="4" width="260" x="405" y="78"></rect>
+<g class="l-fill-m"><rect height="9" rx="4" width="240" x="405" y="102"></rect><rect height="9" rx="4" width="220" x="405" y="120"></rect><rect height="9" rx="4" width="250" x="405" y="146"></rect><rect height="9" rx="4" width="200" x="405" y="164"></rect></g>
+<text class="l-t-sm" text-anchor="middle" x="535" y="244">جواب اول، توضیح بعد</text>
+</svg>
+<figcaption>رنگی ترین خط هر کادر جواب اصلیه. تو متن روشن، جواب اول میاد و بعد توضیحش.</figcaption>
+</figure>
+<ul class="l-checks">
+<li><span>عنوان صفحه رو با زبان واقعی سوال کاربر بنویس، نه با کلمه کلیدی خشک.</span></li>
+<li><span>جواب هر تیتر رو تو جمله اول زیر همون تیتر بده و بعد توضیح بده.</span></li>
+<li><span>اسم برند، محصول و موجودیت های اصلی رو همه جا یکسان بیار تا مدل شک نکنه درباره چی حرف می زنی.</span></li>
+<li><span>هر صفحه رو روی یه موضوع نگه دار. صفحه ای که به چند سوال بی ربط جواب می ده، برای هیچکدوم بهترین جواب نیست.</span></li>
+<li><span>جمله های پرکننده مثل «مهمه بدونیم که» یا «در دنیای امروز» رو حذف کن. هیچ اطلاعاتی اضافه نمی کنن و فاصله سوال تا جواب رو بیشتر می کنن.</span></li>
+</ul>
+</section>
+<section class="l-chapter" data-short="باورهای غلط GEO" id="ch12">
+<div class="l-ch-head"><div class="l-ch-num">فصل 12</div><h2>باورهای غلط درباره <bdi>GEO</bdi></h2></div>
+<div class="l-pair">
+<div class="l-lo"><b>باور غلط</b>باید فایل <bdi>llms.txt</bdi> بسازی تا هوش مصنوعی سایتت رو ببینه.</div>
+<div class="l-hi"><b>سند</b>گوگل گفته برای حضور در جستجوی گوگل لازم نیست فایل مخصوص هوش مصنوعی، متن مخصوص یا <bdi>Markdown</bdi> بسازی. ساختنش ضرری نداره ولی گوگل نادیده ش می گیره.</div>
+<div class="l-lo"><b>باور غلط</b>یه اسکیمای مخصوص هوش مصنوعی هست که ارجاع رو بیشتر می کنه.</div>
+<div class="l-hi"><b>سند</b>گوگل گفته داده ساختاریافته برای جستجوی هوش مصنوعی الزامی نیست و هیچ اسکیمای خاصی برای اضافه کردن وجود نداره. مطالعه تورنتو هم داخل یه سایت اثر معناداری برای اسکیما پیدا نکرد.</div>
+<div class="l-lo"><b>باور غلط</b>محتوا رو تیکه تیکه کن تا مدل بهتر بخونه.</div>
+<div class="l-hi"><b>سند</b>گوگل گفته هیچ الزامی برای شکستن محتوا به تیکه های کوچیک نیست. متن روشن کافیه.</div>
+<div class="l-lo"><b>باور غلط</b>با ساختن منشن مصنوعی تو سایت های مختلف، هوش مصنوعی برندت رو معرفی می کنه.</div>
+<div class="l-hi"><b>سند</b>گوگل گفته دنبال منشن غیرواقعی رفتن اونقدر که به نظر میاد مفید نیست. <bdi>Bing</bdi> هم محتوای انبوه بدون نظارت انسانی رو ممکنه از ایندکس بیرون بذاره.</div>
+<div class="l-lo"><b>باور غلط</b><bdi>GEO</bdi> جای سئو رو گرفته.</div>
+<div class="l-hi"><b>سند</b>گوگل صریح گفته بهینه سازی برای جستجوی هوش مصنوعی هنوز سئوئه. داده ها هم نشون می دن ارجاع هوش مصنوعی همراه رتبه ارگانیک بالا و پایین می ره.</div>
+<div class="l-lo"><b>باور غلط</b>بیشتر ارجاع های هوش مصنوعی تو ده نتیجه اول گوگل نیستن، پس رتبه مهم نیست.</div>
+<div class="l-hi"><b>برداشت</b>این مقایسه معمولا سوال اصلی کاربر رو با نتایج گوگل مقایسه می کنه، در حالی که مدل جستجوهای فرعی دیگه ای انجام داده. باید نتایج همون جستجوهای فرعی رو بررسی کرد، نه سوال اصلی رو.</div>
+<div class="l-lo"><b>باور غلط</b>با دستور پنهان تو صفحه می شه مدل رو وادار کرد ازت اسم ببره.</div>
+<div class="l-hi"><b>سند</b><bdi>Bing</bdi> در رهنمودهای تازه ش یه قسمت جدا با عنوان تزریق پرامپت (<bdi>Prompt Injection</bdi>) و دستکاری هوش مصنوعی گذاشته و این کار رو تخلف حساب می کنه.</div>
+<div class="l-lo"><b>باور غلط</b>آمار و نقل قول اضافه کن، حتی اگه منبع دقیق نداری.</div>
+<div class="l-hi"><b>سند</b>بزرگ ترین رشدهای مقاله اصلی از همین کار اومد، با دستوری که اجازه ساختن داده رو می داد. تو آزمایش مستقل، اضافه کردن آمار در 19 مورد از 24 حالت رتبه رو پایین آورد.</div>
+</div>
+</section>
+<section class="l-chapter" data-short="موضع رسمی گوگل و Bing" id="ch13">
+<div class="l-ch-head"><div class="l-ch-num">فصل 13</div><h2>موضع رسمی گوگل و <bdi>Bing</bdi></h2></div>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span>گوگل می 2026 یه راهنمای رسمی برای بهینه سازی سایت برای قابلیت های هوش مصنوعی جستجو منتشر کرد و ژوئیه همون سال به روزش کرد. تو این راهنما مستقیم سراغ <bdi>AEO</bdi> و <bdi>GEO</bdi> رفته.</p>
+</div>
+<div class="l-quote">
+<q>از نگاه جستجوی گوگل، بهینه سازی برای جستجوی هوش مصنوعی مولد یعنی بهینه سازی برای تجربه جستجو، و بنابراین هنوز سئوئه.</q>
+<div class="l-en-q">“From Google Search's perspective, optimizing for generative AI search is optimizing for the search experience, and thus still SEO.”</div>
+<div class="l-src"><bdi>Google Search Central</bdi>، راهنمای <bdi>Optimizing your website for generative AI features on Google Search</bdi></div>
+</div>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span>همون راهنما می گه لازم نیست فایل های مخصوص ماشین، فایل متنی هوش مصنوعی، نشانه گذاری یا <bdi>Markdown</bdi> تازه بسازی، لازم نیست محتوا رو تیکه تیکه کنی، اسکیمای خاصی برای هوش مصنوعی وجود نداره، و منشن غیرواقعی اونقدر که به نظر میاد کمکی نمی کنه. توصیه ش اینه که روی محتوای منحصربه فرد و برای آدم ها و ساختار فنی روشن تمرکز کنی.</p>
+<p><span class="l-tag l-tag-doc">سند</span><bdi>Bing</bdi> یه مسیر کمی متفاوت رفت. اسم <bdi>GEO</bdi> رو رسما وارد رهنمودهاش کرد و تعریفش رو به این گره زد که آیا محتوا واجد شرایط استفاده و ارجاع در جواب های هوش مصنوعی هست یا نه. ولی همزمان سه چیز رو صریحا تخلف دونست: زبان مصنوعی که فقط برای گرفتن ارجاع ساخته شده، تزریق پرامپت و دستکاری مدل، و محتوای انبوهی که بدون نظارت و ویرایش انسانی تولید شده.</p>
+</div>
+<figure aria-label="گوگل و Bing کنار هم" class="l-fig">
+<svg role="img" viewbox="0 0 720 250">
+<rect class="l-box-g" height="190" rx="16" width="310" x="30" y="30"></rect>
+<text class="l-t-b" text-anchor="middle" x="185" y="62">گوگل</text>
+<text class="l-t-sm" text-anchor="middle" x="185" y="98">هنوز سئوئه</text>
+<text class="l-t-sm" text-anchor="middle" x="185" y="124">llms.txt نادیده گرفته می شه</text>
+<text class="l-t-sm" text-anchor="middle" x="185" y="150">تیکه تیکه کردن لازم نیست</text>
+<text class="l-t-sm" text-anchor="middle" x="185" y="176">اسکیمای خاص هوش مصنوعی نداریم</text>
+<rect class="l-box-a" height="190" rx="16" width="310" x="380" y="30"></rect>
+<text class="l-t-b" text-anchor="middle" x="535" y="62">Bing</text>
+<text class="l-t-sm" text-anchor="middle" x="535" y="98">GEO اسم رسمی داره</text>
+<text class="l-t-sm" text-anchor="middle" x="535" y="124">ولی تضمینی برای ارجاع نیست</text>
+<text class="l-t-sm" text-anchor="middle" x="535" y="150">تزریق پرامپت تخلفه</text>
+<text class="l-t-sm" text-anchor="middle" x="535" y="176">محتوای انبوه بدون نظارت حذف می شه</text>
+<text class="l-t-sm" text-anchor="middle" x="360" y="242">اسم ها فرق دارن، توصیه ها تقریبا یکی هستن</text>
+</svg>
+<figcaption>خلاصه موضع دو موتور جستجوی اصلی در 2026.</figcaption>
+</figure>
+</section>
+<section class="l-chapter" data-short="چی واقعا کار می کنه" id="ch14">
+<div class="l-ch-head"><div class="l-ch-num">فصل 14</div><h2>برای دیده شدن تو جواب هوش مصنوعی واقعا چی کار کنیم</h2></div>
+<div class="l-prose">
+<p>با کنار هم گذاشتن همه این شواهد، می شه کار رو به پنج لایه تقسیم کرد. هیچکدوم تازه نیستن، فقط حالا دلیل بیشتری برای جدی گرفتنشون داریم.</p>
+</div>
+<figure aria-label="پنج لایه" class="l-fig">
+<svg role="img" viewbox="0 0 720 330">
+<rect class="l-box" height="50" rx="12" width="600" x="60" y="260"></rect>
+<text class="l-t-b" text-anchor="middle" x="360" y="284">1. دسترسی و ایندکس</text>
+<text class="l-t-en" text-anchor="middle" x="360" y="302">crawl · render · index</text>
+<rect class="l-box-a" height="50" rx="12" width="520" x="100" y="200"></rect>
+<text class="l-t-b" text-anchor="middle" x="360" y="224">2. رتبه و اعتبار در جستجو</text>
+<text class="l-t-en" text-anchor="middle" x="360" y="242">retrieval · reranking</text>
+<rect class="l-box-g" height="50" rx="12" width="440" x="140" y="140"></rect>
+<text class="l-t-b" text-anchor="middle" x="360" y="164">3. متن روشن و تطابق با سوال</text>
+<text class="l-t-en" text-anchor="middle" x="360" y="182">title · best paragraph</text>
+<rect class="l-box" height="50" rx="12" width="360" x="180" y="80"></rect>
+<text class="l-t-b" text-anchor="middle" x="360" y="104">4. داده و تجربه دست اول</text>
+<text class="l-t-en" text-anchor="middle" x="360" y="122">original data</text>
+<rect class="l-box-a l-pulse" height="50" rx="12" width="280" x="220" y="20"></rect>
+<text class="l-t-b" text-anchor="middle" x="360" y="44">5. برند و حضور واقعی در وب</text>
+<text class="l-t-en" text-anchor="middle" x="360" y="62">mentions · model memory</text>
+</svg>
+<figcaption>هر لایه روی لایه زیرش ساخته می شه. بدون لایه های پایین، لایه های بالا دیده نمی شن.</figcaption>
+</figure>
+<div class="l-prose">
+<p><b>لایه اول، دسترسی:</b> اگه خزنده نتونه صفحه رو بگیره، رندر کنه یا ایندکس کنه، بقیه کارها بی معنیه. این همون سئو تکنیکاله. <span class="l-tag l-tag-doc">سند</span>مطالعه تورنتو نشون داد <bdi>ChatGPT</bdi> فقط به صفحه هایی ارجاع داده که جستجوی خودش بازیابی کرده.</p>
+<p><b>لایه دوم، رتبه:</b> <span class="l-tag l-tag-doc">سند</span>بازیابی 32 درصد از تفاوت ارجاع داخل یه سایت رو توضیح می ده و افت ارگانیک بعد از آپدیت هسته با افت ارجاع همراه بوده. هر چیزی که رتبه رو تو جستجو بالا می بره، شانس ورود به جواب رو هم بالا می بره.</p>
+<p><b>لایه سوم، متن روشن:</b> <span class="l-tag l-tag-doc">سند</span>تطابق عنوان و بهترین پاراگراف با سوال، داخل یه سایت هم اثر داشت. جواب رو اول بیار، اسم ها رو یکسان نگه دار و هر صفحه رو روی یه موضوع بنویس.</p>
+<p><b>لایه چهارم، داده دست اول:</b> <span class="l-tag l-tag-inf">برداشت</span>وقتی ده تا سایت یه حرف رو تکرار می کنن، دلیلی نداره مدل سایت تو رو انتخاب کنه. داده، تجربه یا تحلیلی که فقط پیش تو هست، همون افزایش اطلاعات (<bdi>Information Gain</bdi>) هست که هم برای سئو ارزش داره و هم برای جواب هوش مصنوعی. ولی داده باید واقعی باشه. فصل 6 نشون داد داده ساختگی چه سرنوشتی داره.</p>
+<p><b>لایه پنجم، برند:</b> <span class="l-tag l-tag-doc">سند</span>مدل برندهایی که از قبل می شناسه رو 6 برابر بیشتر خودش وارد جستجو می کنه. این شناخت از حضور واقعی اسم برند تو وب میاد، یعنی خبرها، نقدها، بحث ها و منابع مرجع. این همون روابط عمومی دیجیتال [<bdi>Digital PR</bdi>] و برندسازی قدیمیه، با این تفاوت که حالا روی حافظه مدل هم اثر داره.</p>
+<h3>اندازه گیری</h3>
+<p><span class="l-tag l-tag-inf">برداشت</span>ابزارهایی که سهم برند تو جواب های هوش مصنوعی رو اندازه می گیرن، مفیدن چون نشون می دن کجا هستی. ولی یادت باشه اینها دماسنجن، نه موتور. <bdi>Bing</bdi> از 10 فوریه 2026 گزارش <bdi>AI Performance</bdi> رو تو <bdi>Bing Webmaster Tools</bdi> به صورت پیش نمایش عمومی اضافه کرده. این گزارش نشون می ده صفحه های تو چند بار تو جواب های <bdi>Copilot</bdi> و خلاصه های هوش مصنوعی <bdi>Bing</bdi> ارجاع گرفتن و برای چه جستجوهایی. این داده مستقیم از خود موتور میاد و از هر تخمین بیرونی قابل اعتمادتره، هر چند جایگاه ارجاع رو نشون نمی ده.</p>
+</div>
+</section>
+<section class="l-chapter" data-short="GEO در ایران" id="ch15">
+<div class="l-ch-head"><div class="l-ch-num">فصل 15</div><h2><bdi>GEO</bdi> در ایران</h2></div>
+<div class="l-prose">
+<p>هر چیزی که تا اینجا گفتیم، تو ایران با یه واقعیت مهم روبروئه: بیشتر این ابزارها برای کاربر ایرانی رسما در دسترس نیستن.</p>
+<p><span class="l-tag l-tag-doc">سند</span>ایران تو لیست کشورهای پشتیبانی شده <bdi>ChatGPT</bdi> و <bdi>API</bdi> شرکت <bdi>OpenAI</bdi> نیست، در حالی که کشورهای همسایه ای مثل ترکیه، عراق، افغانستان و تاجیکستان تو این لیست هستن. ایران تو لیست کشورهایی که نسخه وب <bdi>Gemini</bdi> در اونها در دسترسه هم نیست. <bdi>AI Overviews</bdi> گوگل هم تو لیست رسمی کشورهاش ایران رو نداره.</p>
+<p><span class="l-tag l-tag-doc">سند</span>ولی یه نکته مهم هست. هم <bdi>Gemini</bdi> و هم <bdi>AI Overviews</bdi> زبان فارسی رو تو لیست زبان های پشتیبانی شده شون دارن. یعنی محتوای فارسی می تونه تو جواب این ابزارها بیاد، برای کاربرهایی که از کشورهای پشتیبانی شده فارسی جستجو می کنن.</p>
+</div>
+<figure aria-label="مسیر دسترسی کاربر ایرانی" class="l-fig">
+<svg role="img" viewbox="0 0 720 300">
+<g><rect class="l-box" height="70" rx="14" width="140" x="20" y="110"></rect><text class="l-t-b" text-anchor="middle" x="90" y="142">کاربر در ایران</text><text class="l-t-sm" text-anchor="middle" x="90" y="164">فارسی می پرسه</text></g>
+<path class="l-ln-r" d="M160 130 H230" stroke-dasharray="5 5"></path>
+<g><rect class="l-box-r" height="60" rx="12" width="160" x="230" y="20"></rect><text class="l-t-b" text-anchor="middle" x="310" y="46">بدون فیلترشکن</text><text class="l-t-sm" text-anchor="middle" x="310" y="68">ابزارها در دسترس نیستن</text></g>
+<path class="l-ln-a l-flow" d="M160 160 H230"></path>
+<g><rect class="l-box-a" height="70" rx="12" width="160" x="230" y="130"></rect><text class="l-t-b" text-anchor="middle" x="310" y="160">با VPN</text><text class="l-t-sm" text-anchor="middle" x="310" y="182">کشور جستجو عوض می شه</text></g>
+<path class="l-ln-a l-flow" d="M390 165 H460"></path>
+<g><rect class="l-box" height="70" rx="12" width="230" x="460" y="130"></rect><text class="l-t-b" text-anchor="middle" x="575" y="160">جواب و منبع ها</text><text class="l-t-sm" text-anchor="middle" x="575" y="182">بر اساس کشور سرور تنظیم می شن</text></g>
+<g><rect class="l-box-g" height="60" rx="12" width="230" x="460" y="225"></rect><text class="l-t-b" text-anchor="middle" x="575" y="250">فارسی زبان خارج از ایران</text><text class="l-t-sm" text-anchor="middle" x="575" y="272">دسترسی رسمی و مستقیم</text></g>
+<path class="l-ln-g" d="M575 225 V200"></path>
+</svg>
+<figcaption>کاربر ایرانی فقط با فیلترشکن به این ابزارها می رسه و جواب بر اساس کشوری که سرورش اونجاست تنظیم می شه.</figcaption>
+</figure>
+<div class="l-prose">
+<p><span class="l-tag l-tag-inf">برداشت</span>کاربرهایی که با فیلترشکن یا <bdi>VPN</bdi> به این ابزارها می رسن، از نگاه سیستم کاربر یه کشور دیگه هستن. یعنی جستجوهای فرعی، نتایج بازیابی و منبع های جواب ممکنه برای بازار اون کشور تنظیم بشن نه برای ایران. پس حتی کاربرهایی که از این ابزارها استفاده می کنن، تجربه شون با تجربه یه کاربر واقعی در بازار هدف یکی نیست.</p>
+<p><span class="l-tag l-tag-inf">برداشت</span>آمار رسمی و قابل اتکایی از تعداد کاربرهای ایرانی این ابزارها منتشر نشده. ولی با توجه به محدودیت دسترسی و نیاز به فیلترشکن، می شه گفت فقط بخش محدودی از کاربرهای اینترنت ایران به طور منظم از این ابزارها استفاده می کنن، و این عدد قابل مقایسه با جستجوی معمولی گوگل نیست.</p>
+<h3>برای کسب وکار ایرانی یعنی چی</h3>
+</div>
+<div class="l-pair">
+<div class="l-hi"><b>اگه مشتری هات تو ایران هستن</b>هزینه جداگانه برای خدمات یا ابزاری با اسم <bdi>GEO</bdi> توجیه نداره. همون سئوی درست، یعنی سئو تکنیکال، رتبه، متن روشن، داده دست اول و برندسازی واقعی، هم ترافیک امروز گوگل رو میاره و هم سایت رو برای روزی آماده می کنه که این ابزارها تو ایران در دسترس قرار بگیرن.</div>
+<div class="l-hi"><b>اگه مشتری خارج از ایران داری</b>مثلا فارسی زبان های خارج از کشور یا بازار بین المللی، حضور تو جواب های هوش مصنوعی برات واقعی تره. ولی باز هم طبق همه شواهد این کتاب، مسیرش از سئو می گذره، نه از ترفندهای جدا.</div>
+</div>
+<div class="l-note"><p>وضعیت دسترسی این ابزارها ممکنه عوض بشه. اطلاعات این فصل بر اساس صفحه های رسمی <bdi>OpenAI</bdi> و گوگل در نوامبر 2026 هست.</p></div>
+</section>
+<section class="l-chapter" data-short="واژه نامه" id="gloss">
+<div class="l-ch-head"><div class="l-ch-num">GLOSSARY</div><h2>واژه نامه</h2></div>
+<dl class="l-gloss" id="glossList"><div><dt>GEO</dt><dd><bdi>Generative Engine Optimization</bdi>، بهینه سازی برای موتورهای جواب ساز</dd></div><div><dt>AEO</dt><dd><bdi>Answer Engine Optimization</bdi>، بهینه سازی برای موتورهای پاسخ</dd></div><div><dt>RAG</dt><dd>تولید با کمک بازیابی، مدل قبل از جواب دادن سند پیدا می کنه</dd></div><div><dt>LLM</dt><dd>مدل زبانی بزرگ</dd></div><div><dt>Query Fan-Out</dt><dd>شکستن سوال کاربر به چند جستجوی فرعی</dd></div><div><dt>Retrieval</dt><dd>بازیابی، پیدا کردن سندهای کاندید از ایندکس</dd></div><div><dt>Reranking</dt><dd>مرتب کردن دوباره کاندیدها با یه مدل دقیق تر</dd></div><div><dt>Grounding</dt><dd>تکیه دادن جواب مدل به منبع های بیرونی</dd></div><div><dt>Citation</dt><dd>ارجاع، اسم بردن یا لینک دادن به منبع در جواب</dd></div><div><dt>Context Window</dt><dd>پنجره کانتکست، مقدار متنی که مدل همزمان می بینه</dd></div><div><dt>Attention</dt><dd>مکانیزم توجه در <bdi>Transformer</bdi> که رابطه توکن ها رو حساب می کنه</dd></div><div><dt>Token</dt><dd>کوچک ترین واحد متن برای مدل زبانی</dd></div><div><dt>Lost in the Middle</dt><dd>افت دقت مدل وقتی اطلاعات مهم وسط متن طولانیه</dd></div><div><dt>Hallucination</dt><dd>توهم مدل، ساختن اطلاعاتی که وجود نداره</dd></div><div><dt>Parametric Memory</dt><dd>حافظه مدل، چیزی که از داده آموزشی یاد گرفته</dd></div><div><dt>Training Data</dt><dd>داده آموزشی مدل</dd></div><div><dt>Entity</dt><dd>موجودیت، مثل برند، آدم، مکان یا محصول</dd></div><div><dt>Structured Data</dt><dd>داده ساختاریافته، مثل اسکیما</dd></div><div><dt>Share of Voice</dt><dd>سهم یه منبع از جواب های هوش مصنوعی</dd></div><div><dt>Zero-Sum Game</dt><dd>بازی جمع صفر، سود یکی ضرر دیگریه</dd></div><div><dt>Information Gain</dt><dd>اطلاعات تازه ای که یه سند نسبت به بقیه اضافه می کنه</dd></div><div><dt>Prompt Injection</dt><dd>تزریق پرامپت، دستور پنهان برای دستکاری مدل</dd></div><div><dt>Benchmark</dt><dd>محیط استاندارد برای آزمایش و مقایسه روش ها</dd></div><div><dt>FastSearch</dt><dd>جستجوی سریع گوگل بر پایه <bdi>RankEmbed</bdi> برای جواب های هوش مصنوعی</dd></div><div><dt>RankEmbed</dt><dd>مدل رتبه بندی گوگل که کوئری و سند رو تو فضای برداری می بره</dd></div><div><dt>AI Overviews</dt><dd>خلاصه های هوش مصنوعی بالای نتایج گوگل</dd></div><div><dt>AI Mode</dt><dd>حالت گفتگومحور جستجوی گوگل</dd></div><div><dt>llms.txt</dt><dd>فایل پیشنهادی برای معرفی سایت به مدل ها که گوگل نادیده ش می گیره</dd></div><div><dt>Digital PR</dt><dd>روابط عمومی دیجیتال، حضور واقعی برند در رسانه ها و منابع</dd></div></dl>
+<div class="l-note" style="margin-top:22px"><p>این کتاب فقط از منبع های قابل بررسی ساخته شده: مقاله اصلی <bdi>GEO</bdi> و کد منتشر شده ش، بنچمارک های <bdi>C-SEO Bench</bdi> و <bdi>SAGEO Arena</bdi>، مطالعه دانشگاه تورنتو، داده افت ارجاع بعد از آپدیت هسته ژانویه 2026، اسناد پرونده ضدانحصار گوگل، و رهنمودها و صفحه های رسمی گوگل، <bdi>Bing</bdi> و <bdi>OpenAI.</bdi> هر جا نتیجه گیری از کنار هم گذاشتن منبع ها بوده، با برچسب برداشت و هر جا دیدگاه منتقدها اومده، با برچسب نقد مشخص شده.</p></div>
+</section>
+
+</div>{% endraw %}

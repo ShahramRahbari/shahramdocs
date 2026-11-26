@@ -1,0 +1,308 @@
+---
+slug: google-q-star-signal
+title: "سیگنال Q* گوگل چیه؟ امتیاز کیفیت سایت در پرونده دادگاه"
+description: "گوگل میگفت امتیاز کلی برای سایت نداره، ولی اسناد پرونده ضدانحصار از Q* پرده برداشت. چی واردش میشه و چیکار کنیم"
+h1: "سیگنال Q*، امتیازی که گوگل قبل از سرچ تو به سایتت داده"
+crumb: "سیگنال Q* گوگل"
+lead: "گوگل سال ها می گفت امتیاز کلی برای اعتبار سایت نداره. ولی تو پرونده ضدانحصار، هم یادداشت تماس وزارت دادگستری با HJ Kim، مهندس گوگل، و هم حکم قاضی مهتا از سیگنالی به اسم Q* پرده برداشتن که دقیقا همین کار رو می کنه."
+topic: quality
+ogImage: /assets/og/google-q-star-signal.png
+date: 2026-11-03
+toc:
+  - { id: s1, label: "سه ستون اصلی رتبه بندی" }
+  - { id: s2, label: "چی وارد Q* می شه" }
+  - { id: s3, label: "ثابته، ولی نه همیشه" }
+  - { id: s4, label: "کرال، ایندکس و محرمانه موندن" }
+  - { id: s5, label: "فیلدهای Q* تو اسناد لو رفته" }
+  - { id: s6, label: "برند، محتوا و تمرکز موضوعی" }
+  - { id: s7, label: "مدل ها و ادعاهای تایید نشده" }
+  - { id: s8, label: "چیکار باید کرد" }
+sources:
+  - type: court
+    title: "PXR0356 · Call with Google Engineer HJ Kim (Feb 18, 2025)"
+    desc: "یادداشت تماس وزارت دادگستری آمریکا با HJ Kim، از مدارک مرحله جریمه های پرونده ضدانحصار"
+    url: "https://www.justice.gov/atr/media/1398871/dl"
+  - type: court
+    title: "Memorandum Opinion on Remedies, ECF 1435 (Sep 2, 2025)"
+    desc: "حکم قاضی مهتا در مرحله جریمه ها"
+  - type: leak
+    title: "Google Content Warehouse API (2024 leak)"
+    desc: "فیلدهای CompressedQualitySignals و QualityNsrNsrData"
+  - type: expert
+    title: "Mark Williams-Cook"
+    desc: "ادعای آستانه site_quality برای ریچ ریزالت، تایید نشده توسط گوگل"
+---
+  <div class="box box-sum" aria-label="خلاصه">
+    <span class="box-t">خلاصه در سه خط</span>
+    <ul>
+      <li>امتیاز کیفیت Q* بیشتر به سایت وابسته ست تا کوئری، و قبل از سرچ حساب شده.</li>
+      <li>ورودی هاش پیج رنک، سیگنال های اعتبار، معیارهای محتوای صفحه، امتیاز اسپم و نمره ارزیاب ها هستن.</li>
+      <li>وزن و فرمولش منتشر نشده و هر جا مدل یا ادعای بیرونی اومده، جدا برچسب خورده.</li>
+    </ul>
+  </div>
+
+  <section class="chapter" id="s1">
+    <span class="ch-n">فصل 1</span>
+    <h2>سه ستون اصلی رتبه بندی گوگل</h2>
+    <div class="prose"><p><span class="ev ev-court">سند دادگاه</span>گوگل سه ستون اصلی برای رتبه داره: ربط به کوئری که بهش T* می گن، محبوبیت که بهش P* می گن و کیفیت که همون Q* هست. دوتای اول به سرچ کاربر وابسته ان، ولی کیفیت نه.</p></div>
+    <figure class="fig">
+      <div class="scroll">
+      <svg viewBox="0 0 720 300" role="img" aria-label="سه ستون رتبه بندی">
+        <rect x="20" y="20" width="210" height="80" rx="14" class="box-b"/>
+        <text x="125" y="54" text-anchor="middle" class="b">ربط به کوئری</text>
+        <text x="125" y="78" text-anchor="middle" class="en">T* · Topicality</text>
+        <rect x="20" y="200" width="210" height="80" rx="14" class="box-g"/>
+        <text x="125" y="234" text-anchor="middle" class="b">محبوبیت</text>
+        <text x="125" y="258" text-anchor="middle" class="en">P* · Popularity</text>
+        <rect x="490" y="100" width="210" height="100" rx="16" class="box-a pulse"/>
+        <text x="595" y="138" text-anchor="middle" class="b">کیفیت</text>
+        <text x="595" y="162" text-anchor="middle" class="en">Q* · Quality</text>
+        <text x="595" y="184" text-anchor="middle" class="sm">از قبل حساب شده</text>
+        <rect x="275" y="110" width="170" height="80" rx="40" class="box"/>
+        <text x="360" y="146" text-anchor="middle" class="b">رتبه نهایی</text>
+        <text x="360" y="168" text-anchor="middle" class="sm">ترکیب هر سه</text>
+        <path class="ln-b flow" d="M230 60 C260 60,260 130,275 135"/>
+        <path class="ln-g flow" d="M230 240 C260 240,260 170,275 165"/>
+        <path class="ln-a flow" d="M490 150 H445"/>
+        <text x="125" y="128" text-anchor="middle" class="sm">لحظه سرچ حساب می شه</text>
+        <text x="125" y="186" text-anchor="middle" class="sm">از رفتار کاربر و داده Chrome</text>
+        <text x="595" y="228" text-anchor="middle" class="sm">به کوئری وابسته نیست</text>
+      </svg>
+    </div>
+    </figure>
+    <figure class="quote">
+      <p class="fa">Q* تا حد زیادی ثابته، به کوئری خاصی وابسته نیست و بیشتر به سایت مربوطه تا کوئری.</p>
+      <p class="en">“Q is largely static and largely related to the site rather than the query.”</p>
+      <footer>HJ Kim، مهندس گوگل، یادداشت تماس وزارت دادگستری (PXR0356)</footer>
+    </figure>
+    <div class="prose">
+      <p>یعنی قبل از اینکه کسی سرچ کنه، این امتیاز از قبل حساب شده. اینکه این سیستم به جای یادگیری ماشینی، دستی و مهندسی شده طراحی شده هم از همین اسناد اومده.</p>
+      <p>به گفته Kim، تیم کیفیت صفحه حدود 17 سال پیش، همزمان با پاندا، به خاطر مزرعه های محتوا راه افتاد. سایت هایی که به دانشجوها برای هر مقاله 50 سنت می دادن تا هر ترکیب کلمه کلیدی رو پوشش بدن.</p>
+    </div>
+  </section>
+
+  <section class="chapter" id="s2">
+    <span class="ch-n">فصل 2</span>
+    <h2>چی وارد Q* می شه</h2>
+    <div class="prose"><p><span class="ev ev-court">سند دادگاه</span>پیج رنک امروز دیگه شمارش لینک نیست. طبق همین یادداشت، یه سیگنال واحده که فاصله صفحه از یه منبع معتبر شناخته شده رو می سنجه و فقط یکی از ورودی های Q* حساب می شه. کنارش سیگنال های اعتبار دیگه، معیارهای محتوای خود صفحه، امتیاز اسپم و نمره ارزیاب های انسانی هم میان.</p></div>
+    <figure class="fig">
+      <div class="scroll">
+      <svg viewBox="0 0 720 330" role="img" aria-label="ورودی های Q*">
+        <rect x="270" y="125" width="180" height="80" rx="18" class="box-a pulse"/>
+        <text x="360" y="160" text-anchor="middle" class="b">امتیاز کیفیت</text>
+        <text x="360" y="184" text-anchor="middle" class="en">Q*</text>
+        <rect x="20" y="20" width="210" height="56" rx="10" class="box-b"/><text x="125" y="44" text-anchor="middle" class="b">فاصله از منبع معتبر</text><text x="125" y="64" text-anchor="middle" class="en">PageRank</text>
+        <rect x="20" y="138" width="210" height="56" rx="10" class="box-b"/><text x="125" y="162" text-anchor="middle" class="b">سیگنال های اعتبار</text><text x="125" y="182" text-anchor="middle" class="sm">در سطح سایت</text>
+        <rect x="20" y="256" width="210" height="56" rx="10" class="box-b"/><text x="125" y="280" text-anchor="middle" class="b">معیارهای محتوای صفحه</text><text x="125" y="300" text-anchor="middle" class="sm">از خود صفحه</text>
+        <rect x="490" y="50" width="210" height="56" rx="10" class="box-r"/><text x="595" y="74" text-anchor="middle" class="b">امتیاز اسپم</text><text x="595" y="94" text-anchor="middle" class="sm">کم کننده</text>
+        <rect x="490" y="226" width="210" height="56" rx="10" class="box-g"/><text x="595" y="250" text-anchor="middle" class="b">نمره ارزیاب های انسانی</text><text x="595" y="270" text-anchor="middle" class="sm">برای تنظیم منحنی ها</text>
+        <path class="ln-b flow" d="M230 48 C260 48,260 140,270 145"/>
+        <path class="ln-b flow" d="M230 166 H270"/>
+        <path class="ln-b flow" d="M230 284 C260 284,260 190,270 185"/>
+        <path class="ln-r flow" d="M490 78 C460 78,460 140,450 145"/>
+        <path class="ln-g flow" d="M490 254 C460 254,460 190,450 185"/>
+      </svg>
+      </div>
+      <figcaption>ورودی هایی که تو اسناد دادگاه برای Q* نام برده شدن. وزن هرکدوم منتشر نشده.</figcaption>
+    </figure>
+    <div class="prose"><p><span class="ev ev-leak">لیک</span>تو اسناد لو رفته هم فیلدی به اسم <code>pagerank_ns</code> هست، مخفف PageRank NearestSeeds، یعنی فاصله تا نزدیک ترین سایت های معتمد. یه فیلد جدا هم پیج رنک صفحه اصلی سایت رو نگه می داره.</p></div>
+    <figure class="fig">
+      <div class="scroll">
+      <svg viewBox="0 0 720 260" role="img" aria-label="کاهش اعتماد با فاصله از سایت معتمد">
+        <circle cx="70" cy="130" r="34" class="box-g pulse"/>
+        <text x="70" y="126" text-anchor="middle" class="b">سایت</text>
+        <text x="70" y="146" text-anchor="middle" class="b">معتمد</text>
+        <path class="ln-g flow" d="M104 130 H186"/>
+        <circle cx="220" cy="130" r="30" class="box-g" opacity=".85"/><text x="220" y="135" text-anchor="middle" class="b">۱</text>
+        <path class="ln-g flow" d="M250 130 H330" opacity=".75"/>
+        <circle cx="360" cy="130" r="26" class="box-g" opacity=".6"/><text x="360" y="135" text-anchor="middle" class="b">۲</text>
+        <path class="ln-g flow" d="M386 130 H462" opacity=".5"/>
+        <circle cx="490" cy="130" r="22" class="box" opacity=".7"/><text x="490" y="135" text-anchor="middle" class="b">۳</text>
+        <path class="ln flow" d="M512 130 H586" opacity=".5"/>
+        <circle cx="610" cy="130" r="18" class="box-r" opacity=".7"/><text x="610" y="135" text-anchor="middle" class="b">۶</text>
+        <text x="360" y="60" text-anchor="middle" class="sm">هر قدم دورتر، اعتماد کمتری منتقل می شه</text>
+        <text x="610" y="190" text-anchor="middle" class="sm">لینک از شبکه های</text>
+        <text x="610" y="208" text-anchor="middle" class="sm">بی ربط به منابع معتمد</text>
+        <text x="220" y="190" text-anchor="middle" class="sm">لینک از منبعی که</text>
+        <text x="220" y="208" text-anchor="middle" class="sm">نزدیک معتمده</text>
+      </svg>
+      </div>
+      <figcaption>اندازه دایره ها نمایشیه. اصل حرف از اسناد دادگاهه: پیج رنک فاصله از یه منبع معتبر رو می سنجه.</figcaption>
+    </figure>
+    <div class="box box-warn"><span class="box-t">هشدار</span><p><span class="ev ev-inf">برداشت</span>اینکه صفحه تازه یه سایت امتیاز اولیه ش رو از پیج رنک صفحه اصلی می گیره، برداشته و سند صریحی نداره.</p></div>
+  </section>
+
+  <section class="chapter" id="s3">
+    <span class="ch-n">فصل 3</span>
+    <h2>ثابته، ولی نه همیشه</h2>
+    <div class="prose"><p><span class="ev ev-court">سند دادگاه</span>طبق همون اسناد، اگه کوئری دنبال اطلاعات خیلی تخصصی باشه، گوگل می تونه به جای یه سایت باکیفیت ولی عمومی، سراغ سایت تخصصی تر بره. برای همینه که گاهی یه سایت کوچیک ولی متمرکز، یه سایت بزرگ و عمومی رو تو یه کوئری تخصصی پشت سر می ذاره.</p></div>
+    <figure class="fig">
+      <div class="scroll">
+      <svg viewBox="0 0 720 260" role="img" aria-label="کوئری عمومی و تخصصی">
+        <text x="180" y="28" text-anchor="middle" class="b">کوئری عمومی</text>
+        <text x="540" y="28" text-anchor="middle" class="b">کوئری خیلی تخصصی</text>
+        <line x1="360" y1="40" x2="360" y2="240" class="ln" stroke-dasharray="4 6"/>
+        <rect x="40" y="60" width="280" height="60" rx="12" class="box-g"/>
+        <text x="180" y="86" text-anchor="middle" class="b">۱. سایت بزرگ و عمومی</text>
+        <text x="180" y="106" text-anchor="middle" class="sm">کیفیت بالا</text>
+        <rect x="40" y="140" width="280" height="60" rx="12" class="box"/>
+        <text x="180" y="166" text-anchor="middle" class="b">۲. سایت کوچیک تخصصی</text>
+        <text x="180" y="186" text-anchor="middle" class="sm">کیفیت بالا، متمرکز</text>
+        <rect x="400" y="60" width="280" height="60" rx="12" class="box-g pulse"/>
+        <text x="540" y="86" text-anchor="middle" class="b">۱. سایت کوچیک تخصصی</text>
+        <text x="540" y="106" text-anchor="middle" class="sm">بالا اومد</text>
+        <rect x="400" y="140" width="280" height="60" rx="12" class="box"/>
+        <text x="540" y="166" text-anchor="middle" class="b">۲. سایت بزرگ و عمومی</text>
+        <text x="540" y="186" text-anchor="middle" class="sm">اطلاعاتش کلیه</text>
+        <text x="360" y="236" text-anchor="middle" class="sm">کیفیت پایه ثابته، ولی نوع کوئری می تونه انتخاب رو عوض کنه</text>
+      </svg>
+    </div>
+    </figure>
+    <figure class="quote">
+      <p class="fa">کیفیت صفحه هنوز چیزیه که مردم بیشتر از همه ازش شکایت دارن، و هوش مصنوعی اوضاع رو بدتر کرده.</p>
+      <p class="en">“Nowadays, people still complain about the quality and AI makes it worse.”</p>
+      <footer>HJ Kim، یادداشت تماس وزارت دادگستری (PXR0356)</footer>
+    </figure>
+    <div class="prose"><p>یعنی این سیگنال الان مهم تر از قبله، نه کمتر.</p></div>
+  </section>
+
+  <section class="chapter" id="s4">
+    <span class="ch-n">فصل 4</span>
+    <h2>کرال، ایندکس و محرمانه موندن</h2>
+    <div class="box box-warn"><span class="box-t">هشدار</span><p><span class="ev ev-inf">برداشت</span>طبق نقل قولی از حکم دادگاه، خزنده گوگل هم از کیفیت و محبوبیت برای تصمیم درباره اینکه چه صفحه هایی کرال بشن، چند وقت یه بار و تو کدوم لایه ایندکس بمونن استفاده می کنه. من نتونستم مطمئن بشم این عین متن حکمه یا بازنویسی، ولی با چیزی که گری ایلیس درباره «هرگز» کرال و ایندکس نشدن به خاطر کیفیت گفته جوره.</p></div>
+    <figure class="fig">
+      <div class="scroll">
+      <svg viewBox="0 0 720 240" role="img" aria-label="کیفیت و اولویت کرال">
+        <rect x="20" y="80" width="150" height="70" rx="14" class="box-a"/>
+        <text x="95" y="112" text-anchor="middle" class="b">کیفیت سایت</text>
+        <text x="95" y="134" text-anchor="middle" class="en">Q*</text>
+        <path class="ln-g flow" d="M170 100 C220 100,230 50,280 50"/>
+        <path class="ln-r flow" d="M170 130 C220 130,230 180,280 180"/>
+        <rect x="280" y="22" width="190" height="56" rx="10" class="box-g"/><text x="375" y="46" text-anchor="middle" class="b">کرال مرتب</text><text x="375" y="66" text-anchor="middle" class="sm">کیفیت بالا</text>
+        <rect x="280" y="152" width="190" height="56" rx="10" class="box-r"/><text x="375" y="176" text-anchor="middle" class="b">کرال کمتر</text><text x="375" y="196" text-anchor="middle" class="sm">کیفیت پایین</text>
+        <path class="ln-g flow" d="M470 50 H520"/>
+        <path class="ln-r flow" d="M470 180 H520"/>
+        <rect x="520" y="22" width="180" height="56" rx="10" class="box-g"/><text x="610" y="55" text-anchor="middle" class="b">لایه اصلی ایندکس</text>
+        <rect x="520" y="152" width="180" height="56" rx="10" class="box-r blink"/><text x="610" y="176" text-anchor="middle" class="b">لایه پایین تر</text><text x="610" y="196" text-anchor="middle" class="sm">یا خروج از ایندکس</text>
+      </svg>
+      </div>
+      <figcaption>این مسیر بر اساس نقل قولیه که تایید نشده.</figcaption>
+    </figure>
+    <div class="box box-warn"><span class="box-t">هشدار</span><p><span class="ev ev-inf">برداشت</span>طبق همین نقل قول ها، دادگاه گوگل رو موظف کرد امتیاز اسپم صفحه ها رو به رقبای واجد شرایط بده، ولی امتیازهای کیفیت و محبوبیت رو از این دستور بیرون گذاشت.</p></div>
+  </section>
+
+  <aside class="cta" aria-label="عضویت در کانال">
+    <h3>تحلیل های تازه از اسناد و سیستم های گوگل</h3>
+    <p>هر سند و هر سیستم تازه رو تو کانال تلگرام با همین روش سندمحور تحلیل می کنم.</p>
+    <div class="btns"><a class="btn btn-tg" href="https://t.me/ShahramRahbari" target="_blank" rel="noopener">عضویت در کانال تلگرام</a></div>
+  </aside>
+
+  <section class="chapter" id="s5">
+    <span class="ch-n">فصل 5</span>
+    <h2>فیلدهای Q* تو اسناد لو رفته</h2>
+    <div class="prose"><p><span class="ev ev-leak">لیک</span>چند فیلد هست که توضیحشون صریحا می گه تو Q* استفاده می شن.</p></div>
+    <div class="cards">
+      <div class="card"><b class="lt">siteAuthority</b><p>اعتبار سایت</p></div>
+      <div class="card"><b class="lt">lowQuality</b><p>امتیاز کیفیت پایین</p></div>
+      <div class="card"><b class="lt">serpDemotion</b><p>افت به خاطر نارضایتی و برگشت کاربر به نتایج</p></div>
+      <div class="card"><b class="lt">scamness</b><p>امتیاز کلاهبرداری</p></div>
+      <div class="card"><b class="lt">unauthoritativeScore</b><p>امتیاز غیرمعتبر بودن</p></div>
+      <div class="card"><b class="lt">nsrOverrideBid</b><p>تغییر اضطراری امتیاز</p></div>
+      <div class="card"><b class="lt">experimentalQstarSignal</b><p>فیلدهای آزمایشی برای تست تغییرات Q* روی کاربرهای واقعی قبل از انتشار</p></div>
+    </div>
+    <h3>پراکندگی کیفیت صفحه ها</h3>
+    <div class="prose"><p><span class="ev ev-leak">لیک</span>فیلد <code>siteQualityStddev</code> پراکندگی کیفیت صفحه های یه سایت رو نشون می ده. یعنی فقط میانگین مهم نیست، اینکه کیفیت صفحه ها چقدر یکدسته هم سنجیده می شه.</p></div>
+    <figure class="fig">
+      <div class="scroll">
+      <svg viewBox="0 0 720 260" role="img" aria-label="دو سایت با میانگین یکسان و پراکندگی متفاوت"><line x1="120" y1="230" x2="680" y2="230" class="ln"/><text x="120" y="252" text-anchor="middle" class="en">0</text><text x="400" y="252" text-anchor="middle" class="en">0.5</text><text x="680" y="252" text-anchor="middle" class="en">1</text><text x="108" y="75" text-anchor="end" class="b">سایت یکدست</text><line x1="120" y1="70" x2="680" y2="70" class="ln" opacity=".35"/><circle cx="444.8" cy="58" r="7" class="fg pulse" style="animation-delay:0ms"/><circle cx="456.0" cy="70" r="7" class="fg pulse" style="animation-delay:120ms"/><circle cx="467.2" cy="82" r="7" class="fg pulse" style="animation-delay:240ms"/><circle cx="478.4" cy="58" r="7" class="fg pulse" style="animation-delay:360ms"/><circle cx="456.0" cy="70" r="7" class="fg pulse" style="animation-delay:480ms"/><circle cx="439.2" cy="82" r="7" class="fg pulse" style="animation-delay:600ms"/><circle cx="472.8" cy="58" r="7" class="fg pulse" style="animation-delay:720ms"/><circle cx="461.6" cy="70" r="7" class="fg pulse" style="animation-delay:840ms"/><circle cx="450.4" cy="82" r="7" class="fg pulse" style="animation-delay:960ms"/><circle cx="489.6" cy="58" r="7" class="fg pulse" style="animation-delay:1080ms"/><circle cx="456.0" cy="70" r="7" class="fg pulse" style="animation-delay:1200ms"/><circle cx="467.2" cy="82" r="7" class="fg pulse" style="animation-delay:1320ms"/><line x1="461.6" y1="40" x2="461.6" y2="100" class="ln-b"/><text x="461.6" y="34" text-anchor="middle" class="sm">میانگین</text><text x="108" y="165" text-anchor="end" class="b">سایت پراکنده</text><line x1="120" y1="160" x2="680" y2="160" class="ln" opacity=".35"/><circle cx="652.0" cy="148" r="7" class="fa pulse" style="animation-delay:0ms"/><circle cx="635.2" cy="160" r="7" class="fa pulse" style="animation-delay:120ms"/><circle cx="624.0" cy="172" r="7" class="fa pulse" style="animation-delay:240ms"/><circle cx="232.0" cy="148" r="7" class="fa pulse" style="animation-delay:360ms"/><circle cx="260.0" cy="160" r="7" class="fa pulse" style="animation-delay:480ms"/><circle cx="288.0" cy="172" r="7" class="fa pulse" style="animation-delay:600ms"/><circle cx="612.8" cy="148" r="7" class="fa pulse" style="animation-delay:720ms"/><circle cx="220.8" cy="160" r="7" class="fa pulse" style="animation-delay:840ms"/><circle cx="640.8" cy="172" r="7" class="fa pulse" style="animation-delay:960ms"/><circle cx="316.0" cy="148" r="7" class="fa pulse" style="animation-delay:1080ms"/><circle cx="624.0" cy="160" r="7" class="fa pulse" style="animation-delay:1200ms"/><circle cx="243.2" cy="172" r="7" class="fa pulse" style="animation-delay:1320ms"/><line x1="445.7" y1="130" x2="445.7" y2="190" class="ln-b"/><text x="445.7" y="124" text-anchor="middle" class="sm">میانگین</text></svg>
+      </div>
+      <figcaption>هر نقطه یه صفحه ست. هر دو سایت میانگین تقریبا یکسانی دارن، ولی پراکندگی سایت دوم خیلی بیشتره.</figcaption>
+    </figure>
+    <div class="box box-warn"><span class="box-t">هشدار</span><p><span class="ev ev-inf">برداشت</span>برداشت رایج اینه که اگه کنار 50 صفحه عالی، 5 هزار صفحه ضعیف باشه، کل سایت پایین کشیده می شه. منطقیه، ولی وزن دقیقش معلوم نیست.</p></div>
+  </section>
+
+  <section class="chapter" id="s6">
+    <span class="ch-n">فصل 6</span>
+    <h2>برند، محتوا و تمرکز موضوعی</h2>
+    <div class="prose"><p><span class="ev ev-leak">لیک</span>فیلدهایی هم برای برند هست، مثل امتیاز جستجوهای ناوبری برند، بازدیدهای Chrome، سهم ترافیک مستقیم و احتمال اینکه کاربر دنبال خود سایت بوده.</p></div>
+    <div class="box box-warn"><span class="box-t">هشدار</span><p><span class="ev ev-inf">برداشت</span>دو تای آخر، یعنی <code>directFrac</code> و <code>pnav</code>، تو سند توضیح روشنی ندارن و معنیشون برداشت از اسمشونه.</p></div>
+    <div class="prose"><p><span class="ev ev-leak">لیک</span>برای محتوا فیلدهای زحمت محتوا (<code>contentEffort</code>) و اصالت محتوا (<code>OriginalContentScore</code>) هست، و برای تمرکز موضوعی هم فیلدهای <code>siteFocusScore</code> و <code>siteRadius</code>.</p></div>
+    <figure class="fig">
+      <div class="scroll">
+      <svg viewBox="0 0 720 280" role="img" aria-label="فاصله صفحه ها از موضوع اصلی سایت">
+        <circle cx="360" cy="140" r="110" fill="none" class="ln" stroke-dasharray="4 6"/>
+        <circle cx="360" cy="140" r="60" fill="none" class="ln" stroke-dasharray="4 6"/>
+        <circle cx="360" cy="140" r="22" class="box-a pulse"/>
+        <text x="360" y="145" text-anchor="middle" class="b">موضوع</text>
+        <circle cx="320" cy="110" r="9" class="fg"/><circle cx="398" cy="120" r="9" class="fg"/><circle cx="345" cy="185" r="9" class="fg"/><circle cx="405" cy="170" r="9" class="fg"/><circle cx="310" cy="160" r="9" class="fg"/>
+        <circle cx="520" cy="60" r="10" class="fr blink"/><circle cx="560" cy="200" r="10" class="fr blink"/>
+        <path class="ln-r" d="M382 140 L520 60" stroke-dasharray="4 5"/>
+        <text x="590" y="64" text-anchor="start" class="sm">صفحه دور از</text>
+        <text x="590" y="82" text-anchor="start" class="sm">موضوع اصلی</text>
+        <text x="130" y="140" text-anchor="middle" class="sm">صفحه های</text>
+        <text x="130" y="158" text-anchor="middle" class="sm">نزدیک به موضوع</text>
+        <text x="360" y="272" text-anchor="middle" class="en">siteRadius = فاصله هر صفحه از مرکز موضوعی سایت</text>
+      </svg>
+    </div>
+    </figure>
+    <div class="box box-warn"><span class="box-t">هشدار</span><p><span class="ev ev-inf">برداشت</span>اینکه صفحه ای که زیادی از موضوع اصلی سایت دوره، از اعتبار سایت سهم کامل نمی گیره، برداشته.</p></div>
+  </section>
+
+  <section class="chapter" id="s7">
+    <span class="ch-n">فصل 7</span>
+    <h2>مدل ها و ادعاهای تایید نشده</h2>
+    <div class="prose"><p><span class="ev ev-expert">دیدگاه متخصص ها</span>آقای Mark Williams-Cook می گه تو یه آسیب پذیری از سیستم داخلی گوگل، معیاری به اسم <code>site_quality</code> بین صفر و یک دیده که سایت های زیر 0.4 رو از ریچ ریزالت هایی مثل فیچرد اسنیپت محروم می کرده. یعنی کیفیت سایت فقط روی رتبه اثر نداره، روی واجد شرایط بودن برای قابلیت های نتایج هم اثر داره. این ادعای خود اونه و گوگل تاییدش نکرده.</p></div>
+    <figure class="fig">
+      <div class="scroll">
+      <svg viewBox="0 0 720 170" role="img" aria-label="آستانه ادعایی ۰.۴">
+        <rect x="60" y="60" width="600" height="26" rx="13" class="fm" opacity=".35"/>
+        <rect x="60" y="60" width="240" height="26" rx="13" class="fr growx"/>
+        <rect x="300" y="60" width="360" height="26" rx="13" class="fg growx" style="animation-delay:.4s"/>
+        <line x1="300" y1="40" x2="300" y2="110" class="ln-a"/>
+        <text x="300" y="32" text-anchor="middle" class="b">۰.۴</text>
+        <text x="60" y="112" text-anchor="middle" class="en">0</text>
+        <text x="660" y="112" text-anchor="middle" class="en">1</text>
+        <text x="180" y="138" text-anchor="middle" class="sm">بدون ریچ ریزالت</text>
+        <text x="480" y="138" text-anchor="middle" class="sm">واجد شرایط ریچ ریزالت</text>
+      </svg>
+      </div>
+      <figcaption>بر اساس ادعای تایید نشده یه شخص ثالث.</figcaption>
+    </figure>
+    <div class="prose"><p><span class="ev ev-expert">دیدگاه متخصص ها</span>یه مدل رایج می گه برای سایت های پرترافیک، کیفیت از روی رفتار کاربر و سهم جستجوی برند حساب می شه، و برای سایت های تازه از روی شباهت الگوی متن سایت به سایت های شناخته شده. یه پتنت گوگل درباره امتیاز کیفیت سایت هم پشت این ایده ست، ولی اینکه الان دقیقا همینطوری کار می کنه تایید نشده.</p></div>
+    <figure class="fig">
+      <div class="scroll">
+      <svg viewBox="0 0 720 220" role="img" aria-label="دو مسیر محاسبه کیفیت">
+        <rect x="270" y="80" width="180" height="60" rx="14" class="box-a"/>
+        <text x="360" y="108" text-anchor="middle" class="b">داده کاربر کافیه؟</text>
+        <text x="360" y="128" text-anchor="middle" class="sm">نقطه تصمیم</text>
+        <path class="ln-g flow" d="M450 100 C490 100,500 60,520 60"/>
+        <path class="ln-b flow" d="M450 120 C490 120,500 160,520 160"/>
+        <rect x="520" y="30" width="180" height="60" rx="10" class="box-g"/><text x="610" y="56" text-anchor="middle" class="b">سایت پرترافیک</text><text x="610" y="76" text-anchor="middle" class="sm">رفتار کاربر و سرچ برند</text>
+        <rect x="520" y="130" width="180" height="60" rx="10" class="box-b"/><text x="610" y="156" text-anchor="middle" class="b">سایت تازه</text><text x="610" y="176" text-anchor="middle" class="sm">شباهت الگوی متن</text>
+        <rect x="20" y="80" width="200" height="60" rx="10" class="box"/><text x="120" y="108" text-anchor="middle" class="b">محاسبه کیفیت سایت</text><text x="120" y="128" text-anchor="middle" class="sm">مدل تایید نشده</text>
+        <path class="ln-a flow" d="M220 110 H270"/>
+      </svg>
+    </div>
+    </figure>
+    <div class="prose"><p><span class="ev ev-expert">دیدگاه متخصص ها</span>بعضی تحلیل ها می گن امتیاز نهایی ترکیب وزن دار ربط، کیفیت و کلیکه، و هر سیگنال از یه منحنی با یه آستانه رد می شه، و افت پله ای تو آپدیت هسته وقتی اتفاق می افته که سایت از زیر این آستانه رد بشه. Kim فقط گفته سیگنال ها با منحنی و آستانه تنظیم می شن، بقیه ش مدل سازی تحلیلگرهاست.</p></div>
+    <figure class="fig">
+      <div class="scroll">
+      <svg viewBox="0 0 720 260" role="img" aria-label="منحنی و آستانه"><line x1="70" y1="220" x2="670" y2="220" class="ln"/><line x1="70" y1="30" x2="70" y2="220" class="ln"/><text x="370" y="252" text-anchor="middle" class="sm">مقدار سیگنال</text><text x="80" y="24" text-anchor="start" class="sm">اثر در رتبه</text><path d="M70.0 219.8L76.0 219.8L82.0 219.8L88.0 219.8L94.0 219.7L100.0 219.7L106.0 219.6L112.0 219.6L118.0 219.5L124.0 219.4L130.0 219.3L136.0 219.2L142.0 219.1L148.0 219.0L154.0 218.8L160.0 218.7L166.0 218.5L172.0 218.2L178.0 218.0L184.0 217.7L190.0 217.3L196.0 216.9L202.0 216.5L208.0 216.0L214.0 215.4L220.0 214.7L226.0 214.0L232.0 213.1L238.0 212.1L244.0 211.0L250.0 209.7L256.0 208.2L262.0 206.6L268.0 204.8L274.0 202.7L280.0 200.4L286.0 197.8L292.0 194.9L298.0 191.7L304.0 188.2L310.0 184.4L316.0 180.2L322.0 175.7L328.0 170.9L334.0 165.7L340.0 160.3L346.0 154.6L352.0 148.6L358.0 142.5L364.0 136.3L370.0 130.0L376.0 123.7L382.0 117.5L388.0 111.4L394.0 105.4L400.0 99.7L406.0 94.3L412.0 89.1L418.0 84.3L424.0 79.8L430.0 75.6L436.0 71.8L442.0 68.3L448.0 65.1L454.0 62.2L460.0 59.6L466.0 57.3L472.0 55.2L478.0 53.4L484.0 51.8L490.0 50.3L496.0 49.0L502.0 47.9L508.0 46.9L514.0 46.0L520.0 45.3L526.0 44.6L532.0 44.0L538.0 43.5L544.0 43.1L550.0 42.7L556.0 42.3L562.0 42.0L568.0 41.8L574.0 41.5L580.0 41.3L586.0 41.2L592.0 41.0L598.0 40.9L604.0 40.8L610.0 40.7L616.0 40.6L622.0 40.5L628.0 40.4L634.0 40.4L640.0 40.3L646.0 40.3L652.0 40.2L658.0 40.2L664.0 40.2L670.0 40.2" class="ln-a draw"/><line x1="370.0" y1="30" x2="370.0" y2="220" class="ln-r" stroke-dasharray="5 6"/><text x="370.0" y="44" text-anchor="middle" class="b">آستانه</text><circle cx="406.0" cy="94.3" r="9" class="fg"/><circle cx="334.0" cy="165.7" r="9" class="fr blink"/><text x="430.0" y="94.0" text-anchor="start" class="sm">کمی بالای آستانه</text><text x="310.0" y="196.0" text-anchor="end" class="sm">کمی زیر آستانه، افت پله ای</text></svg>
+      </div>
+      <figcaption>شکل منحنی نمایشیه. خود وجود منحنی و آستانه از حرف Kim تو همین یادداشت اومده، ولی شکل و جای آستانه منتشر نشده.</figcaption>
+    </figure>
+    <div class="prose"><p><span class="ev ev-expert">دیدگاه متخصص ها</span>ایده دیگه اینه که Q* سقفی روی کلیک ها می ذاره، یعنی سایتی که کیفیت پایینی داره با تیتر کلیک بیت نمی تونه بالا بیاد. منطقیه، چون تو دادگاه گفته شد کلیک ها گاهی به محتوای جنجالی می رن، ولی فرمولش منتشر نشده.</p></div>
+  </section>
+
+  <section class="chapter" id="s8">
+    <span class="ch-n">فصل 8</span>
+    <h2>چیکار باید کرد</h2>
+    <ul class="checks">
+      <li>صفحه های ضعیف و نازک رو هرس یا ادغام کن، چون کیفیت کل سایت با هم دیده می شه.</li>
+      <li>از موضوع اصلی سایتت دور نشو، تمرکز تو کوئری های تخصصی برنده ست.</li>
+      <li>دنبال لینک از منابعی باش که خودشون به سایت های معتمد نزدیکن، نه تعداد زیاد لینک از هر جایی.</li>
+      <li>برند بساز و کاری کن مردم اسمت رو سرچ کنن.</li>
+      <li>محتوایی بساز که زحمت و تجربه واقعی پشتش باشه.</li>
+    </ul>
+    <div class="box box-end"><span class="box-t">جمع بندی</span><p>اسناد دادگاه وجود Q* و ورودی هاش رو تایید می کنن، ولی فرمول دقیق و وزن هر کدوم هیچ جا منتشر نشده و Kim هم گفته منحنی ها و آستانه هاش مدام تنظیم می شن. هر جا برچسب برداشت یا دیدگاه متخصص ها اومده، یعنی حرفی که سند مستقیم نداره.</p></div>
+  </section>
