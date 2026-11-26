@@ -22,14 +22,14 @@
 .lg .l-eyebrow{font-family:var(--f-mono);font-size:.78rem;color:var(--accent);letter-spacing:.08em;direction:ltr;text-align:right}
 .lg h1{font-weight:900;font-size:clamp(2rem,5.6vw,3.6rem);line-height:1.25;margin:0;letter-spacing:-.02em;text-wrap:balance}
 .lg h1 em{font-style:normal;color:var(--accent)}
-.lg .l-lead{font-size:1.1rem;color:var(--ink-2);max-width:64ch;margin:0}
+.lg .l-lead{font-size:1.1rem;color:var(--ink-2);max-width:none;margin:0}
 .lg .l-facts{display:flex;flex-wrap:wrap;gap:10px}
 .lg .l-fact{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:.9rem;color:var(--ink-2)}
 .lg .l-fact b{color:var(--ink);font-weight:900;font-size:1.05rem;margin-left:4px}
 .lg section{padding-block:38px 6px;border-top:1px solid var(--line);margin-top:30px}
 .lg .l-sec-num{font-family:var(--f-mono);font-size:.78rem;color:var(--accent);direction:ltr;text-align:right;letter-spacing:.06em}
 .lg h2{font-weight:900;font-size:clamp(1.4rem,3.4vw,1.95rem);line-height:1.4;margin:4px 0 12px;text-wrap:balance}
-.lg p{margin:0 0 14px;max-width:68ch}
+.lg p{margin:0 0 14px;max-width:none}
 .lg .l-fig{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 16px 14px;margin:18px 0;overflow-x:auto}
 .lg .l-fig svg{display:block;width:100%;height:auto;min-width:320px}
 .lg .l-fig figcaption{font-size:.84rem;color:var(--ink-2);margin-top:10px;line-height:1.8}
@@ -64,10 +64,10 @@
 @keyframes kea20a3-growy{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @keyframes kea20a3-draw{to{stroke-dashoffset:0}}
 @keyframes kea20a3-blink{0%,100%{opacity:1}50%{opacity:.35}}
-.lg .l-steps{list-style:none;padding:0;margin:14px 0;display:grid;gap:10px;max-width:68ch}
+.lg .l-steps{list-style:none;padding:0;margin:14px 0;display:grid;gap:10px;max-width:none}
 .lg .l-steps li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;line-height:1.85}
 .lg .l-steps li::before{content:"";width:18px;height:18px;margin-top:6px;border-radius:5px;border:2px solid var(--good);background:var(--good-soft)}
-.lg .l-note{background:var(--surface);border:1px solid var(--line);border-right:4px solid var(--accent);border-radius:10px;padding:14px 16px;margin:18px 0;font-size:.96rem;max-width:68ch}
+.lg .l-note{background:var(--surface);border:1px solid var(--line);border-right:4px solid var(--accent);border-radius:10px;padding:14px 16px;margin:18px 0;font-size:.96rem;max-width:none}
 .lg .l-note.warn{border-right-color:var(--bad)}
 .lg .l-note p{margin:0}
 .lg .l-note p + p{margin-top:10px}

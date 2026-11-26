@@ -13,9 +13,9 @@
 .lg .l-masthead .l-shell{position:relative;z-index:1}
 .lg .l-eyebrow{font-family:var(--mono);font-size:.8rem;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--signal);display:flex;align-items:center;gap:.8rem;margin:0 0 1.4rem}
 .lg .l-eyebrow::after{content:"";flex:1;height:1px;background:linear-gradient(to left,rgba(29,164,235,.55),transparent)}
-.lg .l-headline{font-weight:900;font-size:clamp(2rem,6vw,3.5rem);line-height:1.38;letter-spacing:-.012em;margin:0 0 1.4rem;max-width:20ch;color:#FFFFFF}
+.lg .l-headline{font-weight:900;font-size:clamp(2rem,6vw,3.5rem);line-height:1.38;letter-spacing:-.012em;margin:0 0 1.4rem;max-width:none;color:#FFFFFF}
 .lg .l-headline em{font-style:normal;color:var(--signal)}
-.lg .l-deck{font-size:clamp(1.06rem,2.3vw,1.24rem);line-height:1.95;font-weight:300;color:#C2D8E5;max-width:44ch;margin:0 0 2.5rem}
+.lg .l-deck{font-size:clamp(1.06rem,2.3vw,1.24rem);line-height:1.95;font-weight:300;color:#C2D8E5;max-width:none;margin:0 0 2.5rem}
 .lg .l-scope{background:#040C12;border:1px solid rgba(29,164,235,.26);border-radius:4px;padding:1.1rem .9rem .6rem;margin:0 0 2.4rem}
 .lg .l-scope svg{display:block;width:100%;height:auto}
 .lg .l-scope-legend{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;padding:.85rem .35rem .2rem;border-top:1px solid rgba(255,255,255,.1);margin-top:.7rem;font-family:var(--mono);font-size:.78rem;color:#A5C0D0}
@@ -129,7 +129,7 @@
 .lg .l-channel::after{content:"";position:absolute;inset-block:0;inset-inline-end:0;width:4px;background:var(--signal)}
 .lg .l-channel-kicker{font-family:var(--mono);font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;color:var(--signal);margin:0 0 .9rem}
 .lg .l-channel h3{color:#FFFFFF;font-weight:700;font-size:1.3rem;margin:0 0 .9rem;line-height:1.7}
-.lg .l-channel p{margin:0 0 1.4rem;font-size:1.05rem;line-height:1.95;color:#BCD5E3;max-width:40ch}
+.lg .l-channel p{margin:0 0 1.4rem;font-size:1.05rem;line-height:1.95;color:#BCD5E3;max-width:none}
 .lg .l-channel-facts{list-style:none;margin:0 0 1.7rem;padding:0;display:grid;gap:.65rem}
 .lg .l-channel-facts li{font-size:1rem;line-height:1.8;color:#CFE2EC;padding-inline-start:1.4rem;position:relative}
 .lg .l-channel-facts li::before{content:"";position:absolute;inset-inline-start:0;inset-block-start:.8em;width:.5rem;height:.5rem;background:var(--signal);border-radius:2px}
@@ -219,21 +219,21 @@
 .lg #coverlab .l-f-og{width:1200px;height:630px;padding:60px 70px 52px}
 .lg #coverlab .l-f-og .l-wave{inset-block-start:250px;height:300px}
 .lg #coverlab .l-f-og .l-kicker{font-size:15px;margin-bottom:34px}
-.lg #coverlab .l-f-og .l-title{font-size:70px;max-width:18ch}
-.lg #coverlab .l-f-og .l-sub{font-size:24px;line-height:1.85;max-width:40ch;margin-top:24px}
+.lg #coverlab .l-f-og .l-title{font-size:70px;max-width:none}
+.lg #coverlab .l-f-og .l-sub{font-size:24px;line-height:1.85;max-width:none;margin-top:24px}
 .lg #coverlab .l-f-og .l-foot{padding-top:26px;font-size:20px}
 .lg #coverlab .l-f-story{width:1080px;height:1350px;padding:88px 76px 76px}
 .lg #coverlab .l-f-story .l-wave{inset-block-start:620px;height:360px}
 .lg #coverlab .l-f-story .l-kicker{font-size:19px;margin-bottom:56px}
-.lg #coverlab .l-f-story .l-title{font-size:88px;max-width:14ch}
-.lg #coverlab .l-f-story .l-sub{font-size:31px;line-height:1.85;max-width:26ch;margin-top:36px}
+.lg #coverlab .l-f-story .l-title{font-size:88px;max-width:none}
+.lg #coverlab .l-f-story .l-sub{font-size:31px;line-height:1.85;max-width:none;margin-top:36px}
 .lg #coverlab .l-f-story .l-patentline{font-family:var(--mono);font-size:19px;color:#8AA5B5;direction:ltr;unicode-bidi:isolate;border-block:1px solid rgba(255,255,255,.15);padding-block:20px;margin:44px 0 0}
 .lg #coverlab .l-f-story .l-foot{padding-top:34px;font-size:26px}
 .lg #coverlab .l-f-sq{width:1080px;height:1080px;padding:80px 72px 68px}
 .lg #coverlab .l-f-sq .l-wave{inset-block-start:470px;height:320px}
 .lg #coverlab .l-f-sq .l-kicker{font-size:18px;margin-bottom:46px}
-.lg #coverlab .l-f-sq .l-title{font-size:84px;max-width:14ch}
-.lg #coverlab .l-f-sq .l-sub{font-size:29px;line-height:1.85;max-width:28ch;margin-top:32px}
+.lg #coverlab .l-f-sq .l-title{font-size:84px;max-width:none}
+.lg #coverlab .l-f-sq .l-sub{font-size:29px;line-height:1.85;max-width:none;margin-top:32px}
 .lg #coverlab .l-f-sq .l-foot{padding-top:30px;font-size:24px}
 @media (max-width:1340px){.lg #coverlab .l-frame{transform-origin:top right}}
 @media (max-width:1340px){.lg #coverlab .l-f-og{transform:scale(.62);margin-block-end:-240px}}
