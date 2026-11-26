@@ -7,7 +7,7 @@
 .lg .l-theme-btn{font:inherit;font-size:.95rem;font-weight:500;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.35rem 1rem;cursor:pointer;display:inline-flex;align-items:center;gap:.5rem}
 .lg .l-theme-btn:hover{color:var(--text)}
 .lg .l-theme-btn svg{width:1.1rem;height:1.1rem}
-.lg h1{font-size:clamp(1.85rem,5.2vw,2.6rem);line-height:1.55;font-weight:800;margin:1.25rem 0 1rem;letter-spacing:-.005em}
+.lg h1{font-size:clamp(1.85rem,5.2vw,2.6rem);line-height:1.55;font-weight:800;margin:1.25rem 0 1rem}
 .lg .l-lead{font-size:1.15em;color:var(--muted);margin:0 0 2rem}
 .lg figure.l-hero{margin:0 0 2.75rem;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.25rem}
 .lg figure.l-hero figcaption{font-size:.95rem;color:var(--muted);margin-top:.75rem;line-height:1.9}

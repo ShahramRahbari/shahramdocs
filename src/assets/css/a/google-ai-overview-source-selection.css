@@ -8,7 +8,7 @@
 .lg a{color:var(--brand-deep);text-underline-offset:.32em;text-decoration-thickness:1px}
 .lg a:hover{color:var(--brand)}
 .lg strong,.lg b{font-weight:700;color:var(--text)}
-.lg .l-en{font-family:var(--mono);font-size:.9em;letter-spacing:-.01em;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
+.lg .l-en{font-family:var(--mono);font-size:.9em;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
 .lg .l-progress{position:fixed;inset:0 0 auto 0;height:3px;z-index:60;background:linear-gradient(to left,var(--brand),var(--brand-2));transform:scaleX(0);transform-origin:right center;will-change:transform}
 .lg .l-progress{animation:kgoogle-progFill linear both;animation-timeline:scroll(root block)}
 @keyframes kgoogle-progFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -18,7 +18,7 @@
 .lg .l-mast-inner{max-width:var(--col);margin:0 auto;position:relative}
 .lg .l-eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-size:.82rem;line-height:1.9;font-weight:600;color:#9EC9E4;border:1px solid rgba(158,201,228,.32);border-radius:999px;padding:.28rem .95rem;margin:0 0 1.6rem}
 .lg .l-eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--brand);flex:none;box-shadow:0 0 0 3px rgba(29,164,235,.22);animation:kgoogle-pulseDot 2.6s ease-in-out infinite}
-.lg h1{font-size:clamp(1.62rem,5.2vw,2.75rem);line-height:1.5;font-weight:800;margin:0 0 1.1rem;letter-spacing:-.012em;color:#FFFFFF;text-wrap:balance}
+.lg h1{font-size:clamp(1.62rem,5.2vw,2.75rem);line-height:1.5;font-weight:800;margin:0 0 1.1rem;color:#FFFFFF;text-wrap:balance}
 .lg .l-deck{font-size:clamp(1rem,2.9vw,1.18rem);line-height:2;color:#A9C6D8;margin:0 0 2.1rem;max-width:34rem}
 .lg .l-byline{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .9rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.12);font-size:.9rem;color:#8FB0C4;line-height:2}
 .lg .l-byline a{color:#EAF3F9;font-weight:700;text-decoration-color:rgba(29,164,235,.75)}
@@ -32,7 +32,7 @@
 .lg .l-rule{position:relative;height:4px;width:86px;border-radius:99px;background:linear-gradient(to left,var(--brand) 0%,var(--brand-2) 100%);transform:scaleX(1);transform-origin:right center;margin-bottom:1.05rem}
 .lg .l-rule i{position:absolute;top:50%;left:-1px;translate:0 -50%;width:9px;height:9px;border-radius:50%;background:var(--brand-2);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand-2) 22%,transparent),0 0 14px 2px color-mix(in srgb,var(--brand-2) 60%,transparent);animation:kgoogle-pulseDot 2.4s ease-in-out infinite}
 @keyframes kgoogle-pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.82)}}
-.lg .l-sec h2{font-size:clamp(1.24rem,4.1vw,1.68rem);line-height:1.64;font-weight:800;margin:0;letter-spacing:-.008em;text-wrap:balance}
+.lg .l-sec h2{font-size:clamp(1.24rem,4.1vw,1.68rem);line-height:1.64;font-weight:800;margin:0;text-wrap:balance}
 .lg .l-sec h3{font-size:clamp(1.04rem,3.4vw,1.22rem);line-height:1.75;font-weight:700;margin:2.4rem 0 .9rem}
 .lg .l-divider{position:relative;height:1px;margin:4.2rem 0;overflow:hidden;background:linear-gradient(to left,transparent,var(--line) 18%,var(--line) 82%,transparent)}
 .lg .l-divider::after{content:"";position:absolute;top:50%;right:50%;translate:50% -50%;width:9px;height:9px;rotate:45deg;background:var(--paper);border:1.5px solid var(--brand);border-radius:2px}

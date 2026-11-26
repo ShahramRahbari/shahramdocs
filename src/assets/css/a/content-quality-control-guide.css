@@ -8,7 +8,7 @@
 .lg .l-toc summary:focus-visible{outline-offset:-3px}
 .lg .l-hero{padding:44px 0 30px;border-bottom:1px solid var(--line)}
 .lg .l-kicker{display:inline-block;font-size:.76rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:999px;padding:5px 12px;margin-bottom:18px}
-.lg h1{font-size:1.72rem;font-weight:800;letter-spacing:-.2px;color:var(--ink)}
+.lg h1{font-size:1.72rem;font-weight:800;color:var(--ink)}
 .lg .l-hero-lead{margin-top:16px;color:var(--muted);font-size:1rem;line-height:2}
 .lg .l-byline{display:flex;align-items:center;gap:12px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line-2)}
 .lg .l-avatar{width:44px;height:44px;border-radius:50%;background:var(--accent-soft);border:1px solid var(--accent-line);display:flex;align-items:center;justify-content:center;flex:0 0 auto;overflow:hidden}

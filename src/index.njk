@@ -36,26 +36,29 @@ eleventyComputed:
 <main class="wrap home" id="main">
   <section id="articles" class="home-sec">
     <h2>مقاله ها بر اساس موضوع</h2>
+    <div class="stack">
+    {%- set i = 0 %}
     {%- for t in site.topics %}
     {%- set list = collections.articles | byTopic(t.id) %}
     {%- if list.length %}
-    <div class="topic" id="{{ t.id }}" style="--c:var(--{{ t.c }})">
-      <div class="topic-h"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ t.icon | safe }}</svg></span><h3>{{ t.label }}</h3><small>{{ list.length }} مقاله</small></div>
-      <div class="cards2">
-        {%- for a in list %}
-        {%- set u = a.url | replace('.html','') %}
-        <article class="pc">
-          <div class="pc-top"><span class="pc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ t.icon | safe }}</svg></span><span class="chip">{{ t.label }}</span></div>
-          <h4><a href="{{ u }}">{{ a.data.h1 }}</a></h4>
-          <p>{{ a.data.description }}</p>
-          <div class="pc-meta"><span>{{ a.data.dateFa }}</span><span>{{ a.content | readingTime }} دقیقه مطالعه</span>{% if a.data.sources and a.data.sources.length %}<span>{{ a.data.sources.length }} منبع</span>{% endif %}</div>
-          <a class="pc-go" href="{{ u }}" aria-label="خوندن مقاله {{ a.data.h1 }}">خوندن مقاله<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
-        </article>
-        {%- endfor %}
+    {%- set ic %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ t.icon | safe }}</svg>{% endset %}
+    {%- set first = list[0] %}
+    <section class="stk" id="{{ t.id }}" style="--c:var(--{{ t.c }});--i:{{ i }}" aria-labelledby="h-{{ t.id }}">
+      <span class="wm">{{ ic | safe }}</span>
+      <div class="stk-h"><span class="ic">{{ ic | safe }}</span><h3 id="h-{{ t.id }}">{{ t.label }}</h3><span class="n">{{ list.length }} مقاله</span></div>
+      <div class="stk-in">
+        <a class="feat" href="{{ first.url | replace('.html','') }}"><small>جدیدترین · {{ first.data.dateFa }}</small><b>{{ first.data.h1 }}</b><span>{{ first.data.description }}</span></a>
+        {%- if list.length > 1 %}
+        <ul>
+          {%- for a in list %}{% if not loop.first %}<li><a href="{{ a.url | replace('.html','') }}">{{ a.data.h1 }}</a></li>{% endif %}{% endfor %}
+        </ul>
+        {%- endif %}
       </div>
-    </div>
+    </section>
+    {%- set i = i + 1 %}
     {%- endif %}
     {%- endfor %}
+    </div>
   </section>
 
   <section class="home-sec">
