@@ -1,9 +1,19 @@
 import LINKS from "./src/_data/links.js";
+import { execFileSync } from "node:child_process";
+import { minify } from "html-minifier-terser";
+import path from "node:path";
 // shahramdocs.com build config
 // Every page is checked at build time: title <= 60 chars, description <= 140 chars, exactly one <h1>.
 // If any check fails, the build stops and Cloudflare does not publish.
 
 export default function (eleventyConfig) {
+  // Tailwind 4: compile the design system before templates render
+  eleventyConfig.on("eleventy.before", ({ directories }) => {
+    const out = path.join(directories?.output || "_site", "assets", "app.css");
+    const bin = path.join("node_modules", "@tailwindcss", "cli", "dist", "index.mjs");
+    execFileSync(process.execPath, [bin, "-i", "src/styles/app.css", "-o", out, "--minify"], { stdio: ["ignore", "ignore", "inherit"] });
+  });
+  eleventyConfig.addWatchTarget("src/styles/");
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "src/robots.txt": "robots.txt" });
   eleventyConfig.addPassthroughCopy({ "src/favicon.ico": "favicon.ico" });
@@ -29,6 +39,10 @@ export default function (eleventyConfig) {
     return all.filter((a) => !skip.has(a.url)).slice(0, n);
   });
 
+  eleventyConfig.addFilter("figCount", (html = "") => {
+    const body = String(html);
+    return (body.match(/<figure(?![^>]*l-quote)[\s>]/g) || []).length + (body.match(/<div class="l-(?:fig|viz|diagram-block)[\s"]/g) || []).length;
+  });
   eleventyConfig.addFilter("byTopic", (all, topic) => all.filter((a) => a.data.topic === topic));
 
   // evidence card: count sources by type, in fixed order
@@ -63,7 +77,7 @@ export default function (eleventyConfig) {
     if (!out.includes("/articles/") || !out.endsWith(".html")) return content;
     const links = LINKS;
     const self = out.split("/").pop().replace(".html", "");
-    const a = content.indexOf('<main class="article"'), b = content.indexOf('<div class="author">');
+    const a = content.indexOf('<article class="article-body'), b = content.indexOf('<section class="author-card');
     if (a < 0 || b < 0) return content;
     const anchors = [];
     for (const [slug, list] of Object.entries(links)) if (slug !== self) for (const t of list) anchors.push({ slug, t });
@@ -156,6 +170,17 @@ export default function (eleventyConfig) {
       problems.length = 0;
       throw new Error(msg);
     }
+  });
+
+  // minify every page last (after links, bidi and SEO checks)
+  eleventyConfig.addTransform("minify-html", async function (content) {
+    const out = this.page.outputPath || "";
+    if (!out.endsWith(".html")) return content;
+    return minify(content, {
+      collapseWhitespace: true, conservativeCollapse: true, removeComments: true, minifyCSS: true, minifyJS: true,
+      removeRedundantAttributes: true, removeScriptTypeAttributes: true, useShortDoctype: true, keepClosingSlash: true, sortClassName: false,
+      ignoreCustomFragments: [/<bdi>[\s\S]*?<\/bdi>/],
+    });
   });
 
   return {
