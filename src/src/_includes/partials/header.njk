@@ -1,0 +1,43 @@
+{%- from "partials/icons.njk" import icon -%}
+<a class="skip-link btn btn-primary btn-sm" href="#main">رفتن به محتوا</a>
+<header class="site-head">
+  <div class="container-x flex h-16 items-center gap-2 sm:gap-3">
+    <a href="/" class="flex min-w-0 items-center gap-2.5" aria-label="{{ site.name }} - صفحه اصلی">
+      <span class="logo-mark">{{ icon("logo") }}</span>
+      <span class="hidden min-w-0 leading-tight xs:block">
+        <b class="block truncate text-[.98rem] font-black">{{ site.name }}</b>
+        <small class="block text-[.78rem] text-ink-3">{{ site.author.name }}</small>
+      </span>
+    </a>
+    <nav class="ms-4 hidden items-center gap-1 md:flex" aria-label="منوی اصلی">
+      {%- for n in site.nav %}
+      {%- set cur = (n.url == "/" and page.url == "/") or (n.url == "/about" and page.url == "/about.html") %}
+      <a class="nav-link" href="{{ n.url }}"{% if cur %} aria-current="page"{% endif %}>{{ n.label }}</a>
+      {%- endfor %}
+    </nav>
+    <div class="ms-auto flex items-center gap-1.5">
+      <button class="icon-btn" type="button" data-fs-toggle aria-label="تغییر اندازه متن" title="اندازه متن">{{ icon("type") }}</button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تغییر تم روشن و تاریک" title="تم روشن و تاریک"><span class="theme-moon">{{ icon("moon") }}</span><span class="theme-sun">{{ icon("sun") }}</span></button>
+      <a class="btn btn-tg btn-sm hidden sm:inline-flex" href="{{ site.social.telegram }}" target="_blank" rel="noopener">{{ icon("tg") }}کانال تلگرام</a>
+      <button class="icon-btn md:hidden" type="button" data-menu-open aria-label="باز کردن منو" aria-controls="menuSheet" aria-expanded="false">{{ icon("menu") }}</button>
+    </div>
+  </div>
+  {%- if hasToc %}<div class="read-progress" id="readProgress" aria-hidden="true"></div>{% endif %}
+</header>
+<div class="sheet" id="menuSheet" role="dialog" aria-modal="true" aria-label="منو">
+  <div class="sheet-scrim" data-menu-close></div>
+  <div class="sheet-panel">
+    <div class="sheet-grab"></div>
+    <nav class="grid gap-1" aria-label="منوی موبایل">
+      {%- for n in site.nav %}
+      <a class="flex items-center justify-between rounded-2xl px-4 py-3.5 text-lg font-bold hover:bg-surface-2" href="{{ n.url }}" data-menu-close>{{ n.label }}<span class="text-ink-3">{{ icon("chev", "size-5") }}</span></a>
+      {%- endfor %}
+    </nav>
+    <div class="mt-3 grid grid-cols-2 gap-2">
+      {%- for t in site.topics %}
+      <a class="tone-{{ t.tone }} flex items-center gap-2 rounded-2xl bg-surface-2 px-3 py-3 text-[.92rem] font-bold" href="/#{{ t.id }}" data-menu-close><span class="text-[var(--tone)]">{{ icon(t.icon, "size-5") }}</span>{{ t.label }}</a>
+      {%- endfor %}
+    </div>
+    <a class="btn btn-tg mt-3 w-full" href="{{ site.social.telegram }}" target="_blank" rel="noopener">{{ icon("tg") }}عضویت در کانال تلگرام</a>
+  </div>
+</div>

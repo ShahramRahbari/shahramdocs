@@ -1,0 +1,206 @@
+---
+slug: google-kscorer-query-interpretation
+title: "سیستم KScorer گوگل - تشخیص منظور کوئری های چندمعنایی"
+description: "وقتی یه کوئری چند معنی داره، گوگل چطور یکی رو انتخاب میکنه؟ رای نتایج، اطمینان داده کلیک و موجودیت ها در سیستم KScorer گوگل"
+h1: "سیستم KScorer گوگل - تشخیص منظور کوئری های چندمعنایی"
+lead: "تو اسکیماهای داخلی گوگل سیستمی هست به اسم KScorer ، مخفف Knowledge Scorer ، که کنار هر سیگنالش توضیح خود مهندس های گوگل اومده. تو لیک 2024 فقط اسم چهار تا از این سیگنال ها بود، اونم بدون توضیح."
+topic: systems
+date: 2026-10-26
+ogImage: /assets/og/google-kscorer-query-interpretation.png
+toc:
+  - { id: "s1", label: "کار این سیستم چیه" }
+  - { id: "s2", label: "نتایج به برداشت ها رای می دن" }
+  - { id: "s3", label: "کلیک ها نمره ارزیاب ها رو پیش بینی می کنن" }
+  - { id: "s4", label: "یه موجودیت مبهم کل امتیاز رو پایین می کشه" }
+  - { id: "s5", label: "کلمه های برجسته، امتیاز صفحه، سیگنال های محلی" }
+  - { id: "s6", label: "رای گیری دو مرحله داره" }
+  - { id: "s7", label: "نتیجه عملی برای ما" }
+  - { id: "s8", label: "دو تا نکته که نباید از قلم بیفته" }
+---
+{% raw %}<div class="lg" data-svgdir="ltr">
+
+<section id="s1">
+<div class="l-sec-num">01</div>
+<h2>کار این سیستم چیه</h2>
+<p>وقتی کسی سرچ می کنه «سرعت جگوار»، ممکنه منظورش حیوون باشه یا ماشین. هر کدوم از این معنی ها یه برداشته. این سیستم به هر برداشت امتیاز می ده، رتبه بندیشون می کنه و برداشت های ضعیف رو کنار می ذاره.</p>
+<p>برداشتی که برنده می شه تعیین می کنه گوگل چی نشون بده، یه جواب مستقیم، پنل دانش، نتایج محلی یا یه اکشن <bdi>Assistant.</bdi></p>
+<figure class="l-fig">
+<svg aria-label="یه کوئری، دو برداشت، یه برنده" role="img" viewbox="0 0 720 280">
+<rect class="l-box" height="60" rx="14" width="140" x="20" y="110"></rect>
+<text class="l-b" text-anchor="middle" x="90" y="137">سرعت جگوار</text>
+<text class="l-sm" text-anchor="middle" x="90" y="157">کوئری کاربر</text>
+<path class="l-ln-a l-flow" d="M160 140 C200 140,200 70,240 70"></path>
+<path class="l-ln-a l-flow" d="M160 140 C200 140,200 210,240 210"></path>
+<rect class="l-box-g" height="60" rx="12" width="150" x="240" y="40"></rect>
+<text class="l-b" text-anchor="middle" x="315" y="66">برداشت حیوون</text>
+<text class="l-sm" text-anchor="middle" x="315" y="86">امتیاز بالا</text>
+<rect class="l-box-r" height="60" rx="12" width="150" x="240" y="180"></rect>
+<text class="l-b" text-anchor="middle" x="315" y="206">برداشت ماشین</text>
+<text class="l-sm" text-anchor="middle" x="315" y="226">امتیاز پایین تر</text>
+<path class="l-ln-g l-flow" d="M390 70 C430 70,430 140,460 140"></path>
+<path class="l-ln-r" d="M390 210 C420 210,430 180,445 165" stroke-dasharray="4 6"></path>
+<rect class="l-box-a l-pulse" height="80" rx="16" width="110" x="460" y="100"></rect>
+<text class="l-b" text-anchor="middle" x="515" y="134">KScorer</text>
+<text class="l-sm" text-anchor="middle" x="515" y="156">امتیاز و رتبه</text>
+<path class="l-ln-g l-flow" d="M570 140 H600"></path>
+<rect class="l-box-b" height="38" rx="9" width="104" x="600" y="40"></rect><text class="l-sm" text-anchor="middle" x="652" y="64">جواب مستقیم</text>
+<rect class="l-box-b" height="38" rx="9" width="104" x="600" y="88"></rect><text class="l-sm" text-anchor="middle" x="652" y="112">پنل دانش</text>
+<rect class="l-box-b" height="38" rx="9" width="104" x="600" y="136"></rect><text class="l-sm" text-anchor="middle" x="652" y="160">نتایج محلی</text>
+<rect class="l-box-b" height="38" rx="9" width="104" x="600" y="184"></rect><text class="l-sm" text-anchor="middle" x="652" y="208">اکشن Assistant</text>
+<text class="l-sm" text-anchor="middle" x="360" y="268">برداشت برنده تعیین می کنه چه نوع جوابی نمایش داده بشه</text>
+</svg>
+<figcaption>سیستم به جای اینکه یه معنی رو حدس بزنه، همه برداشت ها رو امتیاز می ده و ضعیف ترها رو حذف می کنه.</figcaption>
+</figure>
+</section>
+<section id="s2">
+<div class="l-sec-num">02</div>
+<h2>نتایج به برداشت ها رای می دن</h2>
+<p>جالب ترین قسمتش اینه که خود نتایج به برداشت ها رای می دن. ده نتیجه اول از طریق موجودیت هایی که درباره شون حرف می زنن به یکی از معنی ها رای می دن، و وزن هر رای یک تقسیم بر جایگاهشه. یعنی رای نتیجه اول ده برابر نتیجه دهمه.</p>
+<p>پس صفحه هایی که الان بالا هستن تو اینکه گوگل کوئری رو چطور بفهمه سهم مستقیم دارن.</p>
+<figure class="l-fig">
+<svg aria-label="وزن رای هر جایگاه" id="voteChart" role="img" viewbox="0 0 720 360"><text class="l-sm" text-anchor="middle" x="380" y="14">وزن رای</text><text class="l-sm" text-anchor="end" x="108" y="37">نتیجه 1</text><rect class="l-fm" height="16" opacity=".35" rx="8" width="520" x="120" y="24"></rect><rect class="l-fg l-growx" height="16" rx="8" style="animation-delay:0ms" width="520" x="120" y="24"></rect><text class="l-en" x="648" y="37">1.00</text><text class="l-sm" text-anchor="end" x="108" y="65">نتیجه 2</text><rect class="l-fm" height="16" opacity=".35" rx="8" width="520" x="120" y="52"></rect><rect class="l-fg l-growx" height="16" rx="8" style="animation-delay:90ms" width="260" x="120" y="52"></rect><text class="l-en" x="388" y="65">0.50</text><text class="l-sm" text-anchor="end" x="108" y="93">نتیجه 3</text><rect class="l-fm" height="16" opacity=".35" rx="8" width="520" x="120" y="80"></rect><rect class="l-fb l-growx" height="16" rx="8" style="animation-delay:180ms" width="173.33333333333334" x="120" y="80"></rect><text class="l-en" x="301.33333333333337" y="93">0.33</text><text class="l-sm" text-anchor="end" x="108" y="121">نتیجه 4</text><rect class="l-fm" height="16" opacity=".35" rx="8" width="520" x="120" y="108"></rect><rect class="l-fg l-growx" height="16" rx="8" style="animation-delay:270ms" width="130" x="120" y="108"></rect><text class="l-en" x="258" y="121">0.25</text><text class="l-sm" text-anchor="end" x="108" y="149">نتیجه 5</text><rect class="l-fm" height="16" opacity=".35" rx="8" width="520" x="120" y="136"></rect><rect class="l-fg l-growx" height="16" rx="8" style="animation-delay:360ms" width="104" x="120" y="136"></rect><text class="l-en" x="232" y="149">0.20</text><text class="l-sm" text-anchor="end" x="108" y="177">نتیجه 6</text><rect class="l-fm" height="16" opacity=".35" rx="8" width="520" x="120" y="164"></rect><rect class="l-fb l-growx" height="16" rx="8" style="animation-delay:450ms" width="86.66666666666667" x="120" y="164"></rect><text class="l-en" x="214.66666666666669" y="177">0.17</text><text class="l-sm" text-anchor="end" x="108" y="205">نتیجه 7</text><rect class="l-fm" height="16" opacity=".35" rx="8" width="520" x="120" y="192"></rect><rect class="l-fg l-growx" height="16" rx="8" style="animation-delay:540ms" width="74.28571428571429" x="120" y="192"></rect><text class="l-en" x="202.28571428571428" y="205">0.14</text><text class="l-sm" text-anchor="end" x="108" y="233">نتیجه 8</text><rect class="l-fm" height="16" opacity=".35" rx="8" width="520" x="120" y="220"></rect><rect class="l-fb l-growx" height="16" rx="8" style="animation-delay:630ms" width="65" x="120" y="220"></rect><text class="l-en" x="193" y="233">0.13</text><text class="l-sm" text-anchor="end" x="108" y="261">نتیجه 9</text><rect class="l-fm" height="16" opacity=".35" rx="8" width="520" x="120" y="248"></rect><rect class="l-fg l-growx" height="16" rx="8" style="animation-delay:720ms" width="57.77777777777778" x="120" y="248"></rect><text class="l-en" x="185.77777777777777" y="261">0.11</text><text class="l-sm" text-anchor="end" x="108" y="289">نتیجه 10</text><rect class="l-fm" height="16" opacity=".35" rx="8" width="520" x="120" y="276"></rect><rect class="l-fg l-growx" height="16" rx="8" style="animation-delay:810ms" width="52" x="120" y="276"></rect><text class="l-en" x="180" y="289">0.10</text><rect class="l-fg l-growx" height="22" rx="6" style="animation-delay:1s" width="409.03942555209323" x="120" y="318"></rect><rect class="l-fb l-growx" height="22" rx="6" style="animation-delay:1.2s" width="110.96057444790678" x="529.0394255520932" y="318"></rect><text class="l-b" style="fill:#fff" text-anchor="middle" x="324.5197127760466" y="334">برداشت حیوون 79٪</text><text class="l-b" style="fill:#fff" text-anchor="middle" x="584.5197127760466" y="334">ماشین 21٪</text><text class="l-b" text-anchor="end" x="108" y="334">جمع رای</text></svg>
+<figcaption>وزن رای هر جایگاه بر اساس فرمول یک تقسیم بر جایگاه. رنگ هر میله نشون می ده اون نتیجه به کدوم برداشت رای داده. برداشتی که جمع وزن بیشتری بگیره برنده ست.</figcaption>
+</figure>
+</section>
+<section id="s3">
+<div class="l-sec-num">03</div>
+<h2>کلیک ها نمره ارزیاب ها رو پیش بینی می کنن</h2>
+<p>ارزیاب های کیفیت به رضایت کاربر نمره می دن، و برای کوئری هایی که ارزیاب ندیده، کلیک ها همون نمره رو پیش بینی می کنن. اطمینان این پیش بینی با فرمول <bdi>N</bdi> تقسیم بر (20 + <bdi>N</bdi>) حساب می شه که <bdi>N</bdi> تعداد نمایشه.</p>
+<p>با 20 نمایش اطمینان 50 درصده، با 100 نمایش حدود 83 درصد و با 1000 نمایش 98 درصد. یعنی کوئری کم جستجو تقریبا به داده کلیک تکیه نمی کنه و هرچی نمایش بیشتر بشه، رفتار کاربر وزن بیشتری می گیره.</p>
+<figure class="l-fig">
+<svg aria-label="منحنی اطمینان داده کلیک" id="confChart" role="img" viewbox="0 0 720 320"><line class="l-ln" x1="70" x2="670" y1="270" y2="270"></line><line class="l-ln" x1="70" x2="70" y1="40" y2="270"></line><line class="l-ln" opacity=".3" stroke-dasharray="3 6" x1="70" x2="670" y1="270" y2="270"></line><text class="l-en" text-anchor="end" x="62" y="274">0%</text><line class="l-ln" opacity=".3" stroke-dasharray="3 6" x1="70" x2="670" y1="212.5" y2="212.5"></line><text class="l-en" text-anchor="end" x="62" y="216.5">25%</text><line class="l-ln" opacity=".3" stroke-dasharray="3 6" x1="70" x2="670" y1="155" y2="155"></line><text class="l-en" text-anchor="end" x="62" y="159">50%</text><line class="l-ln" opacity=".3" stroke-dasharray="3 6" x1="70" x2="670" y1="97.5" y2="97.5"></line><text class="l-en" text-anchor="end" x="62" y="101.5">75%</text><line class="l-ln" opacity=".3" stroke-dasharray="3 6" x1="70" x2="670" y1="40" y2="40"></line><text class="l-en" text-anchor="end" x="62" y="44">100%</text><text class="l-en" text-anchor="middle" x="70" y="290">0</text><text class="l-en" text-anchor="middle" x="220" y="290">50</text><text class="l-en" text-anchor="middle" x="370" y="290">100</text><text class="l-en" text-anchor="middle" x="520" y="290">150</text><text class="l-en" text-anchor="middle" x="670" y="290">200</text><text class="l-sm" text-anchor="middle" x="370" y="312">تعداد نمایش</text><path class="l-ln-a l-draw" d="M70.0 270.0L76.0 249.1L82.0 231.7L88.0 216.9L94.0 204.3L100.0 193.3L106.0 183.8L112.0 175.3L118.0 167.8L124.0 161.1L130.0 155.0L136.0 149.5L142.0 144.5L148.0 140.0L154.0 135.8L160.0 132.0L166.0 128.5L172.0 125.2L178.0 122.1L184.0 119.3L190.0 116.7L196.0 114.2L202.0 111.9L208.0 109.7L214.0 107.6L220.0 105.7L226.0 103.9L232.0 102.2L238.0 100.5L244.0 99.0L250.0 97.5L256.0 96.1L262.0 94.8L268.0 93.5L274.0 92.3L280.0 91.1L286.0 90.0L292.0 88.9L298.0 87.9L304.0 86.9L310.0 86.0L316.0 85.1L322.0 84.2L328.0 83.4L334.0 82.6L340.0 81.8L346.0 81.1L352.0 80.4L358.0 79.7L364.0 79.0L370.0 78.3L376.0 77.7L382.0 77.1L388.0 76.5L394.0 75.9L400.0 75.4L406.0 74.8L412.0 74.3L418.0 73.8L424.0 73.3L430.0 72.9L436.0 72.4L442.0 71.9L448.0 71.5L454.0 71.1L460.0 70.7L466.0 70.3L472.0 69.9L478.0 69.5L484.0 69.1L490.0 68.8L496.0 68.4L502.0 68.0L508.0 67.7L514.0 67.4L520.0 67.1L526.0 66.7L532.0 66.4L538.0 66.1L544.0 65.8L550.0 65.6L556.0 65.3L562.0 65.0L568.0 64.7L574.0 64.5L580.0 64.2L586.0 64.0L592.0 63.7L598.0 63.5L604.0 63.2L610.0 63.0L616.0 62.8L622.0 62.5L628.0 62.3L634.0 62.1L640.0 61.9L646.0 61.7L652.0 61.5L658.0 61.3L664.0 61.1L670.0 60.9"></path><g class="l-pulse" style="animation-delay:0s"><circle class="l-fa" cx="85" cy="224" r="7"></circle></g><text class="l-b" x="97" y="244">20٪ با 5 نمایش</text><g class="l-pulse" style="animation-delay:0.3s"><circle class="l-fa" cx="130" cy="155" r="7"></circle></g><text class="l-b" x="142" y="175">50٪ با 20 نمایش</text><g class="l-pulse" style="animation-delay:0.6s"><circle class="l-fa" cx="370" cy="78.33333333333331" r="7"></circle></g><text class="l-b" x="382" y="98.33333333333331">83٪ با 100 نمایش</text><text class="l-sm" text-anchor="end" x="660" y="46.90909090909091">1000 نمایش: 98٪</text></svg>
+<figcaption>نمودار تا 200 نمایش رسم شده. بعد از اون منحنی خیلی آروم بالا می ره و با 1000 نمایش به 98 درصد می رسه.</figcaption>
+</figure>
+</section>
+<section id="s4">
+<div class="l-sec-num">04</div>
+<h2>یه موجودیت مبهم کل امتیاز رو پایین می کشه</h2>
+<p>سیستم کلمه های کوئری رو به موجودیت های <bdi>Knowledge Graph</bdi> وصل می کنه و برای هر پیوند یه درجه اطمینان داره. این اطمینان ها با میانگین هارمونیک ترکیب می شن نه میانگین ساده.</p>
+<p>فرقش اینجاست که اگه یه موجودیت با اطمینان 0.9 و یکی با 0.2 شناخته بشه، میانگین ساده 0.55 می شه ولی میانگین هارمونیک حدود 0.33.</p>
+<figure class="l-fig">
+<svg aria-label="مقایسه میانگین ساده و هارمونیک" role="img" viewbox="0 0 720 300">
+<line class="l-ln" x1="60" x2="690" y1="250" y2="250"></line>
+<line class="l-ln" opacity=".35" stroke-dasharray="3 6" x1="60" x2="690" y1="30" y2="30"></line>
+<line class="l-ln" opacity=".35" stroke-dasharray="3 6" x1="60" x2="690" y1="140" y2="140"></line>
+<text class="l-en" text-anchor="end" x="50" y="254">0</text>
+<text class="l-en" text-anchor="end" x="50" y="144">0.5</text>
+<text class="l-en" text-anchor="end" x="50" y="34">1</text>
+<rect class="l-fg l-growy" height="198" rx="8" width="90" x="100" y="52"></rect>
+<text class="l-b" text-anchor="middle" x="145" y="44">0.9</text>
+<text class="l-sm" text-anchor="middle" x="145" y="274">موجودیت روشن</text>
+<rect class="l-fr l-growy" height="44" rx="8" style="animation-delay:.15s" width="90" x="240" y="206"></rect>
+<text class="l-b" text-anchor="middle" x="285" y="198">0.2</text>
+<text class="l-sm" text-anchor="middle" x="285" y="274">موجودیت مبهم</text>
+<line class="l-ln" stroke-dasharray="4 6" x1="380" x2="380" y1="30" y2="250"></line>
+<rect class="l-fm l-growy" height="121" rx="8" style="animation-delay:.3s" width="100" x="420" y="129"></rect>
+<text class="l-b" text-anchor="middle" x="470" y="121">0.55</text>
+<text class="l-sm" text-anchor="middle" x="470" y="274">میانگین ساده</text>
+<rect class="l-fa l-growy" height="72" rx="8" style="animation-delay:.45s" width="100" x="560" y="178"></rect>
+<text class="l-b" text-anchor="middle" x="610" y="170">0.33</text>
+<text class="l-sm" text-anchor="middle" x="610" y="274">میانگین هارمونیک</text>
+<text class="l-sm" text-anchor="middle" x="540" y="296">سیستم از این یکی استفاده می کنه</text>
+</svg>
+<figcaption>میانگین هارمونیک به عدد کوچیک تر نزدیک می شه. یعنی شفاف بودن یه موجودیت، ابهام موجودیت دیگه رو جبران نمی کنه.</figcaption>
+</figure>
+</section>
+<section id="s5">
+<div class="l-sec-num">05</div>
+<h2>کلمه های برجسته، امتیاز صفحه، سیگنال های محلی</h2>
+<p>سیستم کلمه های کلیدی برجسته هر برداشت رو هم داره، یعنی کلمه هایی که انتظار می ره تو یه صفحه مرتبط باشن، و شباهتشون رو با کوئری و نتایج می سنجه. برای هر صفحه هم موقع ایندکس یه امتیاز اطمینان ذخیره می شه که اون صفحه به کدوم برداشت مربوطه.</p>
+<p>برای کوئری های محلی، فاصله کاربر تا موجودیت به متر، سابقه کوئری و میانگین امتیاز سه نتیجه محلی اول هم وارد بازی می شن. یه سیگنال جدا هم پیش بینی می کنه یه برداشت چقدر احتمال داره همین کاربر مشخص رو راضی کنه.</p>
+<figure class="l-fig">
+<svg aria-label="ورودی های سیستم" role="img" viewbox="0 0 720 260">
+<rect class="l-box-a l-pulse" height="70" rx="16" width="140" x="290" y="95"></rect>
+<text class="l-b" text-anchor="middle" x="360" y="126">KScorer</text>
+<text class="l-sm" text-anchor="middle" x="360" y="148">امتیاز هر برداشت</text>
+<rect class="l-box-b" height="54" rx="10" width="200" x="20" y="20"></rect><text class="l-b" text-anchor="middle" x="120" y="44">کلمه های برجسته</text><text class="l-sm" text-anchor="middle" x="120" y="63">شباهت با کوئری و نتایج</text>
+<rect class="l-box-b" height="54" rx="10" width="200" x="20" y="186"></rect><text class="l-b" text-anchor="middle" x="120" y="210">امتیاز هر صفحه</text><text class="l-sm" text-anchor="middle" x="120" y="229">از قبل، موقع ایندکس</text>
+<rect class="l-box-g" height="54" rx="10" width="200" x="500" y="20"></rect><text class="l-b" text-anchor="middle" x="600" y="44">سیگنال های محلی</text><text class="l-sm" text-anchor="middle" x="600" y="63">فاصله به متر و سه نتیجه اول</text>
+<rect class="l-box-g" height="54" rx="10" width="200" x="500" y="186"></rect><text class="l-b" text-anchor="middle" x="600" y="210">رضایت همین کاربر</text><text class="l-sm" text-anchor="middle" x="600" y="229">پیش بینی شخصی</text>
+<path class="l-ln-b l-flow" d="M220 47 C260 47,260 110,290 115"></path>
+<path class="l-ln-b l-flow" d="M220 213 C260 213,260 150,290 145"></path>
+<path class="l-ln-g l-flow" d="M500 47 C460 47,460 110,430 115"></path>
+<path class="l-ln-g l-flow" d="M500 213 C460 213,460 150,430 145"></path>
+</svg>
+</figure>
+</section>
+<section id="s6">
+<div class="l-sec-num">06</div>
+<h2>رای گیری دو مرحله داره</h2>
+<p>یه بار فقط با خود کوئری قبل از اینکه نتایجی باشه، و یه بار همزمان با چیدن صفحه نتایج. یه مرحله جدا هم تصمیم می گیره اصلا ارزش داره کارت جواب نشون داده بشه یا نه.</p>
+<figure class="l-fig">
+<svg aria-label="سه مرحله تصمیم" role="img" viewbox="0 0 720 220">
+<rect class="l-box-b" height="96" rx="14" width="190" x="20" y="60"></rect>
+<text class="l-b" text-anchor="middle" x="115" y="96">رای اول</text>
+<text class="l-sm" text-anchor="middle" x="115" y="118">فقط با خود کوئری</text>
+<text class="l-en" text-anchor="middle" x="115" y="140">PRE_RESULTS_VOTING</text>
+<path class="l-ln-a l-flow" d="M210 108 H265"></path>
+<rect class="l-box-a l-pulse" height="96" rx="14" width="190" x="265" y="60"></rect>
+<text class="l-b" text-anchor="middle" x="360" y="96">رای دوم</text>
+<text class="l-sm" text-anchor="middle" x="360" y="118">همزمان با چیدن نتایج</text>
+<text class="l-en" text-anchor="middle" x="360" y="140">PACKER_VOTING</text>
+<path class="l-ln-a l-flow" d="M455 108 H510"></path>
+<rect class="l-box-g" height="96" rx="14" width="190" x="510" y="60"></rect>
+<text class="l-b" text-anchor="middle" x="605" y="96">ارزش کارت جواب</text>
+<text class="l-sm" text-anchor="middle" x="605" y="118">نشون داده بشه یا نه</text>
+<text class="l-en" text-anchor="middle" x="605" y="140">CARD_UTILITY</text>
+<text class="l-sm" text-anchor="middle" x="360" y="196">بیشتر سیگنال ها تو رای دوم استفاده می شن، یعنی وقتی نتایج آماده ان</text>
+</svg>
+</figure>
+</section>
+<section id="s7">
+<div class="l-sec-num">07</div>
+<h2>نتیجه عملی برای ما</h2>
+<ul class="l-steps">
+<li><span>موجودیت ها رو بی ابهام بنویس. اسم دقیق برند، محصول یا آدم رو همونطور بیار که تو <bdi>Knowledge Graph</bdi> شناخته شده، و با نشانه گذاری <bdi>sameAs</bdi> به منابع معتبر وصلش کن.</span></li>
+<li><span>قبل از نوشتن ببین گوگل الان کوئری رو با کدوم برداشت فهمیده. اگه ده نتیجه اول بیشترشون به یه معنی رای دادن، نوشتن برای معنی دیگه سخت تره، هرچند همیشه قطعی نیست.</span></li>
+<li><span>اطلاعات برندت رو تو سایت، <bdi>Business Profile</bdi> و <bdi>Wikidata</bdi> یکی نگه دار، چون همین ها پنل دانش برند رو می سازن.</span></li>
+</ul>
+<div class="l-note"><p>مهم ترین نکته اینه که این سیستم مستقیما رتبه یه مقاله رو تعیین نمی کنه. تعیین می کنه گوگل کوئری رو چطور بفهمه و چه نوع جوابی نشون بده. ولی وقتی برداشت اشتباه انتخاب بشه، بهترین صفحه هم برای کوئری اشتباه رقابت می کنه.</p></div>
+</section>
+<section id="s8">
+<div class="l-sec-num">08</div>
+<h2>دو تا نکته که نباید از قلم بیفته</h2>
+<p>اول اینکه رای نتایج همیشه رای درستی نیست. جایگاه یه صفحه فقط از ربطش به کوئری نمیاد و لینک و اعتبار دامنه هم توش اثر داره. پس صفحه ای که بیشتر به خاطر لینک قوی بالا اومده، حتی اگه کوئری رو با معنای کم رایج تری جواب بده، با همون وزن رای می ده و می تونه برداشت گوگل رو کج کنه.</p>
+<p>مثلا برای کوئری «پایتون»، اگه چند تا سایت قوی درباره مار پایتون تو ده نتیجه اول باشن، رای اونها به نفع معنای حیوون حساب می شه، با اینکه بیشتر کسایی که این کلمه رو سرچ می کنن دنبال زبان برنامه نویسی ان.</p>
+<figure class="l-fig">
+<svg aria-label="رای کج شده با لینک قوی" role="img" viewbox="0 0 720 230">
+<text class="l-sm" text-anchor="middle" x="360" y="22">نیت واقعی بیشتر کاربرها</text>
+<rect class="l-fm" height="22" opacity=".4" rx="11" width="600" x="60" y="34"></rect>
+<rect class="l-fb l-growx" height="22" rx="11" width="480" x="60" y="34"></rect>
+<text class="l-b" style="fill:#fff" text-anchor="middle" x="300" y="50">زبان برنامه نویسی</text>
+<rect class="l-fg l-growx" height="22" rx="11" style="animation-delay:.2s" width="120" x="540" y="34"></rect>
+<text class="l-b" style="fill:#fff" text-anchor="middle" x="600" y="50">مار</text>
+<text class="l-sm" text-anchor="middle" x="360" y="104">رای نتایج وقتی چند سایت پرلینک درباره مار بالا باشن</text>
+<rect class="l-fm" height="22" opacity=".4" rx="11" width="600" x="60" y="116"></rect>
+<rect class="l-fb l-growx" height="22" rx="11" style="animation-delay:.4s" width="330" x="60" y="116"></rect>
+<text class="l-b" style="fill:#fff" text-anchor="middle" x="225" y="132">زبان برنامه نویسی</text>
+<rect class="l-fg l-growx" height="22" rx="11" style="animation-delay:.6s" width="270" x="390" y="116"></rect>
+<text class="l-b" style="fill:#fff" text-anchor="middle" x="525" y="132">مار</text>
+<rect class="l-box-r l-blink" height="44" rx="10" width="270" x="390" y="150"></rect>
+<text class="l-b" text-anchor="middle" x="525" y="177">سهم بیشتر از نیت واقعی</text>
+<text class="l-sm" text-anchor="middle" x="225" y="182">نسبت ها نمایشی ان، نه داده واقعی</text>
+</svg>
+<figcaption>این مثال برداشت از منطق سیستمه و سند مستقیمی پشتش نیست.</figcaption>
+</figure>
+<p>دوم اینکه برداشت ها ثابت نیستن. بین منابعی که رای می دن، نتایج خبری و لحظه ای هم هستن، و سیستم سیگنال های فعلی رو جدا از نسخه تاریخیشون نگه می داره.</p>
+<p>خود گوگل تو مستندات سیستم های تازگی همین رو مثال زده. جستجوی «زلزله» معمولا راهنمای آمادگی و ایمنی نشون می ده، ولی وقتی یه زلزله واقعی اتفاق می افته، خبرهای همون زلزله جاش رو می گیرن. یا وقتی یه فیلم تازه اکران می شه، کسی که اسمش رو سرچ می کنه نقدهای جدید رو می خواد نه مقاله هایی که موقع ساختش نوشته شده بودن.</p>
+<figure class="l-fig">
+<svg aria-label="تغییر موقت برداشت کوئری زلزله" role="img" viewbox="0 0 720 240">
+<line class="l-ln" x1="40" x2="690" y1="190" y2="190"></line>
+<text class="l-sm" text-anchor="middle" x="365" y="226">زمان</text>
+<path class="l-ln-b l-draw" d="M40 70 H260 C290 70,300 160,330 160 H470 C500 160,520 70,560 70 H690"></path>
+<path class="l-ln-a l-draw" d="M40 170 H260 C290 170,300 60,330 60 H470 C500 60,520 170,560 170 H690" style="animation-delay:.5s"></path>
+<rect class="l-box-r l-blink" height="34" rx="9" width="200" x="290" y="16"></rect>
+<text class="l-b" text-anchor="middle" x="390" y="38">زلزله واقعی اتفاق افتاد</text>
+<rect class="l-box-b" height="22" rx="6" width="150" x="52" y="44"></rect><text class="l-sm" text-anchor="middle" x="127" y="60">راهنمای آمادگی</text>
+<rect class="l-box-a" height="22" rx="6" width="150" x="52" y="140"></rect><text class="l-sm" text-anchor="middle" x="127" y="156">خبرها</text>
+<text class="l-sm" text-anchor="middle" x="400" y="88">خبرها بالا میان</text>
+</svg>
+<figcaption>بعد از یه رویداد واقعی، برداشت خبری موقتا جای برداشت همیشگی کوئری رو می گیره و بعد از خوابیدن موج، نتایج برمی گردن.</figcaption>
+</figure>
+<p>پس برداشتی که امروز تو نتایج می بینی، لزوما برداشت همیشگی اون کوئری نیست.</p>
+<div class="l-note l-warn"><p>این اسکیماها از منبع مستقلی قابل تایید نیستن و فقط نشون می دن چه چیزهایی حساب می شه، نه اینکه هر کدوم چقدر وزن داره. نسبت ده برابری رای نتیجه اول هم برداشت از فرموله، چون خود اسکیما شماره جایگاه رو از صفر می شمره.</p></div>
+</section>
+
+</div>{% endraw %}
