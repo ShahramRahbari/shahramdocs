@@ -1,0 +1,133 @@
+---
+layout: layouts/base.njk
+hasToc: true
+---
+{%- from "partials/icons.njk" import icon, socials -%}
+{%- set topic = site.topics | find('id', topic) -%}
+{%- set related = collections.articles | related(page, topic.id) -%}
+{%- set footerPosts = collections.articles | latestExcept(page, related) -%}
+{%- set counts = sources | evidenceCounts(site.evidence) -%}
+{%- set mins = content | readingTime -%}
+{%- set figs = content | figCount -%}
+<main id="main" class="tone-{{ topic.tone }}">
+  <header class="relative isolate overflow-hidden border-b border-line">
+    <div class="hero-deco" aria-hidden="true"></div>
+    <div class="container-x relative grid gap-8 pb-10 pt-7 md:pb-14 md:pt-10 lg:grid-cols-[minmax(0,1fr)_21rem] lg:gap-12">
+      <div class="min-w-0">
+        <nav class="crumbs" aria-label="مسیر صفحه"><a href="/">خانه</a>{{ icon("chev") }}<a href="/#{{ topic.id }}">{{ topic.label }}</a>{{ icon("chev") }}<span class="line-clamp-1" aria-current="page">{{ crumb or h1 }}</span></nav>
+        <a href="/#{{ topic.id }}" class="chip mt-6">{{ icon(topic.icon) }}{{ topic.label }}</a>
+        <h1 class="a-title mt-4">{{ h1 }}</h1>
+        {%- if lead %}<p class="mt-5 max-w-3xl text-[1.06rem] leading-9 text-ink-2 md:text-[1.12rem]">{{ lead }}</p>{% endif %}
+        <div class="meta-row mt-6">
+          <span class="text-ink"><img class="avatar size-8 !rounded-full" src="{{ site.author.thumb }}" alt="" width="32" height="32"><b>{{ site.author.name }}</b></span>
+          <span>{{ icon("calendar") }}انتشار {{ dateFa }}</span>
+          {%- if updatedFa %}<span>{{ icon("refresh") }}آپدیت {{ updatedFa }}</span>{% endif %}
+          <span>{{ icon("clock") }}{{ mins }} دقیقه مطالعه</span>
+        </div>
+      </div>
+      <aside class="dossier self-start" aria-label="مشخصات این پرونده">
+        <div class="dossier-h"><span class="text-brand">{{ icon("doc", "size-5") }}</span><span class="tab">پرونده تحلیل</span><code>{{ slug }}</code></div>
+        <dl>
+          <div><dt>{{ icon("list") }}فصل ها</dt><dd>{{ toc.length }}</dd></div>
+          <div><dt>{{ icon("chart") }}نمودار</dt><dd>{{ figs }}</dd></div>
+          <div><dt>{{ icon("clock") }}زمان مطالعه</dt><dd>{{ mins }} <small class="text-[.8rem] font-medium text-ink-3">دقیقه</small></dd></div>
+          <div><dt>{{ icon("book") }}منابع</dt><dd>{{ sources.length if sources else "در متن" }}</dd></div>
+        </dl>
+        {%- if counts.length %}
+        <div class="ev-bars">
+          {%- for r in counts %}
+          {%- set tone = {"doc":"sky","pat":"violet","court":"indigo","leak":"rose","googler":"teal","expert":"fuchsia","inf":"ink","field":"amber"}[r.id] %}
+          <div class="ev-bar tone-{{ tone }}"><span class="ev ev-{{ r.id }}">{{ r.label }}</span><span class="trk"><i style="--w:{{ r.w / 100 }}"></i></span><b>{{ r.count }}</b></div>
+          {%- endfor %}
+        </div>
+        {%- endif %}
+      </aside>
+    </div>
+  </header>
+
+  <div class="container-x grid gap-10 pt-10 lg:grid-cols-[minmax(0,1fr)_17.5rem] lg:gap-12">
+    <article class="article-body min-w-0" id="article">
+{{ content | safe }}
+      {%- if sources and sources.length %}
+      <section class="refs mt-14" id="refs" aria-labelledby="h-refs">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <h2 id="h-refs" class="sec-title">منابع این مقاله</h2>
+          <span class="text-[.9rem] text-ink-3">{{ sources.length }} منبع{% if sourcesNote %} · {{ sourcesNote }}{% endif %}</span>
+        </div>
+        <ol class="mt-5 grid gap-2.5">
+          {%- for s in sources %}
+          {%- set ev = site.evidence | find('id', s.type) %}
+          <li class="ref">
+            <span class="ref-n">{{ loop.index }}</span>
+            <div class="min-w-0">
+              <span class="ev ev-{{ s.type }}">{{ ev.label }}</span>
+              <b class="mt-1.5 block leading-8">{{ s.title }}</b>
+              {%- if s.desc %}<span class="block text-[.9rem] leading-7 text-ink-2">{{ s.desc }}</span>{% endif %}
+              {%- if s.url %}<a class="ref-go" href="{{ s.url }}" target="_blank" rel="noopener"><bdi>{{ s.url | domain }}</bdi>{{ icon("ext") }}</a>{% endif %}
+            </div>
+          </li>
+          {%- endfor %}
+        </ol>
+      </section>
+      {%- endif %}
+
+      <section class="author-card mt-14 p-5 sm:p-7" aria-label="نویسنده">
+        <div class="relative flex flex-wrap items-center gap-4">
+          <img class="avatar size-20" src="{{ site.author.thumb }}" alt="{{ site.author.name }}" width="80" height="80" loading="lazy">
+          <div class="min-w-0 flex-1">
+            <span class="kicker">نویسنده این تحلیل</span>
+            <b class="mt-1 block text-xl font-black">{{ site.author.name }}</b>
+            <p class="mt-1 text-[.95rem] leading-8 text-ink-2">{{ site.author.role }}</p>
+          </div>
+        </div>
+        <div class="mini-stats relative mt-5">{% for s in site.stats %}<div><b>{{ s.value }}</b><span>{{ s.label }}</span></div>{% endfor %}</div>
+        <div class="relative mt-5 flex flex-wrap gap-2">{{ socials(site) }}<a class="social" href="/about">{{ icon("users") }}بیشتر درباره من</a></div>
+      </section>
+    </article>
+
+    <aside class="hidden lg:block" aria-label="فهرست و پیشنهادها">
+      <div class="sticky top-24 grid gap-4">
+        <nav class="toc-card" aria-label="فهرست مطالب" data-toc>
+          <div class="panel-title">{{ icon("list") }}فهرست مطالب</div>
+          <div class="toc-meter mb-3"><i data-toc-meter></i></div>
+          <ol class="toc-list max-h-[calc(100dvh-16rem)] overflow-auto">
+            {%- for t in toc %}<li><a class="toc-link" href="#{{ t.id }}"><span>{{ t.label }}</span></a></li>{% endfor %}
+            {%- if sources and sources.length %}<li><a class="toc-link" href="#refs">منابع</a></li>{% endif %}
+          </ol>
+        </nav>
+        <a class="btn btn-tg w-full" href="{{ site.social.telegram }}" target="_blank" rel="noopener">{{ icon("tg") }}تحلیل بعدی تو تلگرام</a>
+      </div>
+    </aside>
+  </div>
+
+  {%- if related.length %}
+  <section class="container-x pt-16" aria-labelledby="h-related">
+    <span class="kicker">ادامه مسیر</span>
+    <h2 id="h-related" class="sec-title mt-2">مقاله های هم موضوع</h2>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {%- for a in related %}
+      {%- set tp = site.topics | find('id', a.data.topic) %}
+      <article class="post-card tone-{{ tp.tone }} rv">
+        <div class="flex items-center gap-3"><span class="ic">{{ icon(tp.icon) }}</span><span class="text-[.84rem] font-bold text-[var(--tone)]">{{ tp.label }}</span></div>
+        <h3><a href="{{ a.url | replace('.html','') }}">{{ a.data.h1 }}</a></h3>
+        <p>{{ a.data.description }}</p>
+        <div class="meta"><span>{{ icon("calendar") }}{{ a.data.dateFa }}</span><span class="go" aria-hidden="true">{{ icon("arrow") }}</span></div>
+      </article>
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+</main>
+
+<button class="toc-fab lg:hidden" type="button" data-toc-open aria-controls="tocSheet" aria-expanded="false">{{ icon("list") }}فهرست مطالب</button>
+<div class="sheet" id="tocSheet" role="dialog" aria-modal="true" aria-label="فهرست مطالب">
+  <div class="sheet-scrim" data-toc-close></div>
+  <div class="sheet-panel">
+    <div class="sheet-grab"></div>
+    <div class="panel-title">{{ icon("list") }}فهرست مطالب</div>
+    <ol class="toc-list">
+      {%- for t in toc %}<li><a class="toc-link" href="#{{ t.id }}" data-toc-close><span>{{ t.label }}</span></a></li>{% endfor %}
+      {%- if sources and sources.length %}<li><a class="toc-link" href="#refs" data-toc-close>منابع</a></li>{% endif %}
+    </ol>
+  </div>
+</div>
