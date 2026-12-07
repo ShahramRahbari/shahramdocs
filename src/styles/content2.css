@@ -1,0 +1,189 @@
+/* =====================================================================
+   Content v2: evidence cards, English (LTR) text, tables, steppers.
+   Loaded after content.css, so equal-specificity rules here win.
+   ===================================================================== */
+@layer components {
+  /* ---------- English / mixed text: each block takes its own direction ---------- */
+  .lg [dir="ltr"]:not(svg *) { font-family: var(--font-latin); text-align: right; unicode-bidi: isolate; letter-spacing: 0; }
+  /* multi-line English passages read best ragged-right, inside their own panel */
+  .lg :is(.l-doc-en, .l-en-q, figure.l-quote p.l-en, .l-voice > p, .l-quote > p, .l-doc-cite, .l-doc-src, blockquote)[dir="ltr"],
+  .lg :is(.l-doc-en, .l-en-q)[dir="ltr"] * { text-align: left; }
+
+  /* ---------- small identity chips (tier, patent number, ids) ---------- */
+  .lg :is(.l-tag, .l-tier, .l-ev:not(.l-ev-item):not(div), .l-chip, .l-pat-no, .l-pid, .l-lang, .l-when) {
+    font-size: .82rem; padding: .18rem .7rem; border-radius: .6rem; line-height: 1.7; gap: .4rem;
+  }
+  .lg :is(.l-pat-no, .l-pid, .l-chip, .l-lang, .l-when) { font-family: var(--font-latin); font-weight: 700; letter-spacing: .01em; }
+  .lg :is(.l-chip, .l-lang, .l-when, .l-kicker):not(.l-ev-item):not(div):not(.l-tier) { display: inline-block; }
+  .lg :is(.l-pat-no, .l-pid)::before { content: ""; width: .95rem; height: .95rem; flex: none; background: currentColor; -webkit-mask: var(--ic-doc) center / contain no-repeat; mask: var(--ic-doc) center / contain no-repeat; }
+  .lg { --ic-doc: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 3v5h5M9 13h6M9 17h4'/%3E%3C/svg%3E");
+         --ic-quote: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M4 18v-5.5C4 8.4 6.2 5.6 10 5l.6 1.7C8.4 7.5 7.4 9 7.3 11H10v7zm10 0v-5.5c0-4.1 2.2-6.9 6-7.5l.6 1.7c-2.2.8-3.2 2.3-3.3 4.3H20v7z'/%3E%3C/svg%3E");
+         --ic-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+         --ic-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7 7 17'/%3E%3C/svg%3E"); }
+
+  /* ---------- evidence cards: documents, patents, quotes, voices ---------- */
+  .lg :is(.l-doc, .l-pat, .l-patent, .l-quote, figure.l-quote, .l-voice) {
+    padding: 0; border-radius: 1.15rem; background: var(--sd-surface); border: 1px solid var(--sd-line);
+    box-shadow: 0 1px 2px rgba(18, 24, 35, .04), 0 10px 26px -20px rgba(18, 24, 35, .35);
+  }
+  .lg :is(.l-doc, .l-pat, .l-patent, .l-voice)::after { content: none; }
+  .lg :is(.l-doc, .l-pat, .l-patent, .l-quote, figure.l-quote, .l-voice)::before {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--tone) 7%, transparent), transparent 5.5rem);
+  }
+  .lg :is(.l-doc, .l-pat, .l-patent, .l-quote, figure.l-quote, .l-voice) > * + * { margin-top: 0; }
+  .lg :is(.l-doc, .l-pat, .l-patent, .l-quote, figure.l-quote, .l-voice) + :is(.l-doc, .l-pat, .l-patent, .l-quote, figure.l-quote, .l-voice) { margin-top: .9rem; }
+
+  /* document card: tier + Persian summary, then the English excerpt as an inset LTR panel */
+  .lg .l-doc-top { display: grid; gap: .65rem; padding: 1.05rem 1.2rem .95rem; }
+  .lg .l-doc-top .l-tier { justify-self: start; }
+  .lg .l-doc-fa { font-weight: 500; line-height: 2.05; color: var(--sd-ink); }
+  .lg .l-doc-en { margin: 0 1rem 1rem; padding: .85rem 1.05rem; border-radius: .85rem; background: var(--sd-surface-2); border-inline-start: 3px solid color-mix(in srgb, var(--tone) 70%, transparent); display: grid; gap: .45rem; }
+  .lg .l-doc-en q, .lg .l-doc-en > p { display: block; font-size: .95rem; line-height: 1.75; color: var(--sd-ink); font-weight: 500; }
+  .lg .l-doc-en q { quotes: "“" "”"; }
+  .lg :is(.l-doc-cite, .l-doc-src) { display: block; margin: 0; font-size: .82rem; line-height: 1.7; color: var(--sd-ink-3); }
+
+  /* patent card: header row (type + number), English title, Persian note, meta chips */
+  .lg .l-pat { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: .6rem; row-gap: 0; padding: 0; }
+  .lg .l-pat > .l-tier { grid-column: 1; margin: 1rem 1.2rem 0 0; margin-inline: 1.2rem 0; }
+  .lg .l-pat > .l-pat-no { grid-column: 2; justify-self: end; margin: 1rem 0 0; margin-inline-end: 1.2rem; }
+  .lg .l-pat > :not(.l-tier):not(.l-pat-no) { grid-column: 1 / -1; padding-inline: 1.2rem; }
+  .lg .l-pat > .l-pat-en { margin-top: .85rem; font-size: 1rem; font-weight: 700; line-height: 1.6; color: var(--sd-ink); }
+  .lg .l-pat > .l-pat-fa, .lg .l-pat > p { margin-top: .6rem; line-height: 2.05; color: var(--sd-ink); }
+  .lg .l-pat > .l-pat-meta { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .85rem; padding-block: .75rem 1rem; border-top: 1px dashed var(--sd-line); justify-content: flex-start; }
+  .lg .l-pat > :last-child:not(.l-pat-meta) { padding-bottom: 1.05rem; }
+  .lg .l-pat-meta > * { --tone: var(--sd-ink-2); font-family: var(--font-latin); font-size: .8rem; font-weight: 600; padding: .15rem .6rem; border-radius: .55rem; background: var(--sd-surface-2); border: 1px solid var(--sd-line); color: var(--sd-ink-2); }
+  .lg .l-pat-meta > *::before { display: none; }
+  /* Q* patent block */
+  .lg div.l-patent { display: grid; gap: .5rem; padding: 1.05rem 1.2rem 1.1rem; }
+  .lg .l-patent .l-pid { justify-self: start; }
+  .lg .l-ptitle { font-size: 1rem; font-weight: 700; color: var(--sd-ink); line-height: 1.6; text-align: right; }
+  .lg .l-pat > .l-pat-en { text-align: right; }
+  .lg .l-pmeta { font-size: .84rem; color: var(--sd-ink-3); }
+
+  /* quotes: Persian translation leads, the original sits in an LTR panel, source at the bottom */
+  .lg :is(.l-quote, figure.l-quote) { padding: 1.05rem 1.2rem 1.05rem; padding-inline-start: 3.6rem; }
+  .lg :is(.l-quote, figure.l-quote) > :first-child::before { content: none; }
+  .lg :is(.l-quote, figure.l-quote)::after {
+    content: ""; position: absolute; inset-inline-start: 1.05rem; top: 1.15rem; width: 1.7rem; height: 1.7rem; opacity: .85;
+    background: var(--tone); -webkit-mask: var(--ic-quote) center / contain no-repeat; mask: var(--ic-quote) center / contain no-repeat;
+  }
+  .lg .l-quote q, .lg .l-quote > p:not([dir]), .lg figure.l-quote .l-fa { font-weight: 700; font-size: 1.04rem; line-height: 2; color: var(--sd-ink); }
+  .lg :is(.l-quote > .l-en-q, figure.l-quote p.l-en, .l-voice .l-en-q, .l-voice p[dir]) {
+    display: block; margin-top: .75rem; padding: .75rem 1rem; border: 0; border-radius: .8rem; background: var(--sd-surface-2);
+    border-inline-start: 3px solid color-mix(in srgb, var(--tone) 65%, transparent);
+    font-size: .93rem; line-height: 1.75; color: var(--sd-ink-2); font-weight: 500;
+  }
+  .lg :is(.l-src, figure.l-quote footer) { display: block; margin-top: .7rem; font-size: .82rem; line-height: 1.8; color: var(--sd-ink-3); }
+  .lg :is(.l-src, figure.l-quote footer)::before { content: ""; display: inline-block; width: .9rem; height: 2px; margin-inline-end: .45rem; border-radius: 2px; background: currentColor; opacity: .6; vertical-align: .3em; }
+
+  /* voices (who said what) */
+  .lg .l-voice { padding: 0; }
+  .lg .l-voice > header { margin: 0; padding: .8rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; background: color-mix(in srgb, var(--tone) 6%, var(--sd-surface-2)); border-bottom: 1px solid var(--sd-line); }
+  .lg .l-voice > header b { font-size: 1rem; font-weight: 800; }
+  .lg .l-voice > header b::before { content: ""; display: inline-block; width: .55rem; height: .55rem; margin-inline-end: .5rem; border-radius: 50%; background: var(--tone); vertical-align: .12em; }
+  .lg .l-voice > header span { font-size: .84rem; color: var(--sd-ink-3); }
+  .lg .l-voice > :not(header) { padding-inline: 1.2rem; }
+  .lg .l-voice > header + * { padding-top: .9rem; }
+  .lg .l-voice > :last-child { padding-bottom: 1.05rem; }
+  .lg .l-voice > .l-en-q, .lg .l-voice > p[dir] { margin-inline: 1.2rem; padding-inline: 1rem; }
+  .lg .l-voices { gap: .8rem; }
+
+  /* ---------- tables ---------- */
+  .lg :is(.l-tablewrap, .l-dt, .l-matrix-wrap) { border-radius: 1.15rem; border: 1px solid var(--sd-line); background: var(--sd-surface); box-shadow: 0 10px 26px -22px rgba(18, 24, 35, .4); }
+  .lg table { font-size: .94rem; }
+  .lg th { padding: .8rem 1rem; font-size: .86rem; font-weight: 800; color: var(--sd-ink-2); background: var(--sd-surface-2); border-bottom: 1px solid var(--sd-line); }
+  .lg td { padding: .8rem 1rem; line-height: 1.85; }
+  .lg tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--sd-surface-2) 45%, transparent); }
+  .lg tbody tr:hover td { background: color-mix(in srgb, var(--sd-amber-2) 7%, var(--sd-surface)); }
+  .lg td [dir="ltr"]:is(.l-pat-no,.l-pid,.l-chip,.l-when), .lg td .l-yes[dir="ltr"] { white-space: nowrap; }
+  .lg .l-tname { display: block; font-weight: 800; color: var(--sd-ink); }
+  .lg td .l-en { display: block; margin-top: .15rem; font-size: .84rem; color: var(--sd-ink-3); }
+  /* supported / not supported: icon pills instead of green and red text */
+  .lg :is(.l-yes, .l-no) { position: relative; display: block; padding-inline-start: 1.95rem; color: var(--sd-ink); font-weight: 500; line-height: 1.8; }
+  .lg :is(.l-yes, .l-no)::before { content: ""; position: absolute; inset-inline-start: 0; top: .2rem; width: 1.3rem; height: 1.3rem; border-radius: .45rem; background: var(--sd-emerald) var(--ic-check) center / 70% no-repeat; box-shadow: 0 0 0 3px color-mix(in srgb, var(--sd-emerald) 15%, transparent); }
+  .lg .l-no::before { background-color: var(--sd-rose); background-image: var(--ic-x); box-shadow: 0 0 0 3px color-mix(in srgb, var(--sd-rose) 15%, transparent); }
+  .lg td :is(.l-yes, .l-no) { font-weight: 500; }
+  .lg :is(.l-y, td .l-y) { color: var(--sd-emerald); }
+
+  /* stacked tables on small screens: every row becomes a card with labelled fields */
+  @media (max-width: 44rem) {
+    .lg :is(.l-tablewrap, .l-dt, .l-matrix-wrap):has(> table[data-stack]) { overflow: visible; border: 0; background: none; box-shadow: none; }
+    .lg table[data-stack] { display: block; min-width: 0 !important; border: 0; background: none; overflow: visible; }
+    .lg table[data-stack] thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .lg table[data-stack] tbody { display: grid; gap: .7rem; }
+    .lg table[data-stack] tr { display: grid; gap: 0; border-radius: 1rem; border: 1px solid var(--sd-line); background: var(--sd-surface); overflow: hidden; box-shadow: 0 8px 22px -18px rgba(18, 24, 35, .4); }
+    .lg table[data-stack] tr:nth-child(even) td, .lg table[data-stack] tr:hover td { background: none; }
+    .lg table[data-stack] td, .lg table[data-stack] tbody th { display: block; padding: .65rem 1rem; border-bottom: 1px dashed var(--sd-line); white-space: normal; text-align: start; }
+    .lg table[data-stack] td:last-child { border-bottom: 0; }
+    .lg table[data-stack] td[data-label]::before { content: attr(data-label); display: block; margin-bottom: .15rem; font-size: .8rem; font-weight: 800; color: var(--sd-ink-3); line-height: 1.8; }
+    .lg table[data-stack] td:first-child { background: color-mix(in srgb, var(--sd-surface-2) 70%, transparent) !important; padding-block: .75rem; }
+    .lg table[data-stack] td:first-child::before { display: none; }
+    .lg table[data-stack] td:first-child { font-size: 1rem; font-weight: 800; color: var(--sd-ink); }
+    .lg table[data-stack] td:first-child .l-en { font-weight: 500; }
+    .lg table[data-stack] td [dir="ltr"] { white-space: normal; overflow-wrap: anywhere; }
+  }
+
+  /* ---------- behavioural vs semantic path: two steppers ---------- */
+  .lg .l-track { gap: .9rem; }
+  .lg .l-track .l-trk { position: relative; padding: 1.05rem 1.1rem 1.1rem; border-radius: 1.15rem; background: var(--sd-surface); border: 1px solid var(--sd-line); --tone: var(--sd-ink-3); }
+  .lg .l-track .l-trk.l-sem { --tone: var(--sd-sky); border-color: color-mix(in srgb, var(--sd-sky) 35%, var(--sd-line)); background: linear-gradient(180deg, color-mix(in srgb, var(--sd-sky) 6%, var(--sd-surface)), var(--sd-surface) 6rem); }
+  .lg .l-track .l-trk h5 { margin: 0; font-size: 1rem; font-weight: 800; text-align: start; }
+  .lg .l-track .l-trk > p, .lg .l-track .l-trk > small, .lg .l-track .l-sub { margin-top: .2rem; font-size: .86rem; color: var(--sd-ink-3); }
+  .lg .l-track ol { display: grid; gap: 0; margin-top: .85rem; padding: 0; counter-reset: tr; }
+  .lg .l-track ol > li:not(.l-flow) { counter-increment: tr; position: relative; display: flex; align-items: center; min-height: 2.75rem; padding: .5rem .85rem; padding-inline-start: 3rem; border-radius: .85rem; background: var(--sd-surface-2); font-size: .93rem; line-height: 1.7; }
+  .lg .l-track ol > li:not(.l-flow)::before { content: counter(tr); position: absolute; inset-inline-start: .7rem; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 1.6rem; height: 1.6rem; margin: 0; border-radius: .5rem; font-size: .8rem; font-weight: 900; color: #fff; background: var(--tone); }
+  .lg .l-track ol > li.l-flow { display: block; height: 1rem; min-height: 0; margin: 0; margin-inline-start: 1.5rem; padding: 0; background: none; border: 0; border-inline-start: 2px dashed color-mix(in srgb, var(--tone) 55%, transparent); border-radius: 0; }
+  .lg .l-track ol > li.l-flow::before, .lg .l-track ol > li.l-flow::after { content: none; display: none; }
+
+  /* generic list rules must not leak into structured lists */
+  .lg :is(.l-track, .l-steps, .l-takeaways, .l-checks, .l-legend, .l-mc-list, .l-myths) li::marker { content: none; }
+
+  /* ---------- icon sizing floor inside content ---------- */
+  .lg svg:not(figure svg):not(.l-fig svg):not(.l-viz svg):not(.l-orb svg):not(.l-cut svg):not(.l-diagram-block svg):not(.l-scope svg) { min-width: 1rem; min-height: 1rem; }
+}
+
+/* legends: an item is a swatch plus a run of text that may mix languages, so it stays inline flow */
+@layer components {
+  .lg :is(.l-plegend, .l-blegend, .l-dist-legend) > span { display: inline-block; line-height: 1.8; }
+  .lg :is(.l-plegend, .l-blegend, .l-dist-legend) > span > :is(.l-sw, .l-bdot) { vertical-align: -.08em; margin-inline-end: .45rem; }
+}
+
+/* inside tables, Latin runs keep their own order but follow the column's alignment */
+@layer components {
+  .lg :is(td, th)[dir="ltr"], .lg :is(td, th) [dir="ltr"] { text-align: right; }
+  .lg :is(.l-gloss, .l-legend, .l-checks, .l-steps, .l-takeaways) [dir="ltr"] { text-align: right; }
+}
+
+/* reference lists: title line, then the address on its own line, readable and breakable */
+@layer components {
+  .lg :is(.l-srcbox, .l-source, .l-sources-sec, .l-srcs, .l-colophon) li > .l-nm { display: block; }
+  .lg :is(.l-srcbox, .l-source, .l-sources-sec, .l-srcs, .l-colophon) li > a[dir="ltr"] { display: block; margin-top: .1rem; font-size: .82rem; line-height: 1.75; text-align: right; overflow-wrap: anywhere; color: var(--sd-ink-3); text-decoration: none; }
+  .lg :is(.l-srcbox, .l-source, .l-sources-sec, .l-srcs, .l-colophon) li > a[dir="ltr"]:hover { color: var(--sd-amber); text-decoration: underline; }
+}
+@layer components {
+  .lg table :is(td, th) [dir="ltr"], .lg table :is(td, th)[dir="ltr"] { text-align: right; }
+}
+@layer components {
+  .lg .l-chead :is(b, strong, span:not(.l-lang)), .lg .l-chead bdi { color: #E2E8F0; }
+  .lg td :is(.l-yes, .l-no, .l-y, .l-n) { color: var(--sd-ink); }
+}
+/* code: a dark panel with a real monospace face, whatever generic card or LTR rule says */
+@layer components {
+  .lg div.l-codebox { background: #0B1220; border-color: #1E293B; overflow: hidden; }
+  .lg div.l-codebox::before { content: none; }
+  .lg div.l-codebox .l-lang { --tone: #94A3B8; color: #CBD5E1; background: rgba(148, 163, 184, .12); border-color: rgba(148, 163, 184, .25); }
+  .lg pre, .lg pre code, .lg pre [dir], .lg pre bdi { font-family: var(--font-code); font-size: .84rem; line-height: 1.75; letter-spacing: 0; text-align: left; white-space: pre; }
+  .lg pre { tab-size: 4; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+}
+@layer components {
+  .lg :is(figcaption, .l-fig-cap)[dir="ltr"], .lg :is(.l-srcs, .l-sources-sec, .l-source) li[dir="ltr"] { text-align: left; }
+  .lg :is(figcaption, .l-fig-cap)[dir="ltr"]::before { margin-inline-end: .55rem; }
+  .lg .l-pat-fa > b:first-child { display: block; margin-bottom: .25rem; font-size: 1rem; font-weight: 800; color: var(--sd-ink); }
+}
+@layer components {
+  .lg.lg table td span.l-en, .lg.lg table td b.l-tname, .lg.lg table td [dir="ltr"] { text-align: right; }
+  @media (min-width: 44.01rem) {
+    .lg table[data-stack] td:first-child { min-width: 9.5rem; }
+    .lg table[data-stack] td:first-child bdi { white-space: nowrap; }
+  }
+}

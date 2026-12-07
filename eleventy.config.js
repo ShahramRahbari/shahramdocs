@@ -39,6 +39,8 @@ export default function (eleventyConfig) {
     return all.filter((a) => !skip.has(a.url)).slice(0, n);
   });
 
+  eleventyConfig.addFilter("hasLatin", (s) => /[A-Za-z]/.test(String(s || "")));
+  eleventyConfig.addFilter("head", (arr, n) => (Array.isArray(arr) ? arr.slice(0, n) : []));
   eleventyConfig.addFilter("figCount", (html = "") => {
     const body = String(html);
     return (body.match(/<figure(?![^>]*l-quote)[\s>]/g) || []).length + (body.match(/<div class="l-(?:fig|viz|diagram-block)[\s"]/g) || []).length;
@@ -111,7 +113,8 @@ export default function (eleventyConfig) {
   });
 
   // isolate Latin runs (Q*, HJ Kim, PageRank...) inside Persian text so RTL lines never flip them
-  const LATIN = /[A-Za-z][A-Za-z0-9.*_\-\/]*(?:[ \-][A-Za-z0-9][A-Za-z0-9.*_\-\/]*)*/g;
+  // a run may start with digits glued to letters (100s, 4K) and keeps apostrophes, C++ / C# and "A, B" lists together
+  const LATIN = /(?:\d[\d.,]*)?[A-Za-z][A-Za-z0-9.*_\-\/'\u2019+#]*(?:(?:[ \-]|, )[A-Za-z0-9][A-Za-z0-9.*_\-\/'\u2019+#]*)*/g;
   eleventyConfig.addTransform("bidi", function (content) {
     const out = this.page.outputPath || "";
     if (!out.endsWith(".html")) return content;

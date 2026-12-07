@@ -1,0 +1,34 @@
+{%- from "partials/icons.njk" import icon, socials, brandMark -%}
+<footer class="site-foot mt-20">
+  <div class="container-x grid gap-10 py-12 md:grid-cols-[1.3fr_1fr_1fr]">
+    <div>
+      <a href="/" class="brand brand-lg" aria-label="شهرام داکس - صفحه اصلی">{{ brandMark() }}<span class="brand-text"><b>شهرام <span>داکس</span></b><small>{{ site.name }} · {{ site.author.name }}</small></span></a>
+      <p class="mt-4 max-w-md text-[.95rem] leading-8 text-ink-2">{{ site.description }}</p>
+      <div class="mt-5 flex flex-wrap gap-2">{{ socials(site) }}</div>
+    </div>
+    <div>
+      <h2 class="foot-h">جدیدترین مقاله ها</h2>
+      <ul>
+        {%- for a in footerPosts %}
+        {%- set tp = site.topics | find('id', a.data.topic) %}
+        <li><a class="foot-link tone-{{ tp.tone }}" href="{{ a.url | replace('.html','') }}"><i></i>{{ a.data.h1 }}</a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+    <div>
+      <h2 class="foot-h">موضوع ها</h2>
+      <ul class="grid gap-0.5">
+        {%- for t in site.topics %}
+        <li><a class="foot-link tone-{{ t.tone }}" href="/#{{ t.id }}"><span class="mt-1 text-[var(--tone)]">{{ icon(t.icon, "size-[1.2rem]") }}</span>{{ t.label }}</a></li>
+        {%- endfor %}
+        <li><a class="foot-link" href="/about"><span class="mt-1 text-ink-3">{{ icon("users", "size-[1.05rem]") }}</span>درباره من</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-line">
+    <div class="container-x flex flex-col items-center justify-between gap-2 py-5 text-[.86rem] text-ink-3 sm:flex-row">
+      <p>© {{ build.year }} {{ site.name }} · همه تحلیل ها از {{ site.author.name }}</p>
+      <p class="flex items-center gap-1.5">{{ icon("shield", "size-4 text-brand") }}هر ادعا با برچسب نوع سندش</p>
+    </div>
+  </div>
+</footer>
