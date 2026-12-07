@@ -39,7 +39,8 @@ export default function (eleventyConfig) {
     return all.filter((a) => !skip.has(a.url)).slice(0, n);
   });
 
-  eleventyConfig.addFilter("hasLatin", (s) => /[A-Za-z]/.test(String(s || "")));
+  eleventyConfig.addFilter("hasLatin", (s) => /\p{Script=Latin}/u.test(String(s || "")));
+  eleventyConfig.addFilter("hasPersian", (s) => /[\u0600-\u06FF]/.test(String(s || "")));
   eleventyConfig.addFilter("head", (arr, n) => (Array.isArray(arr) ? arr.slice(0, n) : []));
   eleventyConfig.addFilter("figCount", (html = "") => {
     const body = String(html);
@@ -114,7 +115,7 @@ export default function (eleventyConfig) {
 
   // isolate Latin runs (Q*, HJ Kim, PageRank...) inside Persian text so RTL lines never flip them
   // a run may start with digits glued to letters (100s, 4K) and keeps apostrophes, C++ / C# and "A, B" lists together
-  const LATIN = /(?:\d[\d.,]*)?[A-Za-z][A-Za-z0-9.*_\-\/'\u2019+#]*(?:(?:[ \-]|, )[A-Za-z0-9][A-Za-z0-9.*_\-\/'\u2019+#]*)*/g;
+  const LATIN = /(?:\d[\d.,]*)?\p{Script=Latin}[\p{Script=Latin}\p{M}0-9.*_\-\/'’+#]*(?:(?:[ \-]|, |: | \/ | & | · )[\p{Script=Latin}0-9][\p{Script=Latin}\p{M}0-9.*_\-\/'’+#]*)*(?: ?\([\p{Script=Latin}0-9 ,.:\/\-]+\))?/gu;
   eleventyConfig.addTransform("bidi", function (content) {
     const out = this.page.outputPath || "";
     if (!out.endsWith(".html")) return content;
@@ -131,7 +132,7 @@ export default function (eleventyConfig) {
         if (/class="[^"]*\b(lt|url|en|rt|no|ten)\b/.test(p) && !p.startsWith("</") && !p.endsWith("/>")) { parts[i] = p + "\u0000"; }
         continue;
       }
-      if (skip > 0 || !/[A-Za-z]/.test(p)) continue;
+      if (skip > 0 || !/\p{Script=Latin}/u.test(p)) continue;
       if (i > 0 && parts[i - 1].endsWith("\u0000")) continue;
       parts[i] = p.split(/(&#?\w+;)/).map((x) => (x.startsWith("&") && x.endsWith(";") ? x : x.replace(LATIN, (w) => "<bdi>" + w + "</bdi>"))).join("");
     }

@@ -1,0 +1,667 @@
+---
+slug: google-ranking-factors
+title: "فاکتورهای رتبه بندی گوگل - راهنمای مستند سئو"
+description: "گوگل واقعا چی رو میسنجه؟ لینک، NSR، NavBoost، تازگی و کیفیت محتوا از دل پتنت ها، شهادت دادگاه و اسناد لو رفته"
+h1: "فاکتورهای رتبه بندی گوگل - راهنمای مستند سئو"
+lead: "یه راهنمای کامل از اینکه سیستم های گوگل واقعا چی رو می سنجن، بر اساس پتنت ها، شهادت های دادگاه ضدانحصار، اسناد لو رفته و مستندات رسمی. هر جا حرف از سند اومده، از برداشت جدا شده تا بدونی به کدوم می شه تکیه کرد."
+topic: systems
+date: 2026-11-18
+ogImage: /assets/og/google-ranking-factors.png
+toc:
+  - { id: "ch1", label: "منابع سئو و درجه اعتبارشون" }
+  - { id: "ch2", label: "ربط محتوا و نیت جستجو" }
+  - { id: "ch3", label: "کیفیت محتوا، اطلاعات تازه و زحمت محتوا" }
+  - { id: "ch4", label: "ساختار محتوا و استخراج اطلاعات" }
+  - { id: "ch5", label: "لینک ها و ارزش هر لینک" }
+  - { id: "ch6", label: "اسپم لینک و الگوهای تکراری" }
+  - { id: "ch7", label: "کیفیت سطح سایت و امتیاز NSR گوگل" }
+  - { id: "ch8", label: "رفتار کاربر و سیستم NavBoost گوگل" }
+  - { id: "ch9", label: "عنوان نتایج و سیستم Goldmine گوگل" }
+  - { id: "ch10", label: "تازگی محتوا" }
+  - { id: "ch11", label: "موضوعات حساس و حاشیه ای" }
+  - { id: "ch12", label: "سئو تکنیکال" }
+  - { id: "ch13", label: "زمان بندی گوگل و آپدیت ها" }
+  - { id: "ch14", label: "تحلیل درست افت" }
+  - { id: "ch15", label: "تحلیل با Wayback Machine و سرچ کنسول" }
+  - { id: "ch16", label: "جستجوی هوش مصنوعی" }
+  - { id: "ch17", label: "سئو برای محصول تازه" }
+  - { id: "gloss", label: "واژه نامه" }
+---
+{% raw %}<div class="lg">
+<figure aria-label="مسیر یه صفحه از کشف تا نتایج" class="l-fig">
+<svg role="img" viewBox="0 0 720 210">
+<path class="l-ln-a l-flow" d="M640 90 H80"></path>
+<g>
+<rect class="l-box" height="80" rx="14" width="120" x="580" y="50"></rect>
+<text class="l-t-b" text-anchor="middle" x="640" y="88">کشف و خزش</text>
+<text class="l-t-en lt" text-anchor="middle" x="640" y="112">Crawl</text>
+</g>
+<g>
+<rect class="l-box" height="80" rx="14" width="120" x="440" y="50"></rect>
+<text class="l-t-b" text-anchor="middle" x="500" y="88">ایندکس</text>
+<text class="l-t-en lt" text-anchor="middle" x="500" y="112">Index</text>
+</g>
+<g>
+<rect class="l-box-a l-pulse" height="80" rx="14" width="120" x="300" y="50"></rect>
+<text class="l-t-b" text-anchor="middle" x="360" y="84">کیفیت سایت</text>
+<text class="l-t-en lt" text-anchor="middle" x="360" y="108">NSR · Q*</text>
+</g>
+<g>
+<rect class="l-box-g" height="80" rx="14" width="120" x="160" y="50"></rect>
+<text class="l-t-b" text-anchor="middle" x="220" y="84">رفتار کاربر</text>
+<text class="l-t-en lt" text-anchor="middle" x="220" y="108">NavBoost</text>
+</g>
+<g>
+<rect class="l-box" height="80" rx="14" width="120" x="20" y="50"></rect>
+<text class="l-t-b" text-anchor="middle" x="80" y="88">نتایج</text>
+<text class="l-t-en lt" text-anchor="middle" x="80" y="112">SERP</text>
+</g>
+<text class="l-t-sm" text-anchor="middle" x="360" y="170">هر مرحله تاخیر خودش رو داره و تاخیرها روی هم جمع می شن</text>
+<text class="l-t-sm" text-anchor="middle" x="360" y="194">امتیاز کیفیت سایت از قبل حساب شده و با آپدیت هسته عوض می شه</text>
+</svg>
+<figcaption>مسیر ساده شده یه صفحه از کشف تا نمایش در نتایج. فصل های بعد هر کدوم از این ایستگاه ها رو باز می کنن.</figcaption>
+</figure>
+<section class="l-chapter" data-short="منابع و درجه اعتبار" id="ch1">
+<div class="l-ch-head"><div class="l-ch-num">فصل 01</div><h2>منابع سئو و درجه اعتبارشون</h2></div>
+<div class="l-prose">
+<p>تو سئو حرف زیاده و خیلی هاش با هم تناقض دارن. قبل از هر چیز باید بدونی هر حرف از کجا میاد و چقدر می شه بهش تکیه کرد. تو این کتاب هر جا لازم بوده، کنار حرف ها یکی از این سه برچسب اومده:</p>
+<p><span class="l-tag l-tag-doc">سند</span> یعنی از پتنت، مستندات رسمی، شهادت دادگاه یا متن اسناد لو رفته. <span class="l-tag l-tag-inf">برداشت</span> یعنی نتیجه گیری از سندها که خود سند صریح نگفته. <span class="l-tag l-tag-exp">تجربه</span> یعنی مشاهده میدانی من تو پروژه ها.</p>
+</div>
+<div class="l-cred">
+<div class="l-cred-row"><div>شهادت دادگاه<small>زیر قسم گفته شده</small></div><div class="l-bar"><i style="width:95%"></i></div></div>
+<div class="l-cred-row"><div>مستندات رسمی گوگل<small>دقیق، ولی با دقت کلمه بخون</small></div><div class="l-bar"><i style="width:85%"></i></div></div>
+<div class="l-cred-row"><div>اسناد لو رفته<small>ساختار داده، نه وزن ها</small></div><div class="l-bar"><i style="width:75%"></i></div></div>
+<div class="l-cred-row"><div>پتنت ها<small>طراحی، نه لزوما استفاده امروز</small></div><div class="l-bar"><i style="width:70%"></i></div></div>
+<div class="l-cred-row"><div>نظرسنجی متخصص ها<small>اجماع، نه اثبات</small></div><div class="l-bar"><i style="width:50%"></i></div></div>
+<div class="l-cred-row"><div>تجربه شخصی<small>یه سایت، یه شرایط</small></div><div class="l-bar"><i style="width:38%"></i></div></div>
+</div>
+<div class="l-prose">
+<p>پتنت ها نشون می دن گوگل یه سیستم رو چطور طراحی کرده. ثبت یه پتنت یعنی گوگل این ایده رو داشته، نه اینکه لزوما امروز همین شکلی ازش استفاده می کنه.</p>
+<p>مستندات رسمی حرف عمومی خود گوگله و دقیقه، ولی دقت کلمه هاش مهمه. وقتی گوگل گفت از <bdi>Domain Authority</bdi> استفاده نمی کنیم، منظورش متریک <bdi>Moz</bdi> بود، نه اینکه هیچ امتیاز سطح سایتی نداره. حرف رسمی گوگل رو باید با همون دقتی خوند که نوشته شده.</p>
+<p>شهادت های دادگاه ضدانحصار <bdi>DOJ</bdi>، یعنی پرونده وزارت دادگستری آمریکا علیه گوگل، حرف هایی هستن که مهندس های گوگل زیر قسم زدن. اطلاعاتی مثل سیزده ماه داده رفتار کاربر از همین جا اومده و از قوی ترین منابع موجوده.</p>
+<p>اسناد لو رفته سال 2024 اسم فیلدها و توضیح کوتاهشون رو نشون می دن، ولی کد زنده و وزن ها رو نه. وجود یه فیلد یعنی این داده ذخیره می شه، نه اینکه حتما تو رتبه بندی استفاده می شه یا چقدر وزن داره. خیلی از فیلدها هم مقدار پیش فرضشون خالیه، یعنی برای همه صفحه ها پر نمی شن.</p>
+<p>نظرسنجی متخصص ها، مثل نمودارهایی که تو این کتاب می بینی، اجماع آدم های باتجربه ست. ارزشمنده ولی اثبات نیست. تجربه شخصی هم مهمه ولی تجربه یه نفر روی یه سایت لزوما برای سایت تو جواب نمی ده.</p>
+<h3>جدول های لیک رو چطور بخونیم</h3>
+<p>خیلی از جدول هایی که از لیک دست به دست می شن، کنار اسم فیلد یه توضیح ساده گذاشتن که از خود سند نیست. تو یه جدول معروف، فیلد <code class="l-fld l-fld-leak" dir="ltr">pnav</code> رو مربوط به سرچ برندی و <code class="l-fld l-fld-leak" dir="ltr">directFrac</code> رو درصد ترافیک مستقیم معرفی کرده بودن. ولی تو خود سند جلوی اولی فقط نوشته سیگنال کسری و جلوی دومی هیچ توضیحی نیست. قبل از اینکه حرفی درباره یه فیلد رو باور کنی، توضیح خودش رو تو مستندات ببین.</p>
+<p>وقتی دو نفر حرف متفاوت زدن، ساده ترین کار اینه که بپرسی منبع این حرف چیه. اگه پشتش سند باشه می شه وزنش داد، اگه فقط تجربه ست، باید با احتیاط بهش نگاه کرد.</p>
+</div>
+</section>
+<section class="l-chapter" data-short="ربط محتوا و نیت جستجو" id="ch2">
+<div class="l-ch-head"><div class="l-ch-num">فصل 02</div><h2>ربط محتوا و نیت جستجو</h2></div>
+<figure class="l-fig">
+<div class="l-survey" data-survey="rel"><div class="l-survey-row"><div class="l-lbl">تطابق با نیت جستجو</div><div class="l-trk"><span class="l-b l-pos" style="width:43.33%;animation-delay:0ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">ارتباط معنایی صفحه</div><div class="l-trk"><span class="l-b l-pos" style="width:39.00%;animation-delay:40ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">اعتبار موضوعی سایت</div><div class="l-trk"><span class="l-b l-pos" style="width:38.17%;animation-delay:80ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">ارتباط تایتل</div><div class="l-trk"><span class="l-b l-pos" style="width:37.67%;animation-delay:120ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">ارتباط در سطح پاراگراف</div><div class="l-trk"><span class="l-b l-pos" style="width:33.17%;animation-delay:160ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">همخوانی زبان</div><div class="l-trk"><span class="l-b l-pos" style="width:32.50%;animation-delay:200ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">ارتباط جغرافیایی</div><div class="l-trk"><span class="l-b l-pos" style="width:31.50%;animation-delay:240ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">کلمه کلیدی در سرتیتر اصلی</div><div class="l-trk"><span class="l-b l-pos" style="width:27.83%;animation-delay:280ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">کلمه کلیدی در سرتیترها</div><div class="l-trk"><span class="l-b l-pos" style="width:21.17%;animation-delay:320ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">کلمه کلیدی در آدرس</div><div class="l-trk"><span class="l-b l-pos" style="width:17.83%;animation-delay:360ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">دامنه دقیقا منطبق</div><div class="l-trk"><span class="l-b l-pos" style="width:15.67%;animation-delay:400ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">توضیحات متا</div><div class="l-trk"><span class="l-b l-pos" style="width:3.67%;animation-delay:440ms"></span></div></div></div>
+<div class="l-survey-scale"><span></span><div><span>-3</span><span>0</span><span>+3</span></div></div>
+<figcaption>اثر فاکتورهای ربط محتوا از نگاه متخصص ها. سبز یعنی اثر مثبت و طول هر میله به اندازه همون اثره. این نظر جمعی متخصص هاست، نه سند گوگل.</figcaption>
+</figure>
+<div class="l-prose">
+<p>مهم ترین چیز اینه که صفحه با <bdi>Search Intent</bdi> جور باشه، یعنی جواب همون چیزی باشه که کاربر واقعا دنبالشه. متن می تونه عالی باشه، ولی اگه جواب این نیت نباشه بقیه کارها فرقی نمی کنه. بهترین راه فهمیدنش خود نتایج گوگله، نوع صفحه هایی که برای اون عبارت بالا هستن نشون می ده گوگل نیت رو چی فهمیده.</p>
+<p>بعدش اینکه کل صفحه از نظر معنایی چقدر به موضوع نزدیکه. یه صفحه با تکرار کلمه کلیدی مرتبط نمی شه، با پوشش دادن مفهوم و زیرموضوع هاش مرتبط می شه.</p>
+<h3>اعتبار موضوعی با تمرکز موضوعی یکی نیست</h3>
+<p>مفهوم <bdi>Topical Authority</bdi> یعنی سایت تو یه حوزه چقدر عمیق و معتبره. تمرکز موضوعی یعنی سایت چقدر حول یه موضوع می چرخه و پراکنده نیست. یه سایت تازه که فقط درباره سئو می نویسه تمرکز بالایی داره ولی هنوز اعتبار نداره. یه سایت قدیمی و معتبر سئو که شروع کنه به نوشتن درباره ارز دیجیتال و لاغری، اعتبارش سر جاشه ولی تمرکزش خراب می شه.</p>
+<h3>هر پاراگراف یه جواب کامل</h3>
+<p>گوگل می تونه فقط یه تیکه از صفحه رو برای یه کوئری انتخاب کنه که بهش ارتباط در سطح <bdi>Passage</bdi> می گن. پس هر پاراگراف باید خودش یه جواب کامل باشه، نه ادامه پاراگراف قبلی. عنوان صفحه هنوز یکی از موثرترین عناصره، کلمه کلیدی اصلی تو تگ <bdi>H1</bdi> و ساختار زیرموضوع ها تو سرتیترهای بعدی هم کمک می کنه. زبان و منطقه محتوا هم باید با مخاطب جور باشه.</p>
+<h3>چیزهایی که زیادی بزرگشون کردیم</h3>
+<p>توضیحات متا یا <bdi>Meta Description</bdi> اثر مستقیمی روی رتبه نداره و فقط روی اینکه کاربر کلیک کنه یا نه اثر می ذاره.</p>
+<p><span class="l-tag l-tag-doc">سند</span>کلمه کلیدی تو آدرس صفحه به گفته گری ایلیس یه سیگنال خیلی کوچیکه. راهنمای سئوی خود گوگل هم می گه کلمه کلیدی تو اسم دامنه تقریبا اثری نداره. تو اسناد لو رفته حتی یه فیلد جدا به اسم <code class="l-fld l-fld-leak" dir="ltr">exactMatchDomainDemotion</code> هست، یعنی دامنه ای که دقیقا عین کلمه کلیدیه ممکنه افت هم بگیره. گری گفته گوگل اسپم تو آدرس ها رو هم تشخیص می ده، پس آدرسی که با تکرار کلمه پر شده قرار نیست کاری بکنه.</p>
+<p>برای جدا کردن کلمه ها تو آدرس، گوگل خط تیره رو توصیه می کنه نه آندرلاین. آدرس فارسی هم مثل ایموجی <bdi>Percent-encoding</bdi> می شه، یعنی وقتی کپیش می کنی به یه رشته طولانی از درصد و عدد تبدیل می شه. برای گوگل مشکلی نیست، ولی برای اشتراک گذاری و خوانایی آدرس باید در نظرش داشت.</p>
+</div>
+</section>
+<section class="l-chapter" data-short="کیفیت و زحمت محتوا" id="ch3">
+<div class="l-ch-head"><div class="l-ch-num">فصل 03</div><h2>کیفیت محتوا، اطلاعات تازه و زحمت محتوا</h2></div>
+<div class="l-prose">
+<p>حرف اصلی این فصل یه جمله ست: چیزی بنویس که جای دیگه نیست. تحقیق اختصاصی و داده دست اول بالاترین امتیاز رو بین فاکتورهای کیفیت داره، بعدش کیفیت کل سایت و اصالت محتوا.</p>
+</div>
+<figure class="l-fig">
+<div class="l-survey" data-survey="qual"><div class="l-survey-row"><div class="l-lbl">تحقیق و داده اختصاصی</div><div class="l-trk"><span class="l-b l-pos" style="width:36.50%;animation-delay:0ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">کیفیت کل سایت</div><div class="l-trk"><span class="l-b l-pos" style="width:34.50%;animation-delay:40ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">اصالت محتوا</div><div class="l-trk"><span class="l-b l-pos" style="width:33.67%;animation-delay:80ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">اطلاعات تازه</div><div class="l-trk"><span class="l-b l-pos" style="width:32.17%;animation-delay:120ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">به روز بودن</div><div class="l-trk"><span class="l-b l-pos" style="width:30.00%;animation-delay:160ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">نشون دادن تجربه</div><div class="l-trk"><span class="l-b l-pos" style="width:29.67%;animation-delay:200ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">عمق محتوا</div><div class="l-trk"><span class="l-b l-pos" style="width:28.33%;animation-delay:240ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">جواب سوال های مرتبط</div><div class="l-trk"><span class="l-b l-pos" style="width:27.67%;animation-delay:280ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">زحمت محتوا</div><div class="l-trk"><span class="l-b l-pos" style="width:26.83%;animation-delay:320ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">تخصص نویسنده</div><div class="l-trk"><span class="l-b l-pos" style="width:26.67%;animation-delay:360ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">برجسته بودن جواب اصلی</div><div class="l-trk"><span class="l-b l-pos" style="width:26.50%;animation-delay:400ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">دقت اطلاعات</div><div class="l-trk"><span class="l-b l-pos" style="width:25.33%;animation-delay:440ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">همخوانی با اجماع متخصص ها</div><div class="l-trk"><span class="l-b l-pos" style="width:20.50%;animation-delay:480ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">کیفیت عکس و ویدیو</div><div class="l-trk"><span class="l-b l-pos" style="width:17.00%;animation-delay:520ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">لینک به سایت های مرتبط</div><div class="l-trk"><span class="l-b l-pos" style="width:15.67%;animation-delay:560ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">متن جایگزین تصویر</div><div class="l-trk"><span class="l-b l-pos" style="width:12.83%;animation-delay:600ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">طول محتوا</div><div class="l-trk"><span class="l-b l-pos" style="width:8.67%;animation-delay:640ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">محتوای هوش مصنوعی</div><div class="l-trk"><span class="l-b l-neg" style="width:8.33%;animation-delay:680ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">لینک افیلیت</div><div class="l-trk"><span class="l-b l-neg" style="width:8.83%;animation-delay:720ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">عکس استوک</div><div class="l-trk"><span class="l-b l-neg" style="width:11.00%;animation-delay:760ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">محتوای انبوه هوش مصنوعی</div><div class="l-trk"><span class="l-b l-neg" style="width:30.33%;animation-delay:800ms"></span></div></div></div>
+<div class="l-survey-scale"><span></span><div><span>-3</span><span>0</span><span>+3</span></div></div>
+<figcaption>فاکتورهای کیفیت محتوا از نگاه متخصص ها. قرمز یعنی اثر منفی. محتوای انبوه هوش مصنوعی با فاصله بدترین مورده و طول محتوا تقریبا آخرین مورد مثبت.</figcaption>
+</figure>
+<div class="l-prose">
+<h3>اطلاعات تازه</h3>
+<p>مفهوم <bdi>Information Gain</bdi> یعنی صفحه تو نسبت به نتایجی که کاربر قبلا دیده چه حرف تازه ای اضافه می کنه. <span class="l-tag l-tag-inf">برداشت</span>این امتیاز ثابت نیست و تو طول جستجوی کاربر افت می کنه، یعنی صفحه ای که حرف تکراری بزنه بعد از دو کلیک عملا از گزینه ها حذف می شه.</p>
+</div>
+<figure class="l-fig">
+<svg aria-label="کف مشترک نتایج و سهم اختصاصی صفحه تو" role="img" viewBox="0 0 640 292">
+<defs><marker id="rfIgArrow" markerHeight="7" markerWidth="7" orient="auto-start-reverse" refX="8" refY="5" viewBox="0 0 10 10"><path d="M0 0 10 5 0 10z" style="fill:var(--ch-amber)"></path></marker></defs>
+<circle class="l-box-a" cx="404" cy="150" r="96"></circle>
+<circle class="l-box" cx="200" cy="120" opacity=".94" r="74"></circle>
+<circle class="l-box" cx="272" cy="120" opacity=".94" r="74"></circle>
+<circle class="l-box" cx="236" cy="182" opacity=".94" r="74"></circle>
+<circle cx="404" cy="150" r="96" style="fill:none;stroke:var(--ch-amber);stroke-width:2;stroke-dasharray:5 5"></circle>
+<text class="l-t-b" text-anchor="middle" x="236" y="142">کف موضوع</text>
+<text class="l-t-sm" text-anchor="middle" x="236" y="164">حرف مشترک نتایج</text>
+<text class="l-t-sm" text-anchor="middle" x="168" y="34">نتیجه 1</text>
+<text class="l-t-sm" text-anchor="middle" x="304" y="34">نتیجه 2</text>
+<text class="l-t-sm" text-anchor="middle" x="236" y="282">نتیجه 3</text>
+<text class="l-t-b" text-anchor="middle" x="432" y="140">صفحه تو</text>
+<text class="l-t-sm" text-anchor="middle" x="432" y="162">داده و تجربه</text>
+<text class="l-t-sm" text-anchor="middle" x="432" y="182">اختصاصی</text>
+<path class="l-ln" d="M330 178 L372 262" style="stroke-dasharray:3 4"></path>
+<text class="l-t-sm" text-anchor="middle" x="410" y="282">همپوشانی: حرف تازه ای نیست</text>
+<path class="l-ln-a l-flow" d="M548 74 C536 92 516 100 496 108" marker-end="url(#rfIgArrow)"></path>
+<text class="l-t-en lt" text-anchor="middle" x="566" y="40">Information Gain</text>
+<text class="l-t-sm" text-anchor="middle" x="566" y="62">سهم اختصاصی تو</text>
+</svg>
+<figcaption>همپوشانی با کف موضوع امتیاز تازه ای نمیاره. چیزی که حساب می شه سهم اختصاصی صفحه تو بیرون از این کفه.</figcaption>
+</figure>
+<ul class="l-checks">
+<li><span>اول ببین ده تا نتیجه اول چه حرف مشترکی دارن. همون کف موضوعه و تکرارش برات امتیازی نداره.</span></li>
+<li><span>حداقل دو تا ابزار یا زیرموضوع اضافه کن که تو هیچکدوم از اون نتایج نیست. مثلا همه از <bdi>Canonical</bdi> گفتن ولی هیچکس سراغ صفحه بندی و فیلتر نرفته.</span></li>
+<li><span>ادعای کلی رو با عدد دقیق عوض کن. به جای سرعت سایت رو بالا ببر، بنویس شاخص <bdi>LCP</bdi> زیر دو و نیم ثانیه باشه.</span></li>
+<li><span>هر حرف تازه ای می زنی به تست یا داده خودت وصل باشه، مثل نتیجه یه پروژه واقعی نه حدس.</span></li>
+<li><span>یه چیز بذار که خودت ساختی. برای مجله یه جدول تایم لاین آپدیت های گوگل با لینک اعلام رسمی هر کدوم، برای فروشگاه یه جدول سایز واقعی مدل ها بر اساس مرجوعی های خود فروشگاه.</span></li>
+<li><span>مقدمه و جمع بندی فقط مترادف حرف بقیه نباشه و یه قسمت برای حالت های خاص و خطاهایی که بقیه ازش رد شدن داشته باش.</span></li>
+<li><span>اگه با حرف رایج مخالفی همون رو بنویس. جواب اصلی بدون اسکرول دیده بشه و برای پیش نیازها لینک داخلی بده تا کاربر برنگرده به نتایج.</span></li>
+</ul>
+<div class="l-prose">
+<h3>زحمت محتوا</h3>
+<p><span class="l-tag l-tag-doc">سند</span>تو <bdi>Quality Rater Guidelines</bdi>، یعنی راهنمایی که ارزیاب های انسانی گوگل باهاش کار می کنن، کلمه زحمت بیشتر از صد بار اومده و همیشه کنار اصالت و مهارت و دقت. زحمت یعنی شواهد کار مفید روی خود صفحه، نه تعداد کلمه، نه ساعتی که پای نوشتن گذاشتی و نه اینکه آدم نوشته یا هوش مصنوعی.</p>
+<p>تو اسناد لو رفته دو فیلد با همین مفهوم هست. فیلد <code class="l-fld l-fld-leak" dir="ltr">contentEffort</code> که یه مدل زبانی زحمت صفحه های مقاله رو باهاش تخمین می زنه و فیلد <code class="l-fld l-fld-leak" dir="ltr">ugcDiscussionEffortScore</code> برای صفحه هایی که محتواشون رو کاربرها ساختن. هر دو کنار سیگنال هایی مثل کیفیت پایین و اعتبار سایت قرار دارن. هنوز معلوم نیست گوگل دقیقا چطور ازشون استفاده می کنه، ولی تعریف رسمی و لیک هر دو یه حرف رو می زنن.</p>
+</div>
+<div class="l-pair"><div class="l-lo"><b>زحمت کم</b>کلکسیون دستور پخت که از سایت های دیگه کپی شده</div><div class="l-hi"><b>زحمت بالا</b>دستورهایی که نویسنده خودش پخته و بر اساس طعم مرتب کرده</div></div>
+<div class="l-pair"><div class="l-lo"><b>زحمت کم</b>پنج هزار صفحه شهر با یه قالب و اسم عوض شده</div><div class="l-hi"><b>زحمت بالا</b>پیشنهاد فیلم با نقد واقعی کاربرهای خودت و داده لحظه ای بلیط</div></div>
+<div class="l-pair"><div class="l-lo"><b>زحمت کم</b>ده پروتئین برتر بدون هیچ تستی</div><div class="l-hi"><b>زحمت بالا</b>روش تست و نتیجه و عکس واقعی هر محصول</div></div>
+<div class="l-pair"><div class="l-lo"><b>زحمت کم</b>آب پز کردن تخم مرغ با ششصد کلمه تاریخچه</div><div class="l-hi"><b>زحمت بالا</b>اول جواب، بعد اندازه تخم مرغ و ارتفاع و سفتی زرده</div></div>
+<div class="l-pair"><div class="l-lo"><b>زحمت کم</b>پست انجمنی که فقط یه جواب منم گرفته</div><div class="l-hi"><b>زحمت بالا</b>مقایسه تجربه پوشیدن چند کفش کوهنوردی با دلیل</div></div>
+<div class="l-prose">
+<p>قبل از انتشار از خودت بپرس محتوا حول هدف کاربر چیده شده یا نه، چیزی اضافه کردی که جای دیگه نیست یا نه، شواهد کار تو صفحه دیده می شه یا نه، و اگه کسی با چند تا سرچ بتونه همین رو بسازه، جزئیات و حالت های خاص رو اضافه کردی یا نه.</p>
+<p>یه تست ساده هم هست. اگه اسم برندت رو با اسم رقیب عوض کنن و محتوا هنوز همونقدر مفید باشه، یعنی هیچ چیز اختصاصی از تو توش نیست.</p>
+<h3>چیزهایی که زحمت حساب نمی شن</h3>
+<p>طول محتوا تقریبا آخرین مورد بین فاکتورهای مثبته. توصیه دو هزار کلمه بنویس هیچوقت خودش فاکتور نبوده و اگه مقاله بلند بهتر رتبه می گیره، به خاطر پوشش کامل تره نه عدد کلمه.</p>
+<p><span class="l-tag l-tag-doc">سند</span>استفاده از هوش مصنوعی به تنهایی خلاف سیاست های گوگل نیست. چیزی که اسپم حساب می شه <bdi>Scaled Content</bdi> یعنی تولید انبوه و بدون نظارته، با هر ابزاری که ساخته شده باشه. عکس استوک هم هیچ اطلاعات تازه ای به صفحه اضافه نمی کنه. درستی اطلاعات رو هم قبل از انتشار چک کن، عدد و تاریخ و ادعاها، و ببین با اجماع متخصص های اون حوزه می خونه یا نه.</p>
+</div>
+</section>
+<section class="l-chapter" data-short="ساختار و استخراج اطلاعات" id="ch4">
+<div class="l-ch-head"><div class="l-ch-num">فصل 04</div><h2>ساختار محتوا و استخراج اطلاعات</h2></div>
+<div class="l-prose">
+<h3>صفحه جدید بسازم یا صفحه فعلی رو توسعه بدم؟</h3>
+<p>اشتباه رایج اینه که برای هر عبارت یه صفحه جدا ساخته بشه و آخرش صفحه ها با هم رقابت کنن. مطمئن ترین معیار خود گوگله.</p>
+</div>
+<ul class="l-checks">
+<li><span>هر دو عبارت رو جدا سرچ کن. اگه سه چهار تا یا بیشتر از ده نتیجه اول مشترکن، گوگل اینها رو یه نیت می دونه و همون صفحه رو توسعه بده. اگه نتایج تقریبا متفاوتن، صفحه مستقل لازمه.</span></li>
+<li><span>اگه موضوع با یه سرتیتر و قسمت جدید جواب داده می شه و تمرکز صفحه رو به هم نمی ریزه، توسعه بده. اگه باید نصف صفحه عوض بشه، صفحه جدید بساز.</span></li>
+<li><span>اگه تو سرچ کنسول یه صفحه برای اون عبارت نمایش می گیره و جایگاهش بین ده تا سی هست، همون رو تقویت کن. اگه دو تا صفحه مدام جای هم رو می گیرن، ادغامشون کن.</span></li>
+</ul>
+<div class="l-prose">
+<p>صفحه های جایگزین هر برند معمولا مستقلن، چون کسی که دنبال جایگزین یه ابزار مشخصه دلیلش با کسی که دنبال جایگزین ابزار دیگه ست فرق داره. صفحه مقایسه دو ابزار هم برای هر جفت یه صفحه می خواد. ولی کاربردهای مشخص اغلب می تونن قسمتی از یه صفحه بزرگ تر باشن، مگه اینکه نتایج گوگل خلافش رو نشون بده.</p>
+<p>برای فرصت های تازه چند منبع ثابت داشته باش: کوئری های جدید سرچ کنسول که نمایش دارن ولی صفحه ای براشون نداری، سوال هایی که کاربرها از پشتیبانی می پرسن، پرسش های مرتبط گوگل و صفحه های مقایسه و جایگزین رقبا. سوال های پشتیبانی معمولا بهترین هاشونن چون زبون کاربر واقعیه.</p>
+<h3>لینک داخلی بین کلاستر و پیلار</h3>
+<p>عدد مشخصی برای لینک از صفحه های کلاستر به پیلار وجود نداره و تو هیچ سند گوگل هم نیومده. یه لینک از متن اصلی هر کلاستر، تو جمله ای که به موضوع پیلار ربط داره، خیلی بیشتر از چند لینک تکراری کار می کنه. لینک دوم و سوم به همون مقصد از همون صفحه تقریبا چیزی اضافه نمی کنن و لینک های منو و فوتر هم جای لینک داخل متن رو نمی گیرن. دست باز بودن تو لینک داخلی یعنی تعداد مقصدهای مرتبط، نه تکرار یه لینک تو یه صفحه.</p>
+<h3>گوگل اطلاعات صفحه رو چطور بیرون می کشه</h3>
+<p><span class="l-tag l-tag-doc">سند</span>پتنت <bdi>WebFormer</bdi> مدلی رو توضیح می ده که ساختار <bdi>DOM</bdi> صفحه، یعنی درخت عناصر اچ تی ام ال، رو همزمان با متن می خونه تا فیلدهایی مثل عنوان، قیمت، تاریخ، مکان و برند رو دقیقا از صفحه بیرون بکشه، حتی روی سایت هایی که قبلا ندیده.</p>
+</div>
+<figure class="l-fig">
+<svg aria-label="مدل WebFormer ساختار و متن رو با هم می خونه" role="img" viewBox="0 0 700 270">
+<text class="l-t-sm" text-anchor="middle" x="600" y="24">ساختار صفحه</text>
+<circle class="l-box" cx="600" cy="56" r="14"></circle><text class="l-t-en lt" text-anchor="middle" x="600" y="60">div</text>
+<path class="l-ln" d="M600 70 L560 110 M600 70 L640 110"></path>
+<circle class="l-box" cx="560" cy="122" r="14"></circle><text class="l-t-en lt" text-anchor="middle" x="560" y="126">h1</text>
+<circle class="l-box" cx="640" cy="122" r="14"></circle><text class="l-t-en lt" text-anchor="middle" x="640" y="126">ul</text>
+<path class="l-ln" d="M640 136 L615 172 M640 136 L665 172"></path>
+<circle class="l-box" cx="615" cy="184" r="12"></circle><text class="l-t-en lt" text-anchor="middle" x="615" y="188">li</text>
+<circle class="l-box" cx="665" cy="184" r="12"></circle><text class="l-t-en lt" text-anchor="middle" x="665" y="188">li</text>
+<text class="l-t-sm" text-anchor="middle" x="600" y="232">متن صفحه</text>
+<rect class="l-box" height="18" rx="5" width="140" x="530" y="242"></rect>
+<path class="l-ln-a l-flow" d="M520 120 H420"></path>
+<path class="l-ln-a l-flow" d="M520 250 C470 250,460 160,420 150"></path>
+<rect class="l-box-a l-pulse" height="90" rx="16" width="150" x="270" y="90"></rect>
+<text class="l-t-b" text-anchor="middle" x="345" y="128">مدل استخراج</text>
+<text class="l-t-en lt" text-anchor="middle" x="345" y="152">WebFormer</text>
+<path class="l-ln-g l-flow" d="M270 120 H190 M270 135 H190 M270 150 H190"></path>
+<rect class="l-box-g" height="44" rx="10" width="170" x="20" y="50"></rect><text text-anchor="middle" x="105" y="78">عنوان رویداد</text>
+<rect class="l-box-g" height="44" rx="10" width="170" x="20" y="113"></rect><text text-anchor="middle" x="105" y="141">تاریخ و ساعت</text>
+<rect class="l-box-g" height="44" rx="10" width="170" x="20" y="176"></rect><text text-anchor="middle" x="105" y="204">مکان</text>
+</svg>
+<figcaption>مدل درخت عناصر و متن رو با هم می خونه و برای هر فیلد، دقیق ترین تیکه متن صفحه رو انتخاب می کنه.</figcaption>
+</figure>
+<div class="l-prose">
+<p><span class="l-tag l-tag-inf">برداشت</span>برای آموزش این مدل از صفحه هایی استفاده شده که نشانه گذاری <bdi>Schema</bdi> داشتن. ولی نتیجه منطقیش برعکس چیزیه که خیلی ها می گن. هدف این مدل اینه که گوگل بتونه بدون اسکیما هم اطلاعات رو از خود صفحه دربیاره. اسکیما برای آموزش لازم بوده، نه اینکه صفحه تو برای استخراج شدن حتما بهش نیاز داشته باشه.</p>
+<p>از منطق همین مدل چند توصیه عملی درمیاد که صریحا تو پتنت نیومدن ولی منطقی ان: ویژگی ها رو با برچسب روشن بنویس مثل قیمت و برند و شرایط مرجوعی، هر مقدار رو فقط یه جای مشخص صفحه بیار تا مدل بین چند مقدار سردرگم نشه، و هر موجودیت اصلی رو تو صفحه خودش بذار.</p>
+</div>
+</section>
+<section class="l-chapter" data-short="لینک ها و ارزش هر لینک" id="ch5">
+<div class="l-ch-head"><div class="l-ch-num">فصل 05</div><h2>لینک ها و ارزش هر لینک</h2></div>
+<figure class="l-fig">
+<div class="l-survey" data-survey="links"><div class="l-survey-row"><div class="l-lbl">لینک از دامنه های معتبر</div><div class="l-trk"><span class="l-b l-pos" style="width:41.17%;animation-delay:0ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">لینک از صفحه های هم موضوع</div><div class="l-trk"><span class="l-b l-pos" style="width:37.00%;animation-delay:40ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">اعتبار دامنه</div><div class="l-trk"><span class="l-b l-pos" style="width:31.50%;animation-delay:80ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">اعتبار صفحه لینک دهنده</div><div class="l-trk"><span class="l-b l-pos" style="width:30.83%;animation-delay:120ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">لینک از صفحه های ترافیک دار</div><div class="l-trk"><span class="l-b l-pos" style="width:28.67%;animation-delay:160ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">تعداد دامنه های یکتا</div><div class="l-trk"><span class="l-b l-pos" style="width:28.50%;animation-delay:200ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">تنوع انکر</div><div class="l-trk"><span class="l-b l-pos" style="width:19.67%;animation-delay:240ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">تعداد کل لینک ها</div><div class="l-trk"><span class="l-b l-pos" style="width:17.50%;animation-delay:280ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">انکر دقیقا منطبق</div><div class="l-trk"><span class="l-b l-pos" style="width:14.33%;animation-delay:320ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">لینک نوفالو</div><div class="l-trk"><span class="l-b l-pos" style="width:8.33%;animation-delay:360ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">لینک اسپم</div><div class="l-trk"><span class="l-b l-neg" style="width:21.00%;animation-delay:400ms"></span></div></div></div>
+<div class="l-survey-scale"><span></span><div><span>-3</span><span>0</span><span>+3</span></div></div>
+<figcaption>فاکتورهای بک لینک از نگاه متخصص ها. دو فاکتور اول هیچ ربطی به تعداد ندارن.</figcaption>
+</figure>
+<div class="l-prose">
+<p>نسخه اولیه <bdi>PageRank</bdi> امتیاز صفحه رو مساوی بین همه لینک های خروجی تقسیم می کرد. همین باعث شده خیلی ها فکر کنن تو رپورتاژ فقط یه لینک بذارن تا همه اعتبار به همون برسه.</p>
+<p><span class="l-tag l-tag-doc">سند</span>ولی پتنت <bdi>Reasonable Surfer</bdi> این مدل رو کنار گذاشت. به هر لینک بر اساس احتمال کلیک یه کاربر واقعی وزن می ده، یعنی جاش تو صفحه، اینکه تو متن اصلیه یا فوتر و سایدبار، اندازه و استایلش، و کلمات اطراف <bdi>Anchor Text</bdi> که همون متن قابل کلیک لینکه.</p>
+</div>
+<figure class="l-fig">
+<svg aria-label="وزن متفاوت لینک ها بر اساس جای اونها در صفحه" role="img" viewBox="0 0 680 300">
+<rect class="l-box" height="272" rx="12" width="360" x="300" y="14"></rect>
+<rect fill="var(--surface)" height="26" rx="6" width="328" x="316" y="28"></rect>
+<text class="l-t-sm" text-anchor="middle" x="480" y="46">منوی بالا</text>
+<rect fill="var(--surface)" height="160" rx="6" width="230" x="316" y="66"></rect>
+<text class="l-t-sm" text-anchor="start" x="530" y="92">متن اصلی مقاله</text>
+<rect class="l-fill-m" height="8" rx="4" width="200" x="330" y="104"></rect>
+<rect class="l-fill-a l-pulse" height="10" rx="4" width="110" x="420" y="122"></rect>
+<rect class="l-fill-m" height="8" rx="4" width="80" x="330" y="122"></rect>
+<rect class="l-fill-m" height="8" rx="4" width="200" x="330" y="142"></rect>
+<rect class="l-fill-m" height="8" rx="4" width="160" x="330" y="162"></rect>
+<rect fill="var(--surface)" height="160" rx="6" width="84" x="560" y="66"></rect>
+<text class="l-t-sm" text-anchor="middle" x="602" y="92">سایدبار</text>
+<rect class="l-fill-m" height="7" rx="3" width="60" x="572" y="104"></rect>
+<rect class="l-fill-m" height="7" rx="3" width="60" x="572" y="120"></rect>
+<rect fill="var(--surface)" height="34" rx="6" width="328" x="316" y="238"></rect>
+<text class="l-t-sm" text-anchor="middle" x="480" y="260">فوتر</text>
+<circle class="l-ln-a l-blink" cx="440" cy="127" fill="none" r="16"></circle>
+<text class="l-t-b" text-anchor="start" x="270" y="40">وزن هر لینک</text>
+<text class="l-t-sm" text-anchor="start" x="270" y="82">لینک داخل متن مرتبط</text>
+<rect class="l-fill-m" height="14" opacity=".35" rx="7" width="250" x="20" y="92"></rect>
+<rect class="l-fill-g l-grow" height="14" rx="7" width="220" x="20" y="92"></rect>
+<text class="l-t-sm" text-anchor="start" x="270" y="138">لینک سایدبار</text>
+<rect class="l-fill-m" height="14" opacity=".35" rx="7" width="250" x="20" y="148"></rect>
+<rect class="l-fill-a l-grow" height="14" rx="7" width="80" x="20" y="148"></rect>
+<text class="l-t-sm" text-anchor="start" x="270" y="194">لینک منو</text>
+<rect class="l-fill-m" height="14" opacity=".35" rx="7" width="250" x="20" y="204"></rect>
+<rect class="l-fill-a l-grow" height="14" rx="7" width="56" x="20" y="204"></rect>
+<text class="l-t-sm" text-anchor="start" x="270" y="250">لینک فوتر</text>
+<rect class="l-fill-m" height="14" opacity=".35" rx="7" width="250" x="20" y="260"></rect>
+<rect class="l-fill-r l-grow" height="14" rx="7" width="40" x="20" y="260"></rect>
+</svg>
+<figcaption>طول میله ها نمایشیه و عدد واقعی نیست. اصلش اینه که ارزش هر لینک به احتمال کلیک روش بستگی داره، نه به تعداد لینک های کنارش.</figcaption>
+</figure>
+<div class="l-prose">
+<p>تو اسناد لو رفته هم برای هر انکر همین ویژگی ها ذخیره می شه، از جای لینک تو صفحه (<code class="l-fld l-fld-leak" dir="ltr">offset</code>) و اندازه فونت (<code class="l-fld l-fld-leak" dir="ltr">fontsize</code>) گرفته تا متن قبل و بعد لینک (<code class="l-fld l-fld-leak" dir="ltr">fullLeftContext</code>) و کیفیت صفحه مبدا (<code class="l-fld l-fld-leak" dir="ltr">sourceType</code>).</p>
+<p>پس یه لینک تنها ته رپورتاژ، تو جمله ای بی ربط که هیچکس روش کلیک نمی کنه، می تونه از یکی از سه لینک داخل پاراگراف اول ارزش کمتری داشته باشه. تعداد بی اثر نیست چون احتمال کلیک بین لینک های صفحه پخش می شه، ولی تعیین کننده هم نیست.</p>
+<h3>چک لیست لینک خوب</h3>
+</div>
+<ul class="l-checks">
+<li><span>لینک از دامنه معتبر بگیر نه دامنه زیاد.</span></li>
+<li><span>صفحه لینک دهنده با تاپیک تو مرتبط باشه و خودش ترافیک داشته باشه. صفحه ای که هیچکس نمی بیندش، لینکش هم همونقدر ارزش داره.</span></li>
+<li><span>کیفیت خود صفحه لینک دهنده رو ببین نه امتیاز ابزارها. متریک های <bdi>Domain Authority</bdi> و <bdi>Page Authority</bdi> مال ابزارها هستن نه گوگل.</span></li>
+<li><span>تعداد دامنه های لینک دهنده مهمه نه عدد کل بک لینک. ده لینک از ده سایت بهتر از ده لینک از یه سایته، چون لینک های بعدی از همون دامنه همون رای تکراریه.</span></li>
+<li><span>سیگنال انکر روی عبارت هدف متمرکز باشه، وگرنه گوگل صفحه رو با کلمات پراکنده می شناسه. ولی درصد انکر دقیقا منطبق که بالا بره می ره سمت اسپم، پس با احتیاط جلو برو.</span></li>
+<li><span>لینک های <bdi>Nofollow</bdi> اثر خیلی کمی دارن.</span></li>
+</ul>
+<div class="l-prose">
+<h3>افسانه هدر و فوتر و سایدبار</h3>
+<p>بعضی ها می گن صفحه رپورتاژ نباید هدر و فوتر داشته باشه تا اعتبار لینک پخش نشه. این از همون مدل تقسیم مساوی میاد. گوگل خودش لینک های قسمت های تکراری صفحه رو کم وزن می کنه و لازم نیست ما براش انجامش بدیم. صفحه ای هم که هیچ هدر و فوتری نداره برای یه رسانه واقعی طبیعی نیست و بیشتر شبیه ردپای شبکه <bdi>PBN</bdi> به نظر میاد.</p>
+<p>لینک سایدبار رو هم انکرش لو نمی ده، جاش لو می ده. گوگل تو سیاست اسپم صریحا لینک هایی که تو فوتر یا قالب سایت های مختلف پخش شدن رو مثال زده. اگه لینک سایدبار می گیری، فقط از صفحه اصلی سایت مقابل باشه نه همه صفحه ها، سایت هم موضوع باشه و انکرها برندی و متنوع باشن. همون بودجه رو اگه روی چند لینک داخل متن از صفحه های مرتبط بذاری، معمولا بیشتر جواب می ده.</p>
+</div>
+</section>
+<section class="l-chapter" data-short="اسپم لینک و الگوها" id="ch6">
+<div class="l-ch-head"><div class="l-ch-num">فصل 06</div><h2>اسپم لینک و الگوهای تکراری</h2></div>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span>سیاست اسپم گوگل لینک اسپم رو با هدفش تعریف می کنه، یعنی لینکی که اساسا برای دستکاری رتبه ساخته شده. تو همون سیاست این ها مثال زده شدن: خرید و فروش لینک یا پستی که لینک داره، تبادل لینک افراطی، ساخت خودکار لینک، رپورتاژ و تبلیغ بومی با لینک های منتقل کننده اعتبار یا انکرهای بهینه شده، دایرکتوری های بی کیفیت، ویجت هایی که لینک مخفی پخش می کنن، لینک های فوتر و قالب سایت های مختلف و امضای انجمن با انکر بهینه.</p>
+<p>یه نکته مهم تو همین متن هست. هیچ جای این سیاست عدد نیومده. گوگل نگفته یه لینک مجازه و سه تا ممنوع. اگه یه کاری طبق این تعریف اسپم باشه، با یه لینک هم اسپمه. مثالی هم که خود گوگل زده دو جمله با پنج لینک روی عبارت هایی مثل بهترین حلقه و خرید گله، و مشکلش تعداد نیست، اینه که هر انکر یه عبارت تجاری بهینه ست که به زور تو جمله چپونده شده.</p>
+</div>
+<figure class="l-fig">
+<svg aria-label="جهش ناگهانی لینک ها و خنثی شدنشون" role="img" viewBox="0 0 680 250">
+<line class="l-ln" x1="40" x2="660" y1="200" y2="200"></line>
+<line class="l-ln" x1="40" x2="40" y1="30" y2="200"></line>
+<text class="l-t-sm" text-anchor="middle" x="350" y="236">زمان</text>
+<text class="l-t-sm" text-anchor="end" x="54" y="24">تعداد لینک ورودی</text>
+<polyline class="l-ln-g" points="40,188 120,182 200,176 280,168 360,162"></polyline>
+<polyline class="l-ln-r" points="360,162 400,70 440,52 480,48"></polyline>
+<polyline class="l-ln-g" points="480,150 560,144 660,136" stroke-dasharray="5 6"></polyline>
+<g class="l-blink">
+<circle class="l-fill-r" cx="400" cy="70" r="6"></circle><circle class="l-fill-r" cx="440" cy="52" r="6"></circle><circle class="l-fill-r" cx="480" cy="48" r="6"></circle>
+</g>
+<rect class="l-box-r" height="52" rx="10" width="190" x="390" y="86"></rect>
+<text class="l-t-b" text-anchor="middle" x="485" y="108">جهش ناهمخوان با سابقه</text>
+<text class="l-t-sm" text-anchor="middle" x="485" y="128">بی صدا خنثی می شه</text>
+<text class="l-t-sm" text-anchor="middle" x="200" y="150">رشد هماهنگ با سابقه صفحه</text>
+</svg>
+<figcaption>رشد ناگهانی لینک ها که با گذشته صفحه نمی خونه، و تکرار یه انکر ثابت، از الگوهایی هستن که دیده می شن. لینک های اسپم معمولا جریمه آشکار نمیارن، فقط وزنشون صفر می شه.</figcaption>
+</figure>
+<div class="l-prose">
+<h3>گوگل الگو رو می سنجه نه تعداد رو</h3>
+<p>تو پتنت بازیابی اطلاعات بر اساس داده های تاریخی، گوگل توضیح می ده رشد لینک ها رو با سابقه خود صفحه مقایسه می کنه و تغییرات متن انکر رو در طول زمان دنبال می کنه. تو اسناد لو رفته هم فیلدهایی مثل <code class="l-fld l-fld-leak" dir="ltr">phraseAnchorSpamRate</code> هست که نرخ ظهور انکرهای مشکوک و بازه زمانی جهششون رو ثبت می کنن. کنارش جای لینک تو صفحه، متن اطرافش و کیفیت صفحه مبدا هم ذخیره می شه.</p>
+<h3>واکنش گوگل معمولا بی صداست</h3>
+<p>گوگل از سال 2016 گفته الگوریتم <bdi>Penguin</bdi> به جای پایین آوردن کل سایت، خود لینک های اسپم رو بی ارزش می کنه، و بعدا گفت سیستم <bdi>SpamBrain</bdi> که مبتنی بر هوش مصنوعیه این لینک ها رو خنثی می کنه. یعنی وزنشون صفر می شه بدون اینکه هیچ هشداری بگیری. برای همینه که خیلی ها فکر می کنن یه روش جواب داده، در حالی که اصلا اثری نداشته.</p>
+<h3>تک لینک همیشگی هم یه قالبه</h3>
+<p>اگه تو همه رپورتاژها همیشه دقیقا یه لینک بذاری، یا همیشه سقف رسانه رو پر کنی، هر دو یه قالب ثابته. مشکل از عدد نیست، از اینه که عدد از قبل تعیین شده باشه. تعداد رو متن تعیین کنه نه سقف رسانه. سقف سه لینکی فقط یه امکانه، تعهد نیست.</p>
+<h3>کلمه طبیعی رو کنار بذار</h3>
+<p>این کلمه از خود گوگله و اکشن دستی سرچ کنسول هنوز اسمش لینک غیرطبیعیه. ولی سیاست اسپم لینک رو با هدفش تعریف می کنه نه ظاهرش. اکوسیستم این کلمه رو ظاهری فهمید و حالا همه دارن طبیعی بودن رو شبیه سازی می کنن، با درصد انکر از پیش تعیین شده و چند تا نوفالو پراکنده. این ها فقط یه قالب پیچیده تره و قالب های تکراری دقیقا همون چیزیه که گوگل خوب می شمره.</p>
+</div>
+<div class="l-note"><p>به جای اینکه بپرسی لینکم طبیعیه، یه سوال بپرس: این لینک برای کسی که اون صفحه رو می خونه کاری انجام می ده یا نه؟ اگه آره، لازم نیست طبیعی جلوه ش بدی. اگه نه، هیچ تنوعی نجاتش نمی ده.</p></div>
+</section>
+<section class="l-chapter" data-short="کیفیت سطح سایت" id="ch7">
+<div class="l-ch-head"><div class="l-ch-num">فصل 07</div><h2>کیفیت سطح سایت و امتیاز <bdi>NSR</bdi> گوگل</h2></div>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span>تو اسناد لو رفته سیستمی به اسم <bdi>NSR</bdi> هست که مخفف <bdi>New Site Rank</bdi> هست، نه <bdi>Neural</bdi> و نه <bdi>Normalized</bdi> که سال ها تو جامعه سئو اشتباه تکرار شده. این امتیاز مال کل سایته نه یه صفحه، و سقف اعتبار دامنه رو تعیین می کنه.</p>
+<p>سایت به تیکه هایی به اسم <bdi>Sitechunk</bdi> تقسیم می شه، یعنی پوشه یا ساب دامین، و هر تیکه جدا ارزیابی می شه. برای همین یه پوشه یا ساب دامین ضعیف لزوما کل سایت رو پایین نمی کشه.</p>
+</div>
+<figure class="l-fig">
+<svg aria-label="صفحه جدید امتیاز رو از مسیر بالاتر می گیره" role="img" viewBox="0 0 680 290">
+<rect class="l-box-a" height="56" rx="12" width="160" x="260" y="16"></rect>
+<text class="l-t-b" text-anchor="middle" x="340" y="42">کل سایت</text>
+<text class="l-t-en lt" text-anchor="middle" x="340" y="62">NSR</text>
+<path class="l-ln" d="M340 72 V96 M120 96 H560 M120 96 V118 M340 96 V118 M560 96 V118"></path>
+<rect class="l-box" height="52" rx="10" width="140" x="50" y="118"></rect><text text-anchor="middle" x="120" y="150">پوشه مقالات</text>
+<rect class="l-box" height="52" rx="10" width="140" x="270" y="118"></rect><text text-anchor="middle" x="340" y="150">پوشه محصولات</text>
+<rect class="l-box-r" height="52" rx="10" width="140" x="490" y="118"></rect><text text-anchor="middle" x="560" y="144">تیکه ضعیف</text><text class="l-t-sm" text-anchor="middle" x="560" y="162">جدا ارزیابی می شه</text>
+<path class="l-ln" d="M120 170 V196 M70 196 H170 M70 196 V214 M170 196 V214"></path>
+<rect class="l-box-g" height="44" rx="8" width="80" x="30" y="214"></rect><text class="l-t-sm" text-anchor="middle" x="70" y="241">صفحه قدیمی</text>
+<rect fill="none" height="44" rx="8" stroke="var(--accent)" stroke-dasharray="5 5" stroke-width="2" width="80" x="130" y="214"></rect><text class="l-t-sm" text-anchor="middle" x="170" y="241">صفحه جدید</text>
+<path class="l-ln-a l-flow" d="M210 236 C260 236,260 150,192 146"></path>
+<rect fill="var(--surface)" height="60" rx="10" stroke="var(--line)" width="380" x="250" y="200"></rect>
+<text class="l-t-sm" text-anchor="middle" x="440" y="224">صفحه جدید داده خودش رو نداره</text>
+<text class="l-t-sm" text-anchor="middle" x="440" y="246">پس از امتیاز پوشه و بعد کل سایت شروع می کنه</text>
+</svg>
+<figcaption>فیلد <bdi class="l-fld l-fld-leak" dir="ltr">predictedDefaultNsr</bdi> همین برگشت به مسیر بالاتر رو نشون می ده. صفحه تازه با اعتبار خونه ای که توش هست شروع می کنه.</figcaption>
+</figure>
+<div class="l-prose">
+<h3>چرا افت ها پله ای ان</h3>
+<p>این امتیاز آفلاین حساب می شه و بعد ثابت می مونه تا نسخه بعدی، که معمولا همراه آپدیت هسته منتشر می شه. برای همینه که افت و خیزها پله ای و ناگهانیه نه تدریجی، و تغییرات کوچیک صفحه بین دو آپدیت ریکاوری نمیاره.</p>
+<h3>چی روش اثر می ذاره</h3>
+<p>دو فیلد <code class="l-fld l-fld-leak" dir="ltr">siteFocusScore</code> و <code class="l-fld l-fld-leak" dir="ltr">siteRadius</code> تمرکز موضوعی سایت و فاصله هر صفحه از موضوع اصلی رو می سنجن. تراکم صفحه های نازک و بی ارزش هم جدا سنجیده می شه، پس نگه داشتن صفحه های مرده به ضررته. یه مدل جدا هم محتوای تولید شده با هوش مصنوعی رو در سطح کل سایت ارزیابی می کنه. برای سایت های کم ترافیک که داده کمی دارن، اطمینان سیستم پایین تره و اثر این امتیاز ملایم تر اعمال می شه. سابقه کیفیت سایت در طول زمان هم نگه داشته می شه و کیفیت پایدار یه ضربه گیر برات می سازه.</p>
+<p>تو همین مجموعه فیلدهای جالب دیگه ای هم هست. فیلد <code class="l-fld l-fld-leak" dir="ltr">titlematchScore</code> نشون می ده تایتل های سایت چقدر با کوئری کاربرها جورن، <code class="l-fld l-fld-leak" dir="ltr">chromeInTotal</code> بازدیدهای سطح سایت از مرورگر <bdi>Chrome</bdi> رو ثبت می کنه، <code class="l-fld l-fld-leak" dir="ltr">siteLinkIn</code> میانگین ارزش لینک های ورودی صفحه هاست و <code class="l-fld l-fld-leak" dir="ltr">smallPersonalSite</code> امتیازیه برای تقویت سایت های شخصی کوچیک.</p>
+<h3>فیلد <bdi class="l-fld l-fld-leak" dir="ltr">siteAuthority</bdi> و دعوای دامین اتوریتی</h3>
+<p><span class="l-tag l-tag-doc">سند</span>این فیلد داخل مجموعه سیگنال های فشرده کیفیت یعنی <code class="l-fld l-fld-leak" dir="ltr">CompressedQualitySignals</code> نشسته. طبق توضیح سند، این مجموعه برای سیستم های <bdi>Mustang</bdi> و <bdi>TeraGoogle</bdi> فشرده و ارسال می شه و تو امتیازدهی اولیه قابل استفاده ست، و برای تعداد خیلی زیادی سند تو حافظه محدود فلش نگه داشته می شه. خود فیلد از <bdi>NSR</bdi> تبدیل شده و تو <bdi>Q*</bdi> اعمال می شه، که سیستم کیفیت مستقل از کوئری گوگله. مقدار پیش فرضش خالیه نه صفر، یعنی سایت تازه با امتیاز صفر سرکوب نمی شه، فقط هنوز امتیازی براش ثبت نشده.</p>
+<p>کنارش فیلدهایی مثل <bdi>Panda</bdi>، اسکم بودن سایت و امتیاز غیرمعتبر بودن هستن و تنها سیگنال مستقیم لینکی این مجموعه مربوط به ناهماهنگی انکره. سند هیچ جا نمی گه این عدد از شمردن لینک ساخته شده.</p>
+</div>
+<div class="l-pair">
+<div class="l-hi"><b>گوگل چی گفته</b>مت کاتس 2013 گفت اگه تو یه حوزه مرجع باشی گوگل می خواد بدونه. گری ایلیس 2016 گفت اعتبار کلی دامنه نداریم. پل هار 2017 گفت هیچ سیگنال واحدی به اسم اعتبار نیست. مولر 2018 قبول کرد معیارهای سطح سایت وجود دارن.</div>
+<div class="l-lo"><b>سند چی رو ثابت نمی کنه</b>ورودی های این عدد، اینکه جریمه ست یا فقط امتیاز مثبت، کجای مسیر رتبه بندی اعمال می شه، و اینکه تغییر هاست یا ساختار آدرس ریستش می کنه یا نه.</div>
+</div>
+<div class="l-prose">
+<p>گوگل دروغ نگفت، دقیق حرف زد. وقتی می گفت از دامین اتوریتی استفاده نمی کنیم منظورش متریک لینکی ابزارها بود. دنبال کردن عدد ابزارها با لینک بی کیفیت دقیقا چیزی رو هدف نمی گیره که گوگل نگه می داره.</p>
+<h3>سه کار که واقعا روش اثر داره</h3>
+</div>
+<ul class="l-checks">
+<li><span>سرچ برندی بساز. کاری کن مردم اسم برندت رو جستجو کنن نه فقط کلمه عمومی.</span></li>
+<li><span>محتوای بی ربط و ضعیف رو هرس کن تا شعاع موضوعی سایت جمع بشه.</span></li>
+<li><span>ترافیک مستقیم و بازگشتی بساز، با خبرنامه و مخاطب ثابت.</span></li>
+</ul>
+</section>
+<section class="l-chapter" data-short="رفتار کاربر و NavBoost" id="ch8">
+<div class="l-ch-head"><div class="l-ch-num">فصل 08</div><h2>رفتار کاربر و سیستم <bdi>NavBoost</bdi> گوگل</h2></div>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span>تو دادگاه ضدانحصار استدلال شد که عمده برتری گوگل از داده کاربره، یعنی چیزی که مردم کلیک می کنن و چقدر می مونن. گوگل خودش سه سیگنال بنیادی رو با حروف اول اسمشون می شناسه، یعنی انکر (<bdi>Anchors</bdi>)، متن (<bdi>Body</bdi>) و کلیک (<bdi>Clicks</bdi>). پاندو نایاک تو همین دادگاه گفت سیستم <bdi>NavBoost</bdi> سیزده ماه رفتار کاربر رو نگه می داره و کلیک ها در طول زمان جمع می شن.</p>
+</div>
+<figure class="l-fig">
+<svg aria-label="کلیک بد، کلیک خوب و آخرین کلیک طولانی" role="img" viewBox="0 0 680 300">
+<rect class="l-box" height="200" rx="12" width="230" x="430" y="20"></rect>
+<text class="l-t-sm" text-anchor="middle" x="545" y="44">صفحه نتایج</text>
+<rect fill="var(--surface)" height="40" rx="8" width="198" x="446" y="58"></rect><text text-anchor="middle" x="545" y="83">نتیجه 1</text>
+<rect fill="var(--surface)" height="40" rx="8" width="198" x="446" y="108"></rect><text text-anchor="middle" x="545" y="133">نتیجه 2</text>
+<rect fill="var(--surface)" height="40" rx="8" width="198" x="446" y="158"></rect><text text-anchor="middle" x="545" y="183">نتیجه 3</text>
+<path class="l-ln-r l-flow" d="M446 78 C380 78,350 60,300 60"></path>
+<path class="l-ln-r l-flow" d="M300 76 C350 92,390 110,446 122"></path>
+<rect class="l-box-r" height="50" rx="10" width="150" x="150" y="40"></rect>
+<text class="l-t-b" text-anchor="middle" x="225" y="64">کلیک بد</text>
+<text class="l-t-en lt" text-anchor="middle" x="225" y="82">badClicks</text>
+<path class="l-ln-g l-flow" d="M446 128 C390 150,350 170,300 170"></path>
+<rect class="l-box-g l-pulse" height="60" rx="10" width="180" x="120" y="140"></rect>
+<text class="l-t-b" text-anchor="middle" x="210" y="166">آخرین کلیک طولانی</text>
+<text class="l-t-en lt" text-anchor="middle" x="210" y="186">lastLongestClicks</text>
+<text class="l-t-sm" text-anchor="middle" x="210" y="226">جستجو همینجا تموم شد</text>
+<text class="l-t-sm" text-anchor="middle" x="340" y="262">داده سیزده ماه گذشته</text>
+<rect class="l-fill-m" height="12" opacity=".35" rx="6" width="600" x="40" y="272"></rect>
+<rect class="l-fill-a l-grow" height="12" rx="6" width="600" x="40" y="272"></rect>
+</svg>
+<figcaption>کاربر وارد نتیجه اول می شه و سریع برمی گرده، بعد نتیجه دوم رو باز می کنه و دیگه برنمی گرده. این داده ها کنار هم جمع می شن و تا سیزده ماه نگه داشته می شن.</figcaption>
+</figure>
+<div class="l-prose">
+<h3>پنج سیگنال کلیک</h3>
+<p>تو اسناد پنج سیگنال اصلی دیده می شه: نمایش، کلیک، کلیک بد یعنی کاربر وارد صفحه شده و سریع برگشته، کلیک خوب یعنی قبل از برگشتن مدتی مونده، و آخرین کلیک طولانی یعنی بعد از صفحه تو دیگه سراغ هیچ نتیجه دیگه ای نرفته. این آخری مهم ترینشونه.</p>
+<h3>این نرخ کلیک ساده نیست</h3>
+<p>گوگل خودش گفته داده کلیک پر نویزه و حتی معیارهایی داره که عنوان های کلیک بیت رو جریمه کنه. زمان حضور هم به تنهایی فاکتور نیست، چون کلیک نسبت به خود کوئری، نوع کاربر، زبان و کشور وزن می خوره. کسی که ارتفاع یه کوه رو می پرسه چند ثانیه وقت می خواد و کسی که دنبال تحلیل مالیه چند دقیقه. دستکاری این سیگنال ها هم عمدا سخت طراحی شده، مقادیر فشرده می شن تا نویز و اسپم فیلتر بشه و هر کلیک نسبت به جایگاه، دستگاه و موقعیت کاربر وزن می خوره.</p>
+<p>همین داده ها تو جواب های هوش مصنوعی هم نقش دارن، چون سیستمی که جواب رو تولید می کنه از لاگ های جستجو تغذیه می شه.</p>
+<h3>چیکار باید کرد</h3>
+</div>
+<ul class="l-checks">
+<li><span>اسنیپتت سه چیز رو نشون بده: نیت کاربر رو فهمیدی، چی قراره بهش بدی و کی داره می ده.</span></li>
+<li><span>نرخ کلیک رو با اغراق بالا نبر. کلیکی که با نارضایتی تموم بشه بدتر از نگرفتنشه.</span></li>
+<li><span>جواب اصلی رو سریع و واضح بده، بعد عمق رو اضافه کن، و سوال های بعدی کاربر رو همونجا جواب بده تا مجبور نشه برگرده سرچ کنه.</span></li>
+<li><span>چیزی که مستقیم نمی بینی رو با معیار جایگزین بسنج: نرخ کلیک تو سرچ کنسول، زمان تعامل تو گوگل آنالیتیکس، کاربر بازگشتی و سرچ برندی.</span></li>
+</ul>
+</section>
+<section class="l-chapter" data-short="عنوان نتایج و Goldmine" id="ch9">
+<div class="l-ch-head"><div class="l-ch-num">فصل 09</div><h2>عنوان نتایج و سیستم <bdi>Goldmine</bdi> گوگل</h2></div>
+<div class="l-prose">
+<p><span class="l-tag l-tag-inf">برداشت</span>سیستم <bdi>Goldmine</bdi> عنوانی که تو نتایج نشون داده می شه رو انتخاب می کنه. تایتل صفحه یه پیشنهاده نه دستور. کنارش تگ <bdi>H1</bdi>، انکر لینک های داخلی و بک لینک ها هم کاندیدا می شن و با هم رقابت می کنن.</p>
+</div>
+<figure class="l-fig">
+<svg aria-label="کاندیداهای عنوان و انتخاب نهایی" role="img" viewBox="0 0 680 250">
+<rect class="l-box" height="40" rx="9" width="140" x="520" y="20"></rect><text text-anchor="middle" x="590" y="45">تگ عنوان</text>
+<rect class="l-box" height="40" rx="9" width="140" x="520" y="74"></rect><text text-anchor="middle" x="590" y="99">سرتیتر اصلی</text>
+<rect class="l-box" height="40" rx="9" width="140" x="520" y="128"></rect><text text-anchor="middle" x="590" y="153">انکر داخلی</text>
+<rect class="l-box" height="40" rx="9" width="140" x="520" y="182"></rect><text text-anchor="middle" x="590" y="207">بک لینک</text>
+<path class="l-ln-a l-flow" d="M520 40 C470 40,470 120,430 120 M520 94 H430 M520 148 H430 M520 202 C470 202,470 130,430 130"></path>
+<rect class="l-box-a l-pulse" height="80" rx="14" width="140" x="290" y="80"></rect>
+<text class="l-t-b" text-anchor="middle" x="360" y="112">فیلتر کیفیت</text>
+<text class="l-t-sm" text-anchor="middle" x="360" y="136">و داده کلیک</text>
+<path class="l-ln-g l-flow" d="M290 120 H210"></path>
+<rect class="l-box-g" height="68" rx="12" width="190" x="20" y="86"></rect>
+<text class="l-t-b" text-anchor="middle" x="115" y="114">عنوان نهایی</text>
+<text class="l-t-sm" text-anchor="middle" x="115" y="138">تو نتایج گوگل</text>
+<text class="l-t-sm" text-anchor="middle" x="360" y="200">تکرار کلمه، متن قالبی و عنوان خیلی بلند امتیاز منفی می گیرن</text>
+<text class="l-t-sm" text-anchor="middle" x="360" y="226">اگه هیچکدوم رد نشن، گوگل خودش عنوان می سازه</text>
+</svg>
+</figure>
+<div class="l-prose">
+<p>کاندیدایی برنده می شه که تو داده های کلیک عملکرد بهتری داشته، یعنی کلیک هایی که کاربر بعدش برنگشته. همه این ها داخل <bdi>RankLab</bdi> کار می کنن، یعنی محیط شبیه سازی که مدل ها توش آموزش می بینن و تست می شن. نتیجه ها هم مثل <bdi>NSR</bdi> آفلاین حساب و ثابت می شن تا دیپلوی بعدی.</p>
+<p>راهنمای سئوی گوگل می گه ترتیب سرتیترها از نظر سرچ مهم نیست. ولی تو همین سیستم فیلدی هست که چک می کنه کاندیدای عنوان از <bdi>H1</bdi> اومده یا نه. یعنی ترتیب شاید مهم نباشه، ولی خود سرتیتر اصلی بی اثر نیست.</p>
+</div>
+<div class="l-note"><p>تایتل، سرتیتر اصلی، اسلاگ، پاراگراف اول و انکر لینک های داخلی هر صفحه باید یه پیام واحد بدن. وقتی این ها با هم جورن، هر کدوم که انتخاب بشه پیام صفحه عوض نمی شه.</p></div>
+</section>
+<section class="l-chapter" data-short="تازگی محتوا" id="ch10">
+<div class="l-ch-head"><div class="l-ch-num">فصل 10</div><h2>تازگی محتوا</h2></div>
+<div class="l-prose">
+<p>مفهوم <bdi>QDF</bdi> یعنی بعضی کوئری ها محتوای تازه می خوان و بعضی نه. تازگی یه کلید روشن و خاموش نیست و به نیت کوئری بستگی داره.</p>
+</div>
+<div class="l-pair">
+<div class="l-hi"><b>تازگی حیاتیه</b>خبر تیم ورزشی مورد علاقه ت رو از امروز می خوای نه پارسال.</div>
+<div class="l-hi"><b>تازگی نسبیه</b>برای خرید لپ تاپ ریویوی مدل های امسال رو می خوای، نه لزوما چیزی که امروز منتشر شده.</div>
+</div>
+<div class="l-prose">
+<p>این مثال ها رو نایاک تو دادگاه زده و گفته برای دستور پخت بوقلمون، نسخه ده سال پیش ممکنه از امروزی بهتر باشه. جان جیاناندریا هم گفته تازگی بحث تاخیره نه حجم، وقتی یه آدم مشهور فوت می کنه باید ظرف چند ثانیه بدونی.</p>
+<h3>مشکل کلیک های قدیمی</h3>
+<p><span class="l-tag l-tag-doc">سند</span>نایاک گفته کلیک ها در طول زمان جمع می شن، یعنی صفحه ای که محتواش دیگه به درد نمی خوره بازم کلیک بیشتری از صفحه تازه ای داره که از صفر شروع می کنه. خودش گفته کلیک ها باعث می شن نتایج قدیمی بمونن و باید یه جوری جبرانش کرد. برای همین برای کوئری های تازگی محور، وزن کلیک قدیمی عمدا کم می شه. ماژول <bdi>FreshnessTwiddler</bdi> موقع چیدن نتایج همین کار رو می کنه.</p>
+</div>
+<figure class="l-fig">
+<svg aria-label="سه تاریخ و تشخیص تناقض" role="img" viewBox="0 0 680 240">
+<rect class="l-box-g" height="50" rx="10" width="160" x="500" y="20"></rect><text class="l-t-b" text-anchor="middle" x="580" y="42">تاریخ اعلام شده</text><text class="l-t-en lt" text-anchor="middle" x="580" y="60">bylineDate</text>
+<rect class="l-box-g" height="50" rx="10" width="160" x="500" y="90"></rect><text class="l-t-b" text-anchor="middle" x="580" y="112">تاریخ آدرس و عنوان</text><text class="l-t-en lt" text-anchor="middle" x="580" y="130">syntacticDate</text>
+<rect class="l-box-r" height="50" rx="10" width="160" x="500" y="160"></rect><text class="l-t-b" text-anchor="middle" x="580" y="182">تاریخ خود محتوا</text><text class="l-t-en lt" text-anchor="middle" x="580" y="200">semanticDate</text>
+<path class="l-ln-g l-flow" d="M500 45 C440 45,420 110,380 110 M500 115 H380"></path>
+<path class="l-ln-r l-flow" d="M500 185 C440 185,420 120,380 120"></path>
+<rect class="l-box-r l-pulse" height="70" rx="12" width="150" x="230" y="80"></rect>
+<text class="l-t-b" text-anchor="middle" x="305" y="110">تناقض</text>
+<text class="l-t-sm" text-anchor="middle" x="305" y="132">تاریخ نو، محتوای قدیمی</text>
+<path class="l-ln-r" d="M230 115 H160" stroke-dasharray="4 5"></path>
+<rect class="l-box" height="60" rx="12" width="140" x="20" y="85"></rect>
+<text class="l-t-b" text-anchor="middle" x="90" y="112">بوست تازگی</text>
+<text class="l-t-sm" text-anchor="middle" x="90" y="132">خنثی می شه</text>
+</svg>
+<figcaption>اگه تاریخ صفحه عوض بشه ولی آمار و موجودیت ها و ارجاعات داخل متن قدیمی بمونن، تاریخ معنایی لو می ده که صفحه واقعا تازه نیست.</figcaption>
+</figure>
+<div class="l-prose">
+<h3>گوگل تغییر واقعی رو چطور تشخیص می ده</h3>
+<p>حجم دقیق متن اضافه و حذف و جایگزین شده اندازه گیری می شه (<code class="l-fld l-fld-leak" dir="ltr">richcontentData</code>) و جای تغییر هم مشخص می شه (<code class="l-fld l-fld-leak" dir="ltr">pageregions</code>). تغییر تو متن اصلی وزن خیلی بیشتری از هدر و فوتر و سایدبار داره. فقط وقتی تغییرات از یه آستانه معنادار رد بشه، تایم استمپ داخلی <code class="l-fld l-fld-leak" dir="ltr">lastSignificantUpdate</code> به روز می شه.</p>
+<p>تازگی فقط آخر کار اعمال نمی شه. گوگل از میلیون ها صفحه اول ده ها هزار تا رو بیرون می کشه و بعد به چند صد تا می رسونه. اگه صفحه تازه ت همون مرحله اول رد نشه، اصلا به مرحله ای که تازگی بهش امتیاز می ده نمی رسه. وقتی هم موج یه ترند خوابید، نتایج برمی گردن سمت صفحه هایی که سیگنال های غیرکلیکی قوی دارن، چون اریک لمن تو دادگاه گفته سیگنال انکر فقط از لینک بین صفحاته و کلیک توش نقشی نداره.</p>
+<h3>چیکار نکنیم</h3>
+<p><span class="l-tag l-tag-doc">سند</span>گوگل تو مستندات رسمیش مستقیم پرسیده آیا تاریخ صفحه رو عوض می کنی تا تازه به نظر برسه در حالی که محتوا عوض نشده، و آیا کلی محتوا اضافه یا حذف می کنی فقط به امید اینکه سایت تازه به نظر برسه. جوابش هم اینه که کمکی نمی کنه. مولر هم گفته تاریخ رو وقتی عوض کن که واقعا چیزی تغییر کرده.</p>
+<h3>صفحه های قیمت روزانه</h3>
+<p><span class="l-tag l-tag-exp">تجربه</span>تو حوزه هایی مثل قیمت آهن آلات، رقبا همون نیمه شب که روز عوض می شه تاریخ تایتل رو عوض می کنن و قیمت ها رو در طول روز آپدیت می کنن. سایتی که صبر می کنه تا قیمت جدید بیاد، چند ساعت با تاریخ دیروز تو نتایجه و کاربر روی رقیب کلیک می کنه. راهش اینه که تغییر تاریخ خودکار و سر وقت باشه، به شرطی که همون روز قیمت واقعا آپدیت بشه، و تا اومدن قیمت جدید یه پیام شفاف با ساعت آخرین به روزرسانی بالای جدول باشه. روزهایی که بازار تعطیله و قیمتی نمیاد، تاریخ عوض نشه.</p>
+</div>
+<ul class="l-checks">
+<li><span>به جای دست زدن به متادیتا و سایدبار، خود متن اصلی رو بازنویسی و کامل کن.</span></li>
+<li><span>آمار قدیمی، محصولات منسوخ و لینک های مرده رو عوض کن تا تاریخ معنایی صفحه هم به روز بشه.</span></li>
+<li><span>محتوای همیشه سبز رو الکی تاریخ نزن و به روزرسانی منظم رو برای موضوعاتی نگه دار که واقعا چرخه زمانی دارن.</span></li>
+</ul>
+</section>
+<section class="l-chapter" data-short="موضوعات حساس" id="ch11">
+<div class="l-ch-head"><div class="l-ch-num">فصل 11</div><h2>موضوعات حساس و حاشیه ای</h2></div>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span>گوگل برای هر صفحه امتیازی به اسم <bdi>DAFT</bdi> نگه می داره، مخفف <bdi>Document About Fringe Topic</bdi>، یعنی این صفحه درباره یه موضوع حاشیه ایه یا نه. این امتیاز یه عدد بین صفر و یکه، در سطح صفحه حساب می شه و قبل از طبقه بندی کوئری داخل ایندکس ساخته می شه. یعنی وقتی کسی کوئری حساسی می زنه، گوگل لازم نیست همون لحظه صفحه رو بسنجه، برچسبش از قبل آماده ست.</p>
+<p>کنار این فیلد سه پیش بینی دیگه هم روی همون صفحه هست. یکی تخمین می زنه محتوا شایعه و جعلیه یا نه (<code class="l-fld l-fld-leak" dir="ltr">encodedChardXlqHoaxPrediction</code>)، یکی همین کار رو روی محتوای ترجمه شده انجام می ده و یکی مخصوص موضوعات حساس پول و سلامته که بهشون <bdi>YMYL</bdi> می گن.</p>
+<p>یه فیلد جدا هم به اسم آسیب پذیری هست که تخمین می زنه صفحه چقدر احتمال داره محتوای حاشیه ای نشون بده. نکته ش اینه که به جای خود متن صفحه، زمینه اطرافش رو می بینه و در توضیحش اومده که می شه ازش به عنوان آستانه امن برای امتیاز کیفیت استفاده کرد.</p>
+</div>
+<div class="l-note l-warn"><p><span class="l-tag l-tag-inf">برداشت</span>صفحه ای که آسیب پذیرتر تشخیص داده بشه سخت گیرانه تر سنجیده می شه و این می تونه به بقیه مطالب سایت هم سرایت کنه. اگه تو حوزه سلامت و پول و خبر می نویسی، ادعای بی منبع و تیتر اغراق آمیز رو قبل از انتشار بگیر، چون اعتماد گوگل از لحظه ایندکس شروع می شه نه از لحظه سرچ.</p></div>
+<div class="l-prose">
+<p>تو این حوزه ها ارزیاب های کیفیت دستور دارن اطلاعات منسوخ رو نه فقط قدیمی، بلکه بالقوه آسیب زننده حساب کنن، حتی اگه دامنه اعتبار بالایی داشته باشه. شفاف بودن نویسنده و تخصصش، منبع برای عدد و ادعاها و دقت اطلاعات اینجا وزن بیشتری دارن.</p>
+<p>درباره <bdi>E-E-A-T</bdi> هم، یعنی تجربه و تخصص و اعتبار و اعتماد، گوگل می گه فاکتور رتبه نیست. از نظر فنی درسته چون فیلدی به این اسم نیست، ولی فیلدهایی مثل زحمت محتوا، اعتبار سایت و تمرکز موضوعی دقیقا همون مفهوم رو می سنجن.</p>
+</div>
+</section>
+<section class="l-chapter" data-short="سئو تکنیکال" id="ch12">
+<div class="l-ch-head"><div class="l-ch-num">فصل 12</div><h2>سئو تکنیکال</h2></div>
+<div class="l-prose">
+<p>تکنیکال برای رتبه لازمه ولی خودش جهش بزرگی نمیاره. مهم تر از چیزهایی که اضافه می کنی، اشتباه هاییه که باید ازشون دوری کنی.</p>
+</div>
+<figure class="l-fig">
+<div class="l-survey" data-survey="tech"><div class="l-survey-row"><div class="l-lbl">کنونیکال درست</div><div class="l-trk"><span class="l-b l-pos" style="width:26.00%;animation-delay:0ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">پروتکل امن</div><div class="l-trk"><span class="l-b l-pos" style="width:21.33%;animation-delay:40ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">دفعات کرال</div><div class="l-trk"><span class="l-b l-pos" style="width:17.67%;animation-delay:80ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">تگ زبان درست</div><div class="l-trk"><span class="l-b l-pos" style="width:17.00%;animation-delay:120ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">داده ساختاریافته</div><div class="l-trk"><span class="l-b l-pos" style="width:16.00%;animation-delay:160ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">حضور در نقشه سایت</div><div class="l-trk"><span class="l-b l-pos" style="width:13.33%;animation-delay:200ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">اعتبارسنجی کد</div><div class="l-trk"><span class="l-b l-pos" style="width:6.33%;animation-delay:240ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">طول آدرس</div><div class="l-trk"><span class="l-b l-pos" style="width:1.33%;animation-delay:280ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">زنجیره ریدایرکت</div><div class="l-trk"><span class="l-b l-neg" style="width:15.50%;animation-delay:320ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">وابستگی به جاوااسکریپت</div><div class="l-trk"><span class="l-b l-neg" style="width:17.33%;animation-delay:360ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">محتوای تکراری</div><div class="l-trk"><span class="l-b l-neg" style="width:19.83%;animation-delay:400ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">بسته شدن با فایل ربات</div><div class="l-trk"><span class="l-b l-neg" style="width:37.00%;animation-delay:440ms"></span></div></div></div>
+<div class="l-survey-scale"><span></span><div><span>-3</span><span>0</span><span>+3</span></div></div>
+<figcaption>بستن اشتباه صفحه تو فایل <bdi>robots.txt</bdi> خود سایت از همه چیز بیشتر ضربه می زنه.</figcaption>
+</figure>
+<ul class="l-checks">
+<li><span>تگ <bdi>Canonical</bdi> هر صفحه درست و خودارجاع باشه.</span></li>
+<li><span>کل سایت روی پروتکل <bdi>HTTPS</bdi> باشه بدون محتوای میکس.</span></li>
+<li><span>صفحه های مهم به قدر کافی کرال بشن. اگه سایت بزرگه، صفحه های هم موضوع رو تو پوشه های جدا بذار، چون گوگل یاد می گیره هر پوشه چقدر عوض می شه و با فرکانس متفاوت کرالش می کنه.</span></li>
+<li><span>اگه سایت چندزبانه ست، تگ <bdi>Hreflang</bdi> دوطرفه و کامل باشه.</span></li>
+<li><span>داده ساختاریافته با محتوای واقعی صفحه بخونه و فقط صفحه های مهم تو نقشه سایت باشن.</span></li>
+</ul>
+<ul class="l-checks l-bad">
+<li><span>زنجیره ریدایرکت رو کوتاه کن و هر آدرس قدیمی مستقیم به مقصد نهایی بره.</span></li>
+<li><span>محتوای اصلی بدون اجرای جاوااسکریپت هم تو سورس دیده بشه.</span></li>
+<li><span>محتوای تکراری داخل سایت رو جمع کن. طبق راهنمای گوگل جریمه نداره ولی منابع کرال رو هدر می ده. کپی محتوای بقیه داستانش جداست.</span></li>
+<li><span>پاپ آپ و تبلیغ مزاحم نذار. تو اسناد فیلدهایی برای شلوغی صفحه و نقض سیاست پاپ آپ موبایل هست.</span></li>
+</ul>
+<div class="l-note l-warn"><p><span class="l-tag l-tag-doc">سند</span>اگه سایتت پشت <bdi>Cloudflare</bdi> هست حواست باشه. از 15 سپتامبر 2026، خزنده هایی که هم برای جستجو و هم برای هوش مصنوعی کار می کنن تابع سخت گیرانه ترین قانون اعمال شده می شن. یعنی اگه خزنده های آموزش هوش مصنوعی رو بسته باشی، خزنده <bdi>Googlebot</bdi> هم بسته می شه. تنظیمات خزنده های هوش مصنوعی رو چک کن.</p></div>
+</section>
+<section class="l-chapter" data-short="زمان بندی و آپدیت ها" id="ch13">
+<div class="l-ch-head"><div class="l-ch-num">فصل 13</div><h2>زمان بندی گوگل و آپدیت ها</h2></div>
+<div class="l-prose">
+<p>طبق گزارش حاضران رویداد <bdi>Search Central</bdi> بارسلونا، گری ایلیس بازه زمانی فرایندهای اصلی گوگل رو نشون داد. این ها بازه مرجعن نه تعهد گوگل، و عدد معمولی هم بدون حجم نمونه و بازه اندازه گیری اعلام شده.</p>
+</div>
+<div class="l-timing" id="timing"><div class="l-tcard"><h4 aria-level="3">کشف آدرس جدید</h4><div class="l-ty">حدود 20 ساعت</div><div class="l-sl"><b>کندترین حالت</b> هفته ها تا هرگز</div></div><div class="l-tcard"><h4 aria-level="3">رفرش آدرس شناخته شده</h4><div class="l-ty">حدود 30 روز</div><div class="l-sl"><b>کندترین حالت</b> هفته ها تا هرگز</div></div><div class="l-tcard"><h4 aria-level="3">پردازش نقشه سایت</h4><div class="l-ty">حدود 24 ساعت</div><div class="l-sl"><b>کندترین حالت</b> تا 14 روز یا هرگز، به خاطر کیفیت</div></div><div class="l-tcard"><h4 aria-level="3">ایندکس از اول تا آخر</h4><div class="l-ty">حدود 1.5 ساعت</div><div class="l-sl"><b>کندترین حالت</b> ماه ها یا هرگز، به خاطر کیفیت</div></div><div class="l-tcard"><h4 aria-level="3">تغییر کنونیکال</h4><div class="l-ty">1 تا 3 هفته</div><div class="l-sl"><b>کندترین حالت</b> ماه ها، با سیگنال های متناقض</div></div><div class="l-tcard"><h4 aria-level="3">انتقال سایت</h4><div class="l-ty">1 تا 3 ماه</div><div class="l-sl"><b>کندترین حالت</b> 6 ماه تا بیشتر از یه سال</div></div><div class="l-tcard"><h4 aria-level="3">تغییر عنوان و اسنیپت</h4><div class="l-ty">1 تا 2 روز</div><div class="l-sl"><b>کندترین حالت</b> چند هفته تا چند ماه</div></div><div class="l-tcard"><h4 aria-level="3">برداشته شدن اکشن دستی</h4><div class="l-ty">1 تا 2 هفته</div><div class="l-sl"><b>کندترین حالت</b> 4 تا 6 هفته یا بیشتر برای سایت راکد</div></div><div class="l-tcard"><h4 aria-level="3">ریکاوری بعد از آپدیت هسته</h4><div class="l-ty">3 تا 6 ماه</div><div class="l-sl"><b>کندترین حالت</b> 6 ماه تا یه سال، تا آپدیت بعدی</div></div></div>
+<div class="l-prose">
+<p>این فرایندها به هم وصلن. اگه کرال دیر بشه ایندکس دیر می شه و اگه ایندکس دیر بشه تغییر دیده شدن هم دیر می شه. کلمه هرگز هم تو جدول زیاد تکرار شده و تقریبا همیشه به کیفیت وصله. اصلاح فنی برای صفحه ای که گوگل ارزشش رو نمی بینه کاری نمی کنه.</p>
+<h3>از آپدیت هسته تا آپدیت هسته بعدی</h3>
+<p>بزرگ ترین تغییرات هر سایت معمولا از یه آپدیت هسته تا آپدیت بعدی دیده می شه، چون امتیازهای سطح سایت از قبل حساب می شن. سوال «هفته پیش درستش کردیم چرا رتبه برنگشت؟» معمولا سوال اشتباهیه. سوال درست اینه که به گوگل وقت کافی دادیم دوباره کرال و پردازش و ارزیابی کنه یا نه.</p>
+<p><span class="l-tag l-tag-exp">تجربه</span>آپدیت های تایید نشده هم می تونن شدید باشن. همین پاییز سایتی تو یه آپدیت تایید نشده کامل افت کرد، حتی برای کلمات برندی خودش، یه هفته بعد کامل برگشت و چند هفته بعد دوباره کامل افت کرد. ابزارهای رصد رتبه هم تو این ماجرا هماهنگ نبودن و یکی زودتر از واقعیت افت رو نشون داد و بقیه با تاخیر. رتبه امروز یه عکس از یه لحظه ست، نه حکم نهایی.</p>
+<h3>اسپم آپدیت ها</h3>
+<p>طبق همون گزارش، اسپم آپدیت ها به خاطر حجم بالای محتوای جدید بیشتر شدن، گوگل برای تشخیص اسپم از هوش مصنوعی و بازخورد کاربرها استفاده می کنه و محتوای انبوه حالا مشکل بزرگ تری از لینک اسپم شده. تو همون گزارش اومده که آپدیت های هسته در سطح صفحه عمل می کنن، که با ارزیابی سطح سایت <bdi>NSR</bdi> در ظاهر تناقض داره. این حرف از یه گزارش حضوریه نه سند گوگل، پس هر دو رو با منبعشون کنار هم نگه دار.</p>
+<h3>قبل از آپدیت هسته بعدی</h3>
+</div>
+<ul class="l-checks">
+<li><span>صفحه های ضعیف و کم محتوا رو تقویت کن یا حذف و ادغام کن.</span></li>
+<li><span>محتوایی که از موضوع اصلی سایت دور افتاده رو جمع کن.</span></li>
+<li><span>صفحه های مهم رو واقعا به روز کن، خود متن و آمار و اطلاعات نه فقط تاریخ.</span></li>
+<li><span>جواب اصلی هر صفحه رو بالا و واضح بده و تایتل و سرتیتر و پاراگراف اول و انکرهای داخلی رو هم پیام کن.</span></li>
+<li><span>مشکلات فنی مثل کنونیکال اشتباه، زنجیره ریدایرکت و صفحه های بسته شده رو اول از همه درست کن و هر الگوی لینک سازی تکراری رو متوقف کن.</span></li>
+<li><span>زود شروع کن، چون گوگل باید همه چیز رو دوباره کرال و پردازش کنه.</span></li>
+</ul>
+</section>
+<section class="l-chapter" data-short="تحلیل درست افت" id="ch14">
+<div class="l-ch-head"><div class="l-ch-num">فصل 14</div><h2>تحلیل درست افت</h2></div>
+<div class="l-prose">
+<h3>مقایسه با سایتی که به نظرت ضعیفه</h3>
+<p>بعد از هر افت یه الگوی تکراری دیده می شه. صاحب سایت می ره سراغ رتبه یک و دو، می بینه یه سایت به ظاهر ضعیف اونجاست و نتیجه می گیره گوگل اشتباه کرده. ولی ضعیف به نظر تو با ضعیف از نظر گوگل یکی نیست. طراحی قدیمی، تعداد کلمه کم و دامین اتوریتی پایین تو ابزارها چیزهایی نیستن که گوگل وزن زیادی بهشون بده. یه صفحه ساده که جواب رو تو خط اول می ده، می تونه کاربر رو بیشتر از یه مقاله دو هزار کلمه ای راضی کنه.</p>
+<p>اگه هم واقعا ضعیفه، دلیل داره و هیچکدوم یعنی گوگل اون صفحه رو خوب می دونه. یا به خاطر تازگی یه مدت جلوی چشمه، یا هنوز داده کلیک نداره و روی امتیاز قدیمی سایتش سواری می گیره، یا یه نسخه آزمایشیه که گوگل روی بخشی از کاربرها تست می کنه.</p>
+<p>ولی اونجا نمی مونه. سیستم رتبه بندی گوگل خودش رو اصلاح می کنه، فقط با تاخیر. کلیک های بد کم کم جمع می شن و هرچی رتبه بالاتر باشه این داده سریع تر جمع می شه. یعنی رتبه یک برای یه صفحه بد جای امنی نیست، جاییه که زودتر لو می ره. امتیاز سطح سایت هم تو آپدیت بعدی دوباره حساب می شه و اسپم آپدیت ها هم موجی کار می کنن.</p>
+<h3>تحلیل درست از کجا شروع می شه</h3>
+</div>
+<ul class="l-checks">
+<li><span>تاریخ دقیق افت رو با تاریخ آپدیت ها مقایسه کن. افت پله ای معمولا به ارزیابی سطح سایت برمی گرده نه کار روزانه.</span></li>
+<li><span>ببین افت مال کل سایته، یه پوشه یا فقط چند کوئری. این سه تا سه مشکل متفاوتن.</span></li>
+<li><span>کل صفحه اول کوئری هایی که از دست دادی رو ببین نه فقط رتبه یک. اگه نوع نتایج عوض شده، مثلا قبلا مقاله بالا بود و الان صفحه فروش یا انجمن، نیت کوئری عوض شده.</span></li>
+<li><span>صادقانه بپرس صفحه هایی که بالا اومدن چی به کاربر می دن که تو نمی دی.</span></li>
+</ul>
+<div class="l-prose">
+<h3>وقتی نرخ کلیک بالا می ره ولی ترافیک میاد پایین</h3>
+<p><span class="l-tag l-tag-exp">تجربه</span>اگه نمایش و کلیک افت کردن ولی نرخ کلیک بالا رفته، معمولا یعنی سایت نمایش هایی رو از دست داده که کلیک کمی داشتن، یعنی کوئری های غیربرندی و جایگاه های پایین تر. چیزی که مونده بیشتر کوئری های برندی و رتبه های خوبه. رشد نرخ کلیک اینجا خبر خوب نیست، نشونه همون افته. اگه نمایش ثابته ولی کلیک کم می شه، ممکنه مشکل از عنوان و اسنیپت یا تغییر شکل نتایج باشه. فصلی بودن رو هم با همین ماه سال قبل مقایسه کن.</p>
+<h3>افت آروم و ماه به ماه</h3>
+<p>افت تدریجی هر ماه، همراه با محتوای جدیدی که رتبه نمی گیره و بعضا ایندکس نمی شه، معمولا هشدار جدیه که ارزیابی کیفیت کل سایت داره پایین میاد. افت پله ای بعد از آپدیت هسته معمولا آخر همین مسیره نه شروعش. اقدام رو همین الان شروع کن و تو گزارش صفحه های سرچ کنسول ببین صفحه های کرال شده ولی ایندکس نشده داره زیاد می شه یا نه.</p>
+<h3>مقاله جدید ایندکس می شه ولی هیچ نمایشی نمی گیره</h3>
+<p>ایندکس شدن با دیده شدن یکی نیست. وقتی صفحه های قدیمی سایت هنوز خوب کار می کنن ولی مقاله های جدید نمایش نمی گیرن، صفحه های قدیمی روی سابقه کلیک خودشون وایسادن و صفحه جدید چون سابقه ای نداره، به امتیاز پوشه و سایت تکیه می کنه. اگه این امتیاز تو یه آپدیت پایین اومده باشه، هر مقاله جدید با سقف پایین تری شروع می کنه.</p>
+<p>یه دلیل رایج دیگه هم هست. اگه گوگل برای اسم برند به اضافه کلمه کلیدی، به جای خود مقاله صفحه آرشیو یا برچسب رو نشون می ده، یعنی خودش مطمئن نیست صفحه اصلی این محتوا کدومه. سایدبار آخرین مطالب و آرشیوهایی که عنوان و خلاصه مقاله رو نشون می دن، همون محتوا رو روی چندین آدرس تکرار می کنن. با ابزار بازرسی آدرس سرچ کنسول ببین گوگل کنونیکال رو چی انتخاب کرده، خلاصه رو از آرشیوها بردار و صفحه های آرشیو کم ارزش رو از ایندکس خارج کن.</p>
+<p>برای تست، یه مقاله با بیشترین زحمتی که از دستت برمیاد بنویس و از داخل متن چند مقاله قدیمی پربازدید بهش لینک بده. اگه اینم نمایش نگرفت، مسئله سطح سایته و راه حلش هرس و تقویت محتوای کلیه.</p>
+</div>
+<div class="l-note"><p>اگه بعد از افت هنوز همون کارهای قبل رو با همون روال ادامه می دی، احتمالش زیاده که مشکل دقیقا تو همون روال باشه. کاری که سایت رو به این نقطه رسونده، معمولا همونی نیست که برش می گردونه. یه نگاه بیرونی و باتجربه کمک می کنه، چون تیمی که هر روز با سایت کار می کنه به یه سری چیزها عادت کرده و دیگه نمی بینه شون.</p></div>
+</section>
+<section class="l-chapter" data-short="تحلیل با Wayback Machine" id="ch15">
+<div class="l-ch-head"><div class="l-ch-num">فصل 15</div><h2>تحلیل با <bdi>Wayback Machine</bdi> و سرچ کنسول</h2></div>
+<div class="l-prose">
+<p>وقتی تو یه تحلیل پیچیده گیر می کنی، یعنی صفحه ای که بی دلیل واضح افت کرده یا ماه هاست تو یه جایگاه قفل شده، نسخه های قدیمی صفحه رو تو <bdi>Wayback Machine</bdi> ببین. منطقش از سیستم <bdi>NavBoost</bdi> میاد. وقتی سیزده ماه رفتار کاربر نگه داشته می شه، رتبه امروز صفحه به واکنش کاربرها به نسخه هایی هم ربط داره که ماه ها پیش روی همون آدرس بودن.</p>
+</div>
+<figure class="l-fig">
+<svg aria-label="تطبیق نسخه های آرشیو با نمودار نمایش" role="img" viewBox="0 0 680 260">
+<line class="l-ln" x1="40" x2="660" y1="60" y2="60"></line>
+<text class="l-t-sm" text-anchor="middle" x="350" y="24">نسخه های ثبت شده تو آرشیو</text>
+<g><circle class="l-fill-g" cx="110" cy="60" r="9"></circle><text class="l-t-sm" text-anchor="middle" x="110" y="44">نسخه 1</text></g>
+<g><circle class="l-fill-g" cx="260" cy="60" r="9"></circle><text class="l-t-sm" text-anchor="middle" x="260" y="44">نسخه 2</text></g>
+<g class="l-pulse"><circle class="l-fill-a" cx="400" cy="60" r="11"></circle></g><text class="l-t-sm" text-anchor="middle" x="400" y="44">قالب جدید</text>
+<g><circle class="l-fill-g" cx="560" cy="60" r="9"></circle><text class="l-t-sm" text-anchor="middle" x="560" y="44">نسخه 4</text></g>
+<line class="l-ln-a" stroke-dasharray="5 5" x1="400" x2="400" y1="72" y2="226"></line>
+<line class="l-ln" x1="40" x2="660" y1="226" y2="226"></line>
+<polyline class="l-ln-g" points="40,140 110,130 180,128 260,120 330,118 400,116"></polyline>
+<polyline class="l-ln-r" points="400,116 440,128 480,170 530,186 600,190 660,188"></polyline>
+<rect class="l-box-r" height="46" rx="10" width="180" x="470" y="96"></rect>
+<text class="l-t-b" text-anchor="middle" x="560" y="116">افت با تاخیر</text>
+<text class="l-t-sm" text-anchor="middle" x="560" y="134">بعد از تغییر قالب</text>
+<text class="l-t-sm" text-anchor="middle" x="350" y="250">نمایش صفحه تو سرچ کنسول با داده شونزده ماهه</text>
+</svg>
+<figcaption>تاریخ هر تغییری که تو آرشیو پیدا کردی رو روی نمودار نمایش و جایگاه همون صفحه بذار و ببین بعد از کدوم تغییر روند عوض شده.</figcaption>
+</figure>
+<div class="l-prose">
+<p>نسخه ها رو کنار هم بذار و ببین تایتل کی عوض شده، سرتیتر اصلی کی، جواب اصلی کی رفته پایین صفحه و کی یه قسمت حذف شده. فقط هم دنبال تغییر متن نباش. خیلی وقتا متن دست نخورده ولی تجربه کاربر عوض شده، یه پاپ آپ اضافه شده، تبلیغ ها بیشتر شدن یا قالب جدید جواب رو برده پایین تر از جایی که بدون اسکرول دیده می شه. کاربری که با صفحه شلوغ روبرو می شه زودتر برمی گرده به نتایج. تو اسناد لو رفته هم فیلد <code class="l-fld l-fld-leak" dir="ltr">clutterScore</code> هست که سایت های پر از المان مزاحم رو تو ارزیابی کیفیت سطح سایت پایین میاره.</p>
+<p><span class="l-tag l-tag-exp">تجربه</span>وقتی تاریخچه سایت هایی رو تو آرشیو می بینی که مدت طولانی رتبه یک یا دو رو نگه داشتن، تقریبا همیشه بهترین تجربه کاربری رو بین رقبا داشتن. نه لزوما بیشترین محتوا یا قوی ترین لینک ها، بلکه صفحه ای که کاربر سریع جوابش رو می گرفت. رتبه کوتاه مدت رو شاید بشه با چیزهای دیگه گرفت، ولی نگه داشتنش تو این بازه سیزده ماهه بدون تجربه کاربری خوب سخته.</p>
+<p>همین کار رو برای رقیبی که جلو زده هم بکن. خیلی وقتا می بینی دقیقا همون موقع چیزی اضافه کرده که نیت جدید کوئری رو جواب داده. برای کار سیستماتیک تر، لیست همه نسخه های یه آدرس رو از <bdi>CDX API</bdi> خود آرشیو بگیر و نسخه ها رو با ابزار مقایسه متن کنار هم بذار تا فقط تغییرات متن اصلی رو ببینی.</p>
+</div>
+<div class="l-note l-warn"><p>آرشیو همه نسخه ها رو نداره، فاصله ثبت ها نامنظمه و محتوایی که با جاوااسکریپت لود می شه گاهی درست ثبت نمی شه. واکنش سیستم رو هم مستقیم نمی بینی و از روی نمایش و جایگاه حدسش می زنی. این روش همبستگی رو نشون می ده نه علت قطعی، ولی تو بحث های پیچیده معمولا همون سرنخیه که دنبالشی.</p></div>
+</section>
+<section class="l-chapter" data-short="جستجوی هوش مصنوعی" id="ch16">
+<div class="l-ch-head"><div class="l-ch-num">فصل 16</div><h2>جستجوی هوش مصنوعی</h2></div>
+<div class="l-prose">
+<p><span class="l-tag l-tag-doc">سند</span>یه مقاله پژوهشی از آگاروال و سن در ژوئن 2026 با روشی متفاوت از بقیه آمارها اثر <bdi>AI Overviews</bdi> رو سنجید. یه اکستنشن <bdi>Chrome</bdi> ساختن و کاربرها رو تصادفی به دو گروه تقسیم کردن، یه گروه سرچ عادی با خلاصه هوش مصنوعی و یه گروه همون سرچ بدون اون. همین تصادفی بودن فرق همبستگی با علیته.</p>
+</div>
+<div class="l-aio">
+<div class="l-aio-c"><h4 aria-level="3">میانگین کلیک به سایت ها</h4>
+<div class="l-aio-bars"><div class="l-s" style="height:46%"><span>0.37</span></div><div class="l-h" style="height:78%"><span>0.62</span></div></div></div>
+<div class="l-aio-c"><h4 aria-level="3">احتمال جستجوی بدون کلیک</h4>
+<div class="l-aio-bars"><div class="l-s" style="height:91%"><span>0.73</span></div><div class="l-h" style="height:68%"><span>0.54</span></div></div></div>
+<div class="l-aio-c"><h4 aria-level="3">کلیک روی تبلیغات</h4>
+<div class="l-aio-bars"><div class="l-s" style="height:4%"><span>0.02</span></div><div class="l-h" style="height:4%"><span>0.02</span></div></div></div>
+</div>
+<div class="l-aio-leg"><span><i style="background:var(--accent)"></i>با خلاصه هوش مصنوعی</span><span><i style="background:var(--good)"></i>بدون اون</span></div>
+<div class="l-prose" style="margin-top:16px">
+<p>نتیجه: وقتی خلاصه هوش مصنوعی نمایش داده می شه کلیک خروجی ارگانیک حدود چهل درصد کم می شه و جستجوی بدون کلیک حدود سی و پنج درصد بیشتر. کلیک تبلیغات و تعداد کل جستجوها دست نخورده. کیفیت تعامل کاربری که کلیک کرده بین دو گروه فرقی نداشت، یعنی ترافیک باقی مونده بی کیفیت تر نشده فقط کمتر شده. کاربرها هم بهبود محسوسی تو کیفیت جستجو حس نکردن، که همون چیزی بود که قرار بود این قابلیت بهش برسه. تو حالت <bdi>AI Mode</bdi> افت حتی بیشتر بوده. این قابلیت تو ایران فقط برای کسایی دیده می شه که با وی پی ان سرچ می کنن.</p>
+</div>
+<figure class="l-fig">
+<div class="l-survey" data-survey="ai"><div class="l-survey-row"><div class="l-lbl">دسترسی خزنده و اسنیپت</div><div class="l-trk"><span class="l-b l-pos" style="width:36.67%;animation-delay:0ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">جور بودن سوال و جواب</div><div class="l-trk"><span class="l-b l-pos" style="width:35.83%;animation-delay:40ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">شناخته بودن برند در مدل</div><div class="l-trk"><span class="l-b l-pos" style="width:34.67%;animation-delay:80ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">واقعیت قابل استناد</div><div class="l-trk"><span class="l-b l-pos" style="width:34.50%;animation-delay:120ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">پوشش سوال های فرعی</div><div class="l-trk"><span class="l-b l-pos" style="width:31.83%;animation-delay:160ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">رتبه ارگانیک</div><div class="l-trk"><span class="l-b l-pos" style="width:31.50%;animation-delay:200ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">اطلاعات دست اول</div><div class="l-trk"><span class="l-b l-pos" style="width:30.83%;animation-delay:240ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">همخوانی با بقیه وب</div><div class="l-trk"><span class="l-b l-pos" style="width:30.17%;animation-delay:280ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">اعتبار ناشر</div><div class="l-trk"><span class="l-b l-pos" style="width:29.67%;animation-delay:320ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">ساختار قابل استخراج</div><div class="l-trk"><span class="l-b l-pos" style="width:28.17%;animation-delay:360ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">برجسته بودن جواب</div><div class="l-trk"><span class="l-b l-pos" style="width:27.50%;animation-delay:400ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">داده ساختاریافته</div><div class="l-trk"><span class="l-b l-pos" style="width:13.33%;animation-delay:440ms"></span></div></div><div class="l-survey-row"><div class="l-lbl">فایل مخصوص مدل های زبانی</div><div class="l-trk"><span class="l-b l-pos" style="width:0.83%;animation-delay:480ms"></span></div></div></div>
+<div class="l-survey-scale"><span></span><div><span>-3</span><span>0</span><span>+3</span></div></div>
+<figcaption>چیزهایی که به نظر متخصص ها به دیده شدن تو جواب های هوش مصنوعی گوگل کمک می کنن.</figcaption>
+</figure>
+<ul class="l-checks">
+<li><span>خزنده های هوش مصنوعی رو نبند و اسنیپت رو محدود نکن.</span></li>
+<li><span>هر صفحه دقیقا جواب یه سوال مشخص باشه و جواب اصلی بالا و واضح بیاد.</span></li>
+<li><span>برند و اسمت جای دیگه وب هم تکرار بشه تا مدل بشناستش.</span></li>
+<li><span>حرف قابل استناد بزن، عدد و واقعیت مشخص نه کلی گویی، و حرفت با بقیه منابع معتبر همخوان باشه.</span></li>
+<li><span>سوال های فرعی اطراف موضوع رو هم پوشش بده، چون هوش مصنوعی یه سوال رو به چند جستجوی فرعی می شکنه که بهش <bdi>Query Fan-out</bdi> می گن.</span></li>
+<li><span>رتبه ارگانیک رو ول نکن، پایه همینه. متن رو طوری بنویس که تیکه تیکه قابل برداشت باشه.</span></li>
+</ul>
+<div class="l-prose">
+<p>داده ساختاریافته کمک می کنه ولی جای هیچکدوم از اینها رو نمی گیره. فایل <bdi>llms.txt</bdi> هم که یه سال درباره ش حرف زده شده، فعلا عملا هیچ اثری نداره و گوگل گفته ازش استفاده نمی کنه.</p>
+<p>گوگل هفتم اکتبر 2026 ابزار <bdi>SynthID Detector</bdi> رو برای همه باز کرد. این ابزار واترمارک نامرئی تصویر و ویدیو و صوتی که با هوش مصنوعی گوگل یا شرکاش مثل <bdi>OpenAI</bdi> و <bdi>Nvidia</bdi> ساخته شده رو تشخیص می ده. ولی متن رو بررسی نمی کنه، پس ابزاری برای فهمیدن اینکه یه مقاله با هوش مصنوعی نوشته شده نیست و ربطی به ارزیابی محتوای سایت ها تو رتبه بندی نداره.</p>
+</div>
+</section>
+<section class="l-chapter" data-short="سئو برای محصول تازه" id="ch17">
+<div class="l-ch-head"><div class="l-ch-num">فصل 17</div><h2>سئو برای محصول تازه</h2></div>
+<div class="l-prose">
+<p><span class="l-tag l-tag-exp">تجربه</span>سئو رو کنار نمی ذاریم ولی برای کوتاه مدت نمی شه فقط رو سئو حساب کرد. وقتی کسی محصول رو نمی شناسه، حتی اگه رتبه یک هم بشی تعداد نصب یا خرید زیاد نمی شه، مخصوصا وقتی رقبای معروف و رایگان تو بازار هستن و کاربر معمولا می ره سراغ اسمی که می شناسه.</p>
+</div>
+<ul class="l-checks">
+<li><span>کوتاه مدت با تبلیغات و یه بودجه تستی قابل اندازه گیری، بلندمدت با سئو. روی کلمات اصلی گرون که رقبای بزرگ گرفتن فعلا تبلیغ نکن. اگه محصول تصویریه، ویدیوی دمو خیلی کمک می کنه.</span></li>
+<li><span>قبل از هر دو، مشکلات فنی مثل نقشه سایت و تنظیمات زبان صفحه ها رو درست کن، وگرنه گوگل بعضی صفحه ها رو اصلا پیدا نمی کنه.</span></li>
+<li><span>کشور هدف رو با دیتا انتخاب کن نه حدس. اول اینکه از کجا می شه پرداخت گرفت، بعد حجم جستجو، رقابت و جور بودن قیمت با قدرت خرید. با یکی دو کشور شروع کن و نتیجه هرکدوم رو جدا بسنج.</span></li>
+<li><span>به جای کلمات کلی برو سراغ عبارت های چندکلمه ای کم رقابت که واقعا کانورژن دارن، مثل مقایسه ابزارها، جایگزین ابزارهای معروف و کاربردهای مشخص.</span></li>
+<li><span>کنار تعداد ورودی، تعداد ثبت نام یا نصب رو هم هدف بذار، چون ورودی که نصب نکنه به درد کسب و کار نمی خوره.</span></li>
+</ul>
+<div class="l-prose">
+<p>همه اینها به این هم بستگی داره که کار رو برای کاربر چقدر ساده کرده باشی. وقتی کاربر با چند کلیک شروع کنه و اولین نتیجه رو سریع ببینه، می مونه و حتی محصول دست به دست می چرخه. این همون رفتاریه که تو فصل <bdi>NavBoost</bdi> دیدیم، فقط این بار داخل محصول.</p>
+</div>
+</section>
+<section class="l-chapter" data-short="واژه نامه" id="gloss">
+<div class="l-ch-head"><div class="l-ch-num">GLOSSARY</div><h2>واژه نامه</h2></div>
+<dl class="l-gloss" id="glossList"><div><dt>Search Intent</dt><dd>نیت جستجو، یعنی کاربر واقعا دنبال چیه</dd></div><div><dt>Topical Authority</dt><dd>اعتبار و عمق سایت تو یه حوزه</dd></div><div><dt>Passage</dt><dd>یه تیکه یا پاراگراف از صفحه که می تونه جدا انتخاب بشه</dd></div><div><dt>Information Gain</dt><dd>حرف تازه ای که صفحه نسبت به بقیه نتایج اضافه می کنه</dd></div><div><dt>Content Effort</dt><dd>شواهد زحمت و کار مفید روی خود صفحه</dd></div><div><dt>Quality Rater Guidelines</dt><dd>راهنمای ارزیاب های انسانی کیفیت گوگل</dd></div><div><dt>Scaled Content</dt><dd>تولید انبوه و بدون نظارت محتوای کم ارزش</dd></div><div><dt>PageRank</dt><dd>الگوریتم اولیه گوگل برای سنجش ارزش لینک ها</dd></div><div><dt>Reasonable Surfer</dt><dd>پتنتی که به هر لینک بر اساس احتمال کلیک وزن می ده</dd></div><div><dt>Anchor Text</dt><dd>متن قابل کلیک لینک</dd></div><div><dt>Domain Authority</dt><dd>متریک ابزار <bdi>Moz</bdi> برای اعتبار دامنه، نه فاکتور گوگل</dd></div><div><dt>Nofollow</dt><dd>لینکی که اعتبار منتقل نمی کنه</dd></div><div><dt>SpamBrain</dt><dd>سیستم هوش مصنوعی گوگل برای تشخیص اسپم</dd></div><div><dt>Penguin</dt><dd>الگوریتم قدیمی گوگل برای لینک اسپم</dd></div><div><dt>PBN</dt><dd>شبکه سایت های ساخته شده برای لینک دادن</dd></div><div><dt>NSR</dt><dd>امتیاز کیفیت سطح سایت گوگل، مخفف <bdi>New Site Rank</bdi></dd></div><div><dt>Sitechunk</dt><dd>تیکه ای از سایت مثل پوشه یا ساب دامین که جدا ارزیابی می شه</dd></div><div><dt>Q*</dt><dd>سیستم کیفیت مستقل از کوئری گوگل</dd></div><div><dt class="l-fld l-fld-leak" dir="ltr">siteAuthority</dt><dd>فیلد اعتبار سایت در اسناد لو رفته</dd></div><div><dt class="l-fld l-fld-leak" dir="ltr">siteFocusScore</dt><dd>فیلد تمرکز موضوعی سایت</dd></div><div><dt class="l-fld l-fld-leak" dir="ltr">siteRadius</dt><dd>فیلد فاصله هر صفحه از موضوع اصلی سایت</dd></div><div><dt class="l-fld l-fld-leak" dir="ltr">predictedDefaultNsr</dt><dd>امتیاز پیش فرضی که صفحه تازه از مسیر بالاترش می گیره</dd></div><div><dt class="l-fld l-fld-leak" dir="ltr">CompressedQualitySignals</dt><dd>مجموعه سیگنال های فشرده کیفیت برای امتیازدهی اولیه</dd></div><div><dt>Mustang</dt><dd>سیستم امتیازدهی و رتبه بندی اولیه گوگل</dd></div><div><dt>TeraGoogle</dt><dd>لایه ایندکس و ذخیره سازی گوگل</dd></div><div><dt class="l-fld l-fld-leak" dir="ltr">clutterScore</dt><dd>فیلد شلوغی و المان های مزاحم صفحه</dd></div><div><dt>NavBoost</dt><dd>سیستمی که رفتار کاربر رو سیزده ماه نگه می داره</dd></div><div><dt>DOJ</dt><dd>وزارت دادگستری آمریکا، طرف پرونده ضدانحصار</dd></div><div><dt class="l-fld l-fld-leak" dir="ltr">badClicks</dt><dd>کلیکی که کاربر بعدش سریع به نتایج برگشته</dd></div><div><dt class="l-fld l-fld-leak" dir="ltr">goodClicks</dt><dd>کلیکی که کاربر مدتی تو صفحه مونده</dd></div><div><dt class="l-fld l-fld-leak" dir="ltr">lastLongestClicks</dt><dd>آخرین کلیکی که جستجو باهاش تموم شده</dd></div><div><dt>CTR</dt><dd>نرخ کلیک</dd></div><div><dt>QDF</dt><dd>اینکه یه کوئری محتوای تازه می خواد یا نه</dd></div><div><dt>FreshnessTwiddler</dt><dd>ماژولی که موقع چیدن نتایج به تازگی امتیاز می ده</dd></div><div><dt class="l-fld l-fld-leak" dir="ltr">lastSignificantUpdate</dt><dd>تاریخ آخرین تغییر معنادار صفحه</dd></div><div><dt class="l-fld l-fld-leak" dir="ltr">semanticDate</dt><dd>تاریخی که از خود محتوای صفحه حساب می شه</dd></div><div><dt>Goldmine</dt><dd>سیستمی که عنوان نتایج رو انتخاب می کنه</dd></div><div><dt>RankLab</dt><dd>محیط شبیه سازی برای آموزش و تست مدل های رتبه بندی</dd></div><div><dt>DAFT</dt><dd>امتیاز حاشیه ای بودن موضوع صفحه</dd></div><div><dt>YMYL</dt><dd>موضوعات حساس پول و سلامت</dd></div><div><dt>E-E-A-T</dt><dd>تجربه، تخصص، اعتبار و اعتماد</dd></div><div><dt>WebFormer</dt><dd>مدل استخراج اطلاعات ساختاریافته از صفحه</dd></div><div><dt>DOM</dt><dd>درخت عناصر اچ تی ام ال صفحه</dd></div><div><dt>Schema</dt><dd>نشانه گذاری داده ساختاریافته</dd></div><div><dt>Canonical</dt><dd>نسخه اصلی یه صفحه</dd></div><div><dt>Hreflang</dt><dd>تگ زبان و منطقه برای سایت چندزبانه</dd></div><div><dt>Percent-encoding</dt><dd>تبدیل حروف غیرلاتین آدرس به رشته درصد و عدد</dd></div><div><dt>AI Overviews</dt><dd>خلاصه هوش مصنوعی بالای نتایج گوگل</dd></div><div><dt>AI Mode</dt><dd>حالت گفتگویی جستجوی گوگل</dd></div><div><dt>Query Fan-out</dt><dd>شکستن یه سوال به چند جستجوی فرعی توسط هوش مصنوعی</dd></div><div><dt>llms.txt</dt><dd>فایل پیشنهادی برای مدل های زبانی که گوگل ازش استفاده نمی کنه</dd></div><div><dt>SynthID</dt><dd>واترمارک نامرئی محتوای هوش مصنوعی گوگل</dd></div><div><dt>Wayback Machine</dt><dd>آرشیو تاریخی صفحه های وب</dd></div><div><dt>CDX API</dt><dd>رابط گرفتن لیست همه نسخه های آرشیو شده یه آدرس</dd></div></dl>
+<div class="l-note" style="margin-top:22px"><p>اسناد لو رفته ساختار داده رو نشون می دن نه وزن ها. بخشی از این مطالب از نظرسنجی متخصص ها و برداشت از اسناده و هر جا اینطور بوده با برچسب مشخص شده.</p></div>
+</section>
+</div>{% endraw %}

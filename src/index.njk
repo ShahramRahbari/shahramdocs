@@ -1,0 +1,147 @@
+---
+layout: layouts/base.njk
+permalink: index.html
+title: "تحلیل های مستند سئو | شهرام رهبری"
+description: "تحلیل الگوریتم های گوگل بر پایه پتنت ها، اسناد دادگاه و مستندات رسمی. بدون کلیشه و بدون حدس."
+h1: "تحلیل مستند الگوریتم های گوگل"
+ogImage: "/assets/og/home.png"
+eleventyComputed:
+  schema:
+    "@context": "https://schema.org"
+    "@type": "WebSite"
+    name: "{{ site.name }}"
+    url: "{{ site.url }}/"
+    inLanguage: "fa-IR"
+    publisher: { "@type": "Person", "@id": "{{ site.url }}/about#person", name: "{{ site.author.name }}" }
+---
+{%- from "partials/icons.njk" import icon, socials -%}
+{%- set all = collections.articles -%}
+<main id="main">
+  <!-- hero -->
+  <section class="relative isolate overflow-hidden">
+    <div class="hero-deco" aria-hidden="true"></div>
+    <div class="container-x relative grid items-center gap-10 pb-12 pt-10 md:pb-16 md:pt-16 lg:grid-cols-[1.1fr_.9fr] lg:gap-14">
+      <div>
+        <span class="chip tone-amber"><span class="live-dot"></span>پرونده های سئو بر پایه سند</span>
+        <h1 class="mt-5 text-[clamp(2.15rem,6.2vw,4.1rem)] font-black leading-[1.3]">تحلیل <span class="hl">مستند</span> الگوریتم های گوگل</h1>
+        <p class="mt-5 max-w-2xl text-[1.06rem] leading-9 text-ink-2 md:text-lg md:leading-9">هر چیزی که اینجا می خونی از سند اومده: پتنت های گوگل، اسناد پرونده ضدانحصار، مستندات رسمی و اسناد لو رفته. هر جا برداشت خودم یا حرف بقیه اومده، جدا برچسب خورده تا بدونی به کدوم می شه تکیه کرد.</p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a class="btn btn-primary" href="#articles">شروع خوندن مقاله ها {{ icon("arrow", "arrow") }}</a>
+          <a class="btn btn-ghost" href="/about">{{ icon("users") }}درباره من</a>
+        </div>
+        <div class="mt-8 flex items-center gap-3">
+          <img class="avatar size-12" src="{{ site.author.thumb }}" alt="{{ site.author.name }}" width="48" height="48">
+          <div class="leading-7">
+            <b class="block">{{ site.author.name }}</b>
+            <span class="text-[.9rem] text-ink-3">مشاور سئو و تحلیلگر الگوریتم های گوگل</span>
+          </div>
+        </div>
+      </div>
+      <div class="doc-stack hidden md:block" aria-hidden="true">
+        <div class="doc-card c1"><span class="ev ev-pat">پتنت</span><span class="sk w-11/12"></span><span class="sk w-8/12"></span><div class="id">US8244722B1</div><span class="scan"></span></div>
+        <div class="doc-card c2"><span class="ev ev-court">سند دادگاه</span><span class="sk w-10/12"></span><span class="sk w-7/12"></span><div class="id">PXR0356</div></div>
+        <div class="doc-card c3"><span class="ev ev-doc">مستند گوگل</span><span class="sk w-9/12"></span><span class="sk w-11/12"></span><div class="id">developers.google.com</div></div>
+        <div class="doc-card c4"><span class="ev ev-leak">لیک</span><span class="sk w-8/12"></span><span class="sk w-10/12"></span><div class="id">Content Warehouse API</div></div>
+      </div>
+    </div>
+    <div class="container-x relative pb-4">
+      <ul class="stats-band" aria-label="سابقه کاری">
+        {%- for s in site.stats %}
+        <li class="stat tone-{{ s.tone }} rv delay-{{ loop.index0 % 4 }}">
+          <span class="stat-ic">{{ icon(s.icon) }}</span>
+          <span class="stat-tx"><b><span data-count="{{ s.value }}">{{ s.value }}</span><i>+</i></b><span>{{ s.label }}</span></span>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <!-- article explorer -->
+  <section id="articles" class="container-x scroll-mt-20 pt-14 md:pt-20" aria-labelledby="h-articles">
+    <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div>
+        <span class="kicker">کتابخونه تحلیل ها</span>
+        <h2 id="h-articles" class="sec-title mt-2">مقاله ها بر اساس موضوع</h2>
+      </div>
+      <p class="max-w-md text-[.95rem] leading-8 text-ink-3">{{ all.length }} تحلیل سندمحور. موضوع رو انتخاب کن تا فقط همون ها رو ببینی.</p>
+    </div>
+    <div class="topics mt-7" role="group" aria-label="فیلتر مقاله ها بر اساس موضوع">
+      <button class="topic-tile" type="button" data-filter="all" data-label="همه موضوع ها" aria-pressed="true" aria-controls="cardsGrid">
+        <span class="tt-ic">{{ icon("layers") }}<span class="tt-ok" aria-hidden="true">{{ icon("check") }}</span></span>
+        <span class="tt-tx"><b>همه موضوع ها</b><small>{{ all.length }} مقاله</small></span>
+      </button>
+      {%- for t in site.topics %}
+      {%- set list = all | byTopic(t.id) %}
+      {%- if list.length %}
+      <button class="topic-tile tone-{{ t.tone }}" type="button" id="{{ t.id }}" data-filter="{{ t.id }}" data-label="{{ t.label }}" aria-pressed="false" aria-controls="cardsGrid">
+        <span class="tt-ic">{{ icon(t.icon) }}<span class="tt-ok" aria-hidden="true">{{ icon("check") }}</span></span>
+        <span class="tt-tx"><b>{{ t.label }}</b><small>{{ list.length }} مقاله</small></span>
+      </button>
+      {%- endif %}
+      {%- endfor %}
+    </div>
+    <p class="sr-only" aria-live="polite" data-filter-status></p>
+    <div class="cards-grid mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" id="cardsGrid" data-cards>
+      {%- for a in all %}
+      {%- set tp = site.topics | find('id', a.data.topic) %}
+      {%- set u = a.url | replace('.html','') %}
+      {%- set fc = a.content | figCount %}
+      <article class="post-card tone-{{ tp.tone }} rv{% if loop.first %} is-feature sm:col-span-2 lg:row-span-2{% endif %}" data-topic="{{ a.data.topic }}">
+        <div class="pc-top">
+          <span class="ic">{{ icon(tp.icon) }}</span>
+          <span class="pc-cat"><b>{{ tp.label }}</b><span>{{ a.data.dateFa }}</span></span>
+          <span class="pc-no">{% if loop.first %}<span class="pc-new">جدیدترین</span>{% endif %}پرونده {{ all.length - loop.index0 }}</span>
+        </div>
+        <h3><a href="{{ u }}">{{ a.data.h1 }}</a></h3>
+        <p>{{ a.data.description }}</p>
+        {%- if loop.first and a.data.toc %}
+        <ol class="pc-toc" aria-label="چند فصل از این مقاله">
+          {%- for ch in a.data.toc | head(6) %}
+          <li><a href="{{ u }}#{{ ch.id }}"><span>{{ loop.index }}</span>{{ ch.label }}</a></li>
+          {%- endfor %}
+        </ol>
+        {%- endif %}
+        <div class="pc-foot">
+          <ul class="pc-meta" aria-label="مشخصات مقاله">
+            <li>{{ icon("clock") }}<b>{{ a.content | readingTime }}</b><span>دقیقه</span></li>
+            {%- if fc %}<li>{{ icon("chart") }}<b>{{ fc }}</b><span>نمودار</span></li>{% endif %}
+            {%- if a.data.toc %}<li>{{ icon("list") }}<b>{{ a.data.toc.length }}</b><span>فصل</span></li>{% endif %}
+          </ul>
+          <span class="go" aria-hidden="true">{{ icon("arrow") }}</span>
+        </div>
+      </article>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <!-- evidence legend -->
+  <section class="container-x pt-16 md:pt-24" aria-labelledby="h-legend">
+    <div class="grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-12">
+      <div>
+        <span class="kicker">راهنمای خوندن</span>
+        <h2 id="h-legend" class="sec-title mt-2">برچسب ها رو چطور بخونی</h2>
+        <p class="mt-4 text-[1rem] leading-9 text-ink-2">شش برچسب اول نوع سند رو نشون می دن. برداشت یعنی نتیجه ای که خودم از کنار هم گذاشتن سندها گرفتم، و تجربه میدانی یعنی چیزی که تو پروژه ها دیدم و سند مستقیم نداره.</p>
+      </div>
+      <ul class="grid gap-2.5 sm:grid-cols-2">
+        {%- for e in site.evidence %}
+        <li class="rv flex items-start gap-3 rounded-2xl border border-line bg-surface p-3.5">
+          <span class="ev ev-{{ e.id }} mt-0.5">{{ e.label }}</span>
+          <span class="text-[.88rem] leading-7 text-ink-2">{{ e.note }}</span>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <!-- telegram -->
+  <section class="container-x pt-16 md:pt-24">
+    <div class="cta-band rv grid items-center gap-6 md:grid-cols-[1fr_auto]">
+      <div>
+        <span class="kicker accent">کانال تلگرام</span>
+        <h2 class="mt-2 text-[clamp(1.4rem,3vw,1.9rem)] font-black leading-[1.5]">تحلیل بعدی اول تو تلگرام میاد</h2>
+        <p class="mt-2 max-w-xl leading-8">هر سند و سیستم تازه گوگل رو تو کانال تلگرام با همین روش سندمحور تحلیل می کنم.</p>
+      </div>
+      <a class="btn btn-tg" href="{{ site.social.telegram }}" target="_blank" rel="noopener">{{ icon("tg") }}عضویت در کانال تلگرام</a>
+    </div>
+  </section>
+</main>
