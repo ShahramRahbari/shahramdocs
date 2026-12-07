@@ -19,7 +19,7 @@ export default {
     { value: "3500", label: "دانشجو در 4 دوره", icon: "grad", tone: "indigo" },
   ],
   social: {
-    telegram: "https://t.me/ShahramRahbari",
+    telegram: "tg://resolve?domain=ShahramRahbari",
     linkedin: "https://www.linkedin.com/in/shahramrahbari",
     site: "https://shahramseo.com",
   },
