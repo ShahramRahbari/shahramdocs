@@ -1,0 +1,488 @@
+---
+slug: google-quality-rater-guidelines
+title: "راهنمای ارزیاب های کیفیت گوگل - تطبیق با اسناد لو رفته"
+description: "هر مثال راهنمای ارزیاب های کیفیت گوگل کنار فیلدهای لو رفته و شهادت دادگاه: تاریخ جعلی، تولید انبوه، هویت جعلی و جواب بی فایده"
+h1: "راهنمای ارزیاب های کیفیت گوگل - تطبیق با اسناد لو رفته"
+crumb: "راهنمای ارزیاب های کیفیت گوگل"
+lead: "گوگل 10 دسامبر 2026 نسخه تازه راهنمای ارزیاب های کیفیت رو منتشر کرد، یه PDF با 189 صفحه. خیلی ها خلاصه ش رو می خونن و رد می شن. اینجا هر مثال مهم این سند رو کنار فیلدهای اسناد لو رفته، شهادت های دادگاه ضدانحصار و مستندات رسمی گذاشتم تا معلوم بشه گوگل دقیقا داره به سیستم هاش چی یاد می ده. هر جا حرف از سند اومده با برچسب جدا شده از برداشت."
+topic: quality
+date: 2026-12-11
+ogImage: /assets/og/google-quality-rater-guidelines.png
+toc:
+  - { id: "tldr", label: "اگه وقت ندارید" }
+  - { id: "ch1", label: "این سند چیه" }
+  - { id: "ch2", label: "تاریخ جعلی" }
+  - { id: "ch3", label: "تولید انبوه" }
+  - { id: "ch4", label: "پراکندگی کیفیت" }
+  - { id: "ch5", label: "انحراف از موضوع" }
+  - { id: "ch6", label: "هوش مصنوعی بی ویرایش" }
+  - { id: "ch7", label: "هویت و فریب" }
+  - { id: "ch8", label: "اعتبار بیرونی" }
+  - { id: "ch9", label: "اعتبار قرضی" }
+  - { id: "ch10", label: "ادعای اغراق آمیز" }
+  - { id: "ch11", label: "المان مزاحم" }
+  - { id: "ch12", label: "انجمن ها" }
+  - { id: "ch13", label: "نیاز کاربر و هزینه جواب" }
+  - { id: "ch14", label: "تقویم آپدیت ها" }
+  - { id: "ch15", label: "چک لیست" }
+  - { id: "gloss", label: "واژه نامه" }
+sources:
+  - type: doc
+    title: "General Guidelines · Search Quality Rater Guidelines (Dec 10, 2026)"
+    desc: "راهنمای ارزیاب های کیفیت گوگل، نسخه 189 صفحه ای"
+    url: "https://guidelines.raterhub.com/searchqualityevaluatorguidelines.pdf"
+  - type: doc
+    title: "Spam policies for Google web search"
+    desc: "سیاست های اسپم گوگل، تعریف تولید انبوه، دامنه منقضی و سوءاستفاده از اعتبار سایت"
+    url: "https://developers.google.com/search/docs/essentials/spam-policies"
+  - type: doc
+    title: "Using generative AI content"
+    desc: "مستند گوگل درباره محتوای ساخته شده با هوش مصنوعی و بررسی دستی متادیتا"
+    url: "https://developers.google.com/search/docs/fundamentals/using-gen-ai-content"
+  - type: doc
+    title: "Creating helpful, reliable, people-first content"
+    desc: "مستند محتوای مفید، تاریخ صفحه و نویسنده ساختگی"
+    url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+  - type: doc
+    title: "Google Search Status Dashboard · Ranking updates"
+    desc: "تاریخ آپدیت های اسپم و هسته 2026"
+    url: "https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history"
+  - type: leak
+    title: "Google Content Warehouse API (2024 leak) · v0.4.0"
+    desc: "فیلدهای PerDocData، CompressedQualitySignals، QualityNsrNsrData و Firefly"
+    url: "https://hexdocs.pm/google_api_content_warehouse/0.4.0/"
+  - type: court
+    title: "PXR0356 · Call with Google Engineer HJ Kim (Feb 18, 2025)"
+    desc: "یادداشت تماس وزارت دادگستری آمریکا با HJ Kim درباره Q*"
+    url: "https://www.justice.gov/atr/media/1398871/dl"
+---
+{% raw %}<div class="lg">
+<section class="l-chapter" data-short="اگه وقت ندارید" id="tldr">
+  <div class="l-ch-head"><div class="l-ch-num">خلاصه</div><h2>اگه وقت ندارید همین رو بخونید</h2></div>
+  <ul class="l-checks">
+    <li><span>تاریخ جعلی تو این نسخه صریحا نمره <bdi>Low</bdi> یا <bdi>Lowest</bdi> داره. گوگل تو اسناد لو رفته تاریخ محتوا رو جدا از تاریخی که تو صفحه نوشتی حساب می کنه، پس عوض کردن تاریخ بدون تغییر واقعی دیده می شه.</span></li>
+    <li><span>تولید انبوه با هر ابزاری اسپمه، حتی با ترجمه. گوگل تعداد صفحه ها و مقاله های هر سایت رو تو برش های 30 روزه نگه می داره و یه پیش بینی جدا هم برای محتوای ترجمه شده داره.</span></li>
+    <li><span>ارزیاب ها یاد گرفتن قبل از قضاوت چند صفحه از سایت رو ببینن. تو اسناد لو رفته هم فیلدی هست که پراکندگی نمره کیفیت صفحه های یه سایت رو می سنجه.</span></li>
+    <li><span>سایتی که از موضوع اصلیش دور می شه، تو سند مثال <bdi>Lowest</bdi> داره و تو لیک دو فیلد برای تمرکز موضوعی و فاصله هر صفحه از مرکز سایت.</span></li>
+    <li><span>نویسنده ساختگی و فروشگاه فیزیکی جعلی فریبه. تو لیک فیلدی برای قدرت حضور فیزیکی کسب و کار و یه امتیاز اسکم هست که تو <bdi>Q*</bdi> استفاده می شه.</span></li>
+    <li><span>تبلیغ و المان مزاحم فقط تجربه بد نیست. تو لیک یه سیگنال سطح سایت هست که تو <bdi>Q*</bdi> سایت های پر از المان مزاحم رو پایین میاره.</span></li>
+    <li><span>جواب روانی که به خود سوال جواب نده، حتی اگه از منبع معتبر باشه، کاملا بی فایده حساب می شه.</span></li>
+    <li><span>جوابی که لای متن گم شده یا با تردید گفته شده، نصف جوابه. اسمش رو گذاشتم هزینه جواب.</span></li>
+  </ul>
+</section>
+
+<figure class="l-fig" aria-label="آینه ارزیاب: مفهوم های سند و فیلدهای لیک">
+  <svg role="img" viewBox="0 0 720 330">
+    <text class="l-t-b" text-anchor="middle" x="590" y="26">راهنمای ارزیاب ها</text>
+    <text class="l-t-b" text-anchor="middle" x="130" y="26">اسناد لو رفته</text>
+    <g><rect class="l-box" height="44" rx="10" width="220" x="480" y="44"></rect><text text-anchor="middle" x="590" y="71">تاریخ جعلی</text></g>
+    <g><rect class="l-box" height="44" rx="10" width="220" x="480" y="100"></rect><text text-anchor="middle" x="590" y="127">محتوای انبوه</text></g>
+    <g><rect class="l-box" height="44" rx="10" width="220" x="480" y="156"></rect><text text-anchor="middle" x="590" y="183">انحراف از موضوع</text></g>
+    <g><rect class="l-box" height="44" rx="10" width="220" x="480" y="212"></rect><text text-anchor="middle" x="590" y="239">المان مزاحم</text></g>
+    <g><rect class="l-box" height="44" rx="10" width="220" x="480" y="268"></rect><text text-anchor="middle" x="590" y="295">بحث انجمنی با تجربه</text></g>
+    <g><rect class="l-box-g" height="44" rx="10" width="220" x="20" y="44"></rect><text class="l-t-en lt" text-anchor="middle" x="130" y="71">semanticDate</text></g>
+    <g><rect class="l-box-g" height="44" rx="10" width="220" x="20" y="100"></rect><text class="l-t-en lt" text-anchor="middle" x="130" y="127">numOfUrlsByPeriods</text></g>
+    <g><rect class="l-box-g" height="44" rx="10" width="220" x="20" y="156"></rect><text class="l-t-en lt" text-anchor="middle" x="130" y="183">siteRadius</text></g>
+    <g><rect class="l-box-g" height="44" rx="10" width="220" x="20" y="212"></rect><text class="l-t-en lt" text-anchor="middle" x="130" y="239">clutterScore</text></g>
+    <g><rect class="l-box-g" height="44" rx="10" width="220" x="20" y="268"></rect><text class="l-t-en lt" text-anchor="middle" x="130" y="295">ugcDiscussionEffortScore</text></g>
+    <path class="l-ln-a l-flow" d="M480 66 H240 M480 122 H240 M480 178 H240 M480 234 H240 M480 290 H240"></path>
+    <rect class="l-box-a l-pulse" height="34" rx="17" width="150" x="285" y="150"></rect>
+    <text class="l-t-sm" text-anchor="middle" x="360" y="172">آینه ارزیاب</text>
+  </svg>
+  <figcaption>آینه ارزیاب اسمیه که من گذاشتم: تقریبا هر مفهومی که سند به ارزیاب ها یاد می ده، تو اسناد لو رفته یه فیلد داده هم داره. وجود فیلد یعنی این داده ذخیره می شه، نه اینکه وزنش رو می دونیم.</figcaption>
+</figure>
+
+<section class="l-chapter" data-short="این سند چیه" id="ch1">
+  <div class="l-ch-head"><div class="l-ch-num">فصل 01</div><h2>این سند چیه و چه ربطی به رتبه داره</h2></div>
+  <div class="l-prose">
+    <p>راهنمای ارزیاب های کیفیت دستورالعملیه که گوگل به ارزیاب های انسانی می ده تا نتایج جستجو رو نمره بدن. دو نوع نمره تو این سند هست. یکی کیفیت صفحه که بهش <bdi>Page Quality</bdi> یا به اختصار PQ می گن، یکی اینکه نتیجه چقدر نیاز کاربر رو برآورده کرده که اسمش <bdi>Needs Met</bdi> هست.</p>
+    <p><span class="l-tag l-tag-doc">سند</span>خود گوگل تو بخش 0.1 همین سند (صفحه 6) صریح نوشته هیچ نمره ای به تنهایی نمی تونه مستقیم روی جایگاه یه صفحه یا سایت اثر بذاره، چون آدم ها نمی تونن تک تک صفحه های وب رو نمره بدن. ولی تو جمله بعدی گفته نمره ها برای بهتر کردن موتور جستجو هم استفاده می شن، با فراهم کردن مثال هایی از نتایج مفید و غیرمفید.</p>
+    <h3>اسم ارزیاب ها تو خود اسناد لو رفته</h3>
+    <p><span class="l-tag l-tag-doc">سند</span>جالب ترین شاهد این ارتباط تو خود لیکه. فیلد <code class="l-fld" dir="ltr">siteQualityStddev</code> تو توضیحش نوشته تخمینیه از پراکندگی «PQ rating» صفحه های یه سایت. یعنی همون اصطلاح نمره کیفیت صفحه که تو راهنمای ارزیاب ها استفاده می شه، تو سیستم های داخلی هم هست. فیلد <code class="l-fld" dir="ltr">pqData</code> هم توضیحش اینه که سیگنال های PQ سطح صفحه رو نگه می داره.</p>
+    <p><span class="l-tag l-tag-doc">سند</span>یه فیلد دیگه به اسم <code class="l-fld" dir="ltr">encodedPseudoraterPxlqScore</code> هست که توضیحش از امتیاز «XLQ pseudorater» حرف می زنه. <span class="l-tag l-tag-inf">برداشت</span>کلمه <bdi>pseudorater</bdi> یعنی ارزیاب شبه انسانی، که به احتمال زیاد مدلیه که یاد گرفته مثل ارزیاب ها نمره بده. اگه این برداشت درست باشه، مثال های این سند همون چیزی هستن که این مدل ها ازش یاد می گیرن.</p>
+    <p>پس این سند رو نباید مثل یه راهنمای اخلاقی خوند. هر مثالی که توشه، نشون می ده سیستم ها قراره چی رو خوب و چی رو بد تشخیص بدن.</p>
+  </div>
+  <div class="l-pair">
+    <div class="l-hi"><b>چیزی که سند ثابت می کنه</b>اصطلاح نمره کیفیت صفحه هم تو راهنمای ارزیاب ها هست، هم تو فیلدهای داخلی گوگل. یه فیلد هم اسم ارزیاب شبه انسانی رو داره.</div>
+    <div class="l-lo"><b>چیزی که ثابت نمی کنه</b>اینکه نمره هر ارزیاب مستقیم وارد کدوم مدل می شه، با چه وزنی، و اینکه همه این فیلدها امروز هم استفاده می شن یا نه.</div>
+  </div>
+</section>
+
+<section class="l-chapter" data-short="تاریخ جعلی" id="ch2">
+  <div class="l-ch-head"><div class="l-ch-num">فصل 02</div><h2>تاریخ جعلی و محتوای قدیمی</h2></div>
+  <div class="l-prose">
+    <p><span class="l-tag l-tag-doc">سند</span>بخش 9.4 این نسخه (صفحه 91) از یه سوال ساده شروع می کنه: هدف این صفحه چیه؟ بعضی صفحه ها برای انجام کارشون باید به روز بمونن، مثل صفحه اصلی سایت خبری، صفحه تماس یه کسب و کار، راهنمای پزشکی یا مقاله ویکی پدیا. بعضی دیگه بعد از انتشار دیگه تغییری لازم ندارن، مثل خبر یه روز مشخص، مقاله مجله یا مقاله علمی.</p>
+    <p>جمله ای که کمتر کسی بهش اشاره کرده اینه: آپدیت کردن صفحه خودش صفحه رو باکیفیت نمی کنه، و صفحه ای هم که هیچ وقت آپدیت نشده خودبخود بی کیفیت نیست. صفحه قدیمی هم می تونه <bdi>High</bdi> یا <bdi>Highest</bdi> بگیره، به شرطی که معلوم باشه قدیمیه و از اول باکیفیت بوده، مثل آرشیو المپیک های قبلی یا حراج های بسته شده.</p>
+    <p>ولی سه مورد صریحا <bdi>Low</bdi> یا <bdi>Lowest</bdi> هستن: صفحه ای که از اول بی کیفیت بوده، اطلاعات قدیمی که می تونه آسیب بزنه مثل توصیه پزشکی منسوخ که به عنوان نظر فعلی ارائه شده، و صفحه ای که با تاریخ جعلی خواننده رو فریب می ده تا فکر کنه محتوای قدیمی جدیده.</p>
+  </div>
+  <figure class="l-fig" aria-label="شکاف تاریخ">
+    <svg role="img" viewBox="0 0 700 250">
+      <rect class="l-box" height="56" rx="12" width="190" x="490" y="20"></rect>
+      <text class="l-t-en lt" text-anchor="middle" x="585" y="44">bylineDate</text>
+      <text class="l-t-sm" text-anchor="middle" x="585" y="64">تاریخی که تو نوشتی</text>
+      <rect class="l-box-g" height="56" rx="12" width="190" x="490" y="96"></rect>
+      <text class="l-t-en lt" text-anchor="middle" x="585" y="120">semanticDate</text>
+      <text class="l-t-sm" text-anchor="middle" x="585" y="140">تاریخ برآوردی از خود محتوا</text>
+      <rect class="l-box-g" height="56" rx="12" width="190" x="490" y="172"></rect>
+      <text class="l-t-en lt" text-anchor="middle" x="585" y="196">lastSignificantUpdate</text>
+      <text class="l-t-sm" text-anchor="middle" x="585" y="216">آخرین تغییر معنادار</text>
+      <path class="l-ln-r l-flow" d="M490 48 C430 48,420 120,380 120"></path>
+      <path class="l-ln-g l-flow" d="M490 124 H380 M490 200 C430 200,420 130,380 130"></path>
+      <rect class="l-box-r l-pulse" height="80" rx="14" width="170" x="210" y="85"></rect>
+      <text class="l-t-b" text-anchor="middle" x="295" y="118">شکاف تاریخ</text>
+      <text class="l-t-sm" text-anchor="middle" x="295" y="142">تاریخ نو، محتوای قدیمی</text>
+      <path class="l-ln-r" d="M210 125 H150" stroke-dasharray="4 5"></path>
+      <rect class="l-box" height="70" rx="12" width="130" x="20" y="90"></rect>
+      <text class="l-t-en lt" text-anchor="middle" x="85" y="118">datesInfo</text>
+      <text class="l-t-sm" text-anchor="middle" x="85" y="140">صفحه قدیمیه</text>
+    </svg>
+    <figcaption>شکاف تاریخ اسمیه که من برای فاصله بین تاریخ ادعایی و تاریخی که گوگل از خود محتوا حساب می کنه گذاشتم. توضیح همه فیلدهای این نمودار از خود اسناد لو رفته ست.</figcaption>
+  </figure>
+  <div class="l-prose">
+    <h3>گوگل تاریخ رو از کجا می فهمه</h3>
+    <p><span class="l-tag l-tag-doc">سند</span>تو مجموعه <code class="l-fld" dir="ltr">PerDocData</code> چند فیلد جدا برای زمان هست:</p>
+  </div>
+  <ul class="l-checks">
+    <li><span>فیلد <code class="l-fld" dir="ltr">semanticDate</code> طبق توضیح خود سند، تاریخ تخمینی محتوای صفحه ست که از روی خود متن، انکرها و صفحه های مرتبط حساب می شه. یعنی تاریخی که از محتوا درمیاد، نه تاریخی که بالای مقاله نوشتی.</span></li>
+    <li><span>فیلد <code class="l-fld" dir="ltr">semanticDateInfo</code> امتیاز اطمینان روز و ماه و سال این تاریخ رو نگه می داره و طبق توضیحش برای سیستم های تازگی استفاده می شه.</span></li>
+    <li><span>تاریخ بایلاین یعنی <code class="l-fld" dir="ltr">bylineDate</code> داخل ماژول <code class="l-fld" dir="ltr">QualityTimebasedSyntacticDate</code> ذخیره می شه. توضیح سند می گه این تاریخ هیچ وقت بعد از زمان کراول نیست. فیلد <code class="l-fld" dir="ltr">info</code> همین ماژول هم یه بیت جدا داره برای بایلاینی که با اطمینان بالا خونده شده ولی «بدون پشتیبانی سن محتوا». یعنی گوگل تاریخ بایلاین رو با سن واقعی محتوا مقایسه می کنه.</span></li>
+    <li><span>فیلد <code class="l-fld" dir="ltr">lastSignificantUpdate</code> آخرین به روزرسانی معنادار صفحه ست که یه بخش به اسم <bdi>LSUSelector</bdi> از چند سیگنال مختلف حسابش می کنه. تو ماژول <code class="l-fld" dir="ltr">CompositeDocQualitySignals</code> اومده که یه نسخه از این تاریخ کاملا بر پایه مقایسه تیکه های متن یا همون <bdi>shingle</bdi> حساب می شه. تو تنظیماتش هم یه سقف هست که از زمان تیکه های متن صفحه درمیاد و توضیحش می گه تاریخ آخرین تغییر هیچ وقت نباید از این سقف جلوتر بره.</span></li>
+    <li><span>فیلد <code class="l-fld" dir="ltr">datesInfo</code> اطلاعات تاریخ رو نگه می داره، مثلا اینکه صفحه بر اساس تاریخ هاش قدیمیه، و توضیحش می گه تو <bdi>FreshnessTwiddler</bdi> استفاده می شه.</span></li>
+    <li><span>تو ماژول <code class="l-fld" dir="ltr">QualityTimebasedPageType</code> فیلدی به اسم <code class="l-fld" dir="ltr">isPageWithFreshRepeatedDates</code> هست که طبق توضیحش وقتی روشن می شه که صفحه یه رشته تاریخ تازه تکراری داره.</span></li>
+    <li><span>فیلد <code class="l-fld" dir="ltr">timeSensitivity</code> هم یه سیگنال حساسیت زمانی سنده. <span class="l-tag l-tag-inf">برداشت</span>این همون سوال بخش 9.4 ست که این صفحه اصلا به تازگی نیاز داره یا نه.</span></li>
+  </ul>
+  <div class="l-prose">
+    <p><span class="l-tag l-tag-doc">سند</span>تو سیگنال سطح سایت <bdi>Firefly</bdi> هم فیلدی به اسم <code class="l-fld" dir="ltr">latestBylineDateSec</code> هست، یعنی آخرین تاریخ بایلاین سایت، که توضیحی نداره. گوگل تو مستندات رسمیش هم پرسیده آیا تاریخ صفحه رو عوض می کنی تا تازه به نظر برسه در حالی که محتوا عوض نشده، و این رو جزو کارهایی آورده که برای موتور جستجو انجام می شن نه برای آدم ها.</p>
+    <p><span class="l-tag l-tag-inf">برداشت</span>وقتی این ها رو کنار هم بذاری، تصویر روشنه. گوگل تاریخ ادعایی، تاریخ محتوا و تاریخ آخرین تغییر واقعی رو جدا نگه می داره و آخری رو از خود متن حساب می کنه، نه از چیزی که سایت اعلام می کنه. سایتی که فقط تاریخ رو عوض می کنه، بین این سه تا شکاف می سازه و حالا ارزیاب ها هم یاد گرفتن همین رو فریب حساب کنن.</p>
+    <p><span class="l-tag l-tag-exp">تجربه</span>همین ماجرا تو سایت مپ هم هست. سایت هایی رو دیدم که تاریخ <bdi>lastmod</bdi> صفحه ها با هر تغییر کوچیک عوض می شد و گوگل هفته ها بود سراغ همون صفحه ها نرفته بود. وقتی تاریخ ها قابل اعتماد نباشن، سیستم بهشون بی اعتنا می شه.</p>
+  </div>
+  <ul class="l-checks">
+    <li><span>تاریخ رو فقط وقتی عوض کن که متن اصلی، آمار یا اطلاعات صفحه واقعا تغییر کرده.</span></li>
+    <li><span>صفحه های آرشیوی رو پاک نکن. کاری کن معلوم باشه مال گذشته ان.</span></li>
+    <li><span>صفحه هایی که ذاتا باید به روز باشن رو پیدا کن، مثل صفحه تماس، قیمت ها و راهنماهای پزشکی، و براشون برنامه آپدیت بذار.</span></li>
+  </ul>
+</section>
+
+<section class="l-chapter" data-short="تولید انبوه" id="ch3">
+  <div class="l-ch-head"><div class="l-ch-num">فصل 03</div><h2>تولید انبوه، با هر ابزاری که ساخته شده باشه</h2></div>
+  <div class="l-prose">
+    <p><span class="l-tag l-tag-doc">سند</span>بخش 4.6.5 (صفحه 42) تعریف رو از سیاست های اسپم گوگل میاره: ساختن تعداد زیادی صفحه با هدف اصلی سود صاحب سایت نه کمک به کاربر، «no matter how it's created»، یعنی فرقی نمی کنه چطور ساخته شده. تو مثال هاش هم صریحا اومده ساختن صفحه از محتوای دیگران با تغییرهای خودکار مثل جایگزینی مترادف یا ترجمه، و ساختن صفحه هایی که برای خواننده معنی نداره ولی کلمه کلیدی داره.</p>
+    <p>یه جمله دیگه تو همین سند تعادل رو نگه می داره: استفاده از ابزار هوش مصنوعی به تنهایی میزان زحمت یا نمره کیفیت رو تعیین نمی کنه. با هوش مصنوعی هم می شه کار باکیفیت ساخت، هم کار <bdi>Lowest</bdi>.</p>
+    <h3>فیلدهایی که همین رو می سنجن</h3>
+  </div>
+  <ul class="l-checks">
+    <li><span>فیلد <code class="l-fld" dir="ltr">contentEffort</code> طبق توضیح خود سند «برآورد زحمت صفحه های مقاله با مدل زبانی» هست. یعنی گوگل ابزار نوشتن رو نمی سنجه، زحمت پشت صفحه رو می سنجه.</span></li>
+    <li><span>فیلد <code class="l-fld" dir="ltr">OriginalContentScore</code> امتیاز اصالت محتواست و توضیحش می گه فقط صفحه هایی که محتوای کمی دارن این فیلد رو دارن.</span></li>
+    <li><span>فیلد <code class="l-fld" dir="ltr">encodedChardXlqTranslatedPrediction</code> طبق توضیحش پیش بینی <bdi>Chard XLQ</bdi> روی محتوای ترجمه شده ست. یعنی محتوای ترجمه شده یه پیش بینی کیفیت جدا داره، دقیقا همونجایی که سند ترجمه رو جزو روش های تولید انبوه آورده.</span></li>
+    <li><span>فیلد <code class="l-fld" dir="ltr">racterScores</code> طبق توضیحش امتیاز طبقه بندی <bdi>AGC</bdi> در سطح سایته. <span class="l-tag l-tag-inf">برداشت</span>AGC به احتمال زیاد مخفف محتوای خودکار ساخته شده ست، ولی خود سند بازش نکرده.</span></li>
+    <li><span>فیلدهای <code class="l-fld" dir="ltr">GibberishScore</code> و <code class="l-fld" dir="ltr">KeywordStuffingScore</code> هم هستن که توضیح سند فقط بازه عددیشون رو گفته، از 0 تا 127. <span class="l-tag l-tag-inf">برداشت</span>از اسمشون معلومه یکی برای متن بی معنی و یکی برای پر کردن صفحه با کلمه کلیدیه، همون مثالی که سند می زنه، صفحه ای که برای خواننده معنی نداره ولی کلمه کلیدی داره.</span></li>
+  </ul>
+  <div class="l-prose">
+    <h3>امضای سرعت</h3>
+    <p><span class="l-tag l-tag-doc">سند</span>تو سیگنال سطح سایت <bdi>Firefly</bdi> دو فیلد هست که برای من مهم ترین بخش این ماجرا هستن. فیلد <code class="l-fld" dir="ltr">numOfUrlsByPeriods</code> تعداد آدرس های سایت رو تو برش های 30 روزه نگه می داره و فیلد <code class="l-fld" dir="ltr">numOfArticlesByPeriods</code> تعداد مقاله ها رو، یعنی صفحه هایی که امتیاز مقاله بودنشون 0.8 یا بیشتره. خانه صفر این لیست جدیدترین 30 روزه.</p>
+    <p><span class="l-tag l-tag-inf">برداشت</span>من به این الگو می گم امضای سرعت. سایتی که سال ها ماهی 20 مقاله منتشر کرده و یهو ماهی 2000 تا منتشر می کنه، تو این داده یه امضای روشن از خودش جا می ذاره، بدون اینکه کسی لازم باشه بفهمه با چه ابزاری نوشته شده.</p>
+  </div>
+  <figure class="l-fig" aria-label="امضای سرعت در برش های 30 روزه">
+    <svg role="img" viewBox="0 0 700 260">
+      <line class="l-ln" x1="60" x2="680" y1="210" y2="210"></line>
+      <text class="l-t-sm" text-anchor="middle" x="370" y="248">برش های 30 روزه، از قدیم به جدید</text>
+      <rect class="l-fill-g l-grow" height="16" rx="4" width="44" x="80" y="194"></rect>
+      <rect class="l-fill-g l-grow" height="18" rx="4" width="44" x="150" y="192"></rect>
+      <rect class="l-fill-g l-grow" height="15" rx="4" width="44" x="220" y="195"></rect>
+      <rect class="l-fill-g l-grow" height="20" rx="4" width="44" x="290" y="190"></rect>
+      <rect class="l-fill-g l-grow" height="17" rx="4" width="44" x="360" y="193"></rect>
+      <rect class="l-fill-r l-grow" height="90" rx="4" width="44" x="430" y="120"></rect>
+      <rect class="l-fill-r l-grow" height="150" rx="4" width="44" x="500" y="60"></rect>
+      <rect class="l-fill-r l-grow" height="175" rx="4" width="44" x="570" y="35"></rect>
+      <text class="l-t-en lt" text-anchor="middle" x="592" y="28">[0]</text>
+      <rect class="l-box-r" height="50" rx="10" width="200" x="120" y="60"></rect>
+      <text class="l-t-b" text-anchor="middle" x="220" y="82">امضای سرعت</text>
+      <text class="l-t-sm" text-anchor="middle" x="220" y="100">جهش ناهمخوان با سابقه سایت</text>
+    </svg>
+    <figcaption>نمودار نمایشیه و عدد واقعی هیچ سایتی نیست. ساختارش از توضیح فیلد <bdi class="l-fld" dir="ltr">numOfArticlesByPeriods</bdi> میاد: تعداد مقاله ها در برش های 30 روزه که خانه صفرش جدیدترین برشه.</figcaption>
+  </figure>
+  <figure class="l-fig" aria-label="تعداد آپدیت های اسپم گوگل در هر سال">
+    <svg role="img" viewBox="0 0 700 200">
+      <text class="l-t-b" text-anchor="start" x="680" y="26" direction="rtl">آپدیت های اسپم اعلام شده</text>
+      <text class="l-t-en lt" text-anchor="middle" x="640" y="72">2024</text>
+      <rect class="l-fill-m" height="22" opacity=".35" rx="6" width="520" x="80" y="56"></rect>
+      <rect class="l-fill-a l-grow" height="22" rx="6" width="312" x="80" y="56"></rect>
+      <text class="l-t-b" text-anchor="middle" x="50" y="72">3</text>
+      <text class="l-t-en lt" text-anchor="middle" x="640" y="117">2025</text>
+      <rect class="l-fill-m" height="22" opacity=".35" rx="6" width="520" x="80" y="101"></rect>
+      <rect class="l-fill-a l-grow" height="22" rx="6" width="104" x="80" y="101"></rect>
+      <text class="l-t-b" text-anchor="middle" x="50" y="117">1</text>
+      <text class="l-t-en lt" text-anchor="middle" x="640" y="162">2026</text>
+      <rect class="l-fill-m" height="22" opacity=".35" rx="6" width="520" x="80" y="146"></rect>
+      <rect class="l-fill-r l-grow" height="22" rx="6" width="520" x="80" y="146"></rect>
+      <text class="l-t-b" text-anchor="middle" x="50" y="162">5</text>
+    </svg>
+    <figcaption>طبق <bdi>Search Status Dashboard</bdi> گوگل. سال 2026 شامل مارس، ژوئن، آگوست، سپتامبر و دسامبره.</figcaption>
+  </figure>
+</section>
+
+<section class="l-chapter" data-short="پراکندگی کیفیت" id="ch4">
+  <div class="l-ch-head"><div class="l-ch-num">فصل 04</div><h2>ارزیاب چند صفحه رو می بینه، گوگل پراکندگی رو</h2></div>
+  <div class="l-prose">
+    <p><span class="l-tag l-tag-doc">سند</span>یه جمله تو بخش 4.6.5 هست که از کنارش راحت رد می شن. سند به ارزیاب ها می گه حتی اگه مطمئن نیستی صفحه چطور ساخته شده، مثلا با هوش مصنوعی یا نه، اگه بعد از دیدن چند صفحه از سایت به تولید انبوه شک قوی داری، نمره <bdi>Lowest</bdi> بده. یعنی ارزیاب یاد می گیره یه صفحه رو تنها قضاوت نکنه و الگوی سایت رو ببینه.</p>
+    <p><span class="l-tag l-tag-doc">سند</span>تو اسناد لو رفته، فیلد <code class="l-fld" dir="ltr">siteQualityStddev</code> دقیقا همین رو می سنجه. توضیحش می گه تخمین انحراف معیار نمره PQ سایته، یعنی پراکندگی نمره کیفیت صفحه های یه سایت. توضیح سند حتی تاکید می کنه این با <code class="l-fld" dir="ltr">nsrVariance</code> فرق داره، که خطای خود امتیاز NSR رو پیش بینی می کنه. کنارش فیلد <code class="l-fld" dir="ltr">chardScoreVariance</code> هم هست که پراکندگی امتیاز <bdi>Chard</bdi> برای همه صفحه های سایته، و خود <code class="l-fld" dir="ltr">chardEncoded</code> و <code class="l-fld" dir="ltr">tofu</code> که طبق توضیحشون پیش بینی کیفیت سایت بر اساس محتوا هستن.</p>
+  </div>
+  <figure class="l-fig" aria-label="دو سایت با میانگین برابر و پراکندگی متفاوت">
+    <svg role="img" viewBox="0 0 700 240">
+      <text class="l-t-b" text-anchor="middle" x="530" y="26">سایت الف: یکدست</text>
+      <text class="l-t-b" text-anchor="middle" x="170" y="26">سایت ب: میانگین فریبنده</text>
+      <line class="l-ln" x1="380" x2="680" y1="190" y2="190"></line>
+      <line class="l-ln" x1="20" x2="320" y1="190" y2="190"></line>
+      <rect class="l-fill-g l-grow" height="100" rx="4" width="30" x="400" y="90"></rect>
+      <rect class="l-fill-g l-grow" height="105" rx="4" width="30" x="445" y="85"></rect>
+      <rect class="l-fill-g l-grow" height="95" rx="4" width="30" x="490" y="95"></rect>
+      <rect class="l-fill-g l-grow" height="100" rx="4" width="30" x="535" y="90"></rect>
+      <rect class="l-fill-g l-grow" height="102" rx="4" width="30" x="580" y="88"></rect>
+      <rect class="l-fill-g l-grow" height="98" rx="4" width="30" x="625" y="92"></rect>
+      <rect class="l-fill-g l-grow" height="160" rx="4" width="30" x="40" y="30"></rect>
+      <rect class="l-fill-r l-grow" height="30" rx="4" width="30" x="85" y="160"></rect>
+      <rect class="l-fill-g l-grow" height="150" rx="4" width="30" x="130" y="40"></rect>
+      <rect class="l-fill-r l-grow" height="40" rx="4" width="30" x="175" y="150"></rect>
+      <rect class="l-fill-g l-grow" height="155" rx="4" width="30" x="220" y="35"></rect>
+      <rect class="l-fill-r l-grow" height="65" rx="4" width="30" x="265" y="125"></rect>
+      <line class="l-ln-a" stroke-dasharray="6 5" x1="380" x2="680" y1="90" y2="90"></line>
+      <line class="l-ln-a" stroke-dasharray="6 5" x1="20" x2="320" y1="90" y2="90"></line>
+      <text class="l-t-sm" text-anchor="middle" x="530" y="218">پراکندگی کم</text>
+      <text class="l-t-sm" text-anchor="middle" x="170" y="218">پراکندگی زیاد</text>
+    </svg>
+    <figcaption>نمودار نمایشیه. هر میله نمره کیفیت یه صفحه ست و خط چین میانگین. میانگین هر دو سایت تقریبا یکیه، ولی فیلد <bdi class="l-fld" dir="ltr">siteQualityStddev</bdi> فرقشون رو می بینه.</figcaption>
+  </figure>
+  <div class="l-prose">
+    <p><span class="l-tag l-tag-inf">برداشت</span>یعنی ده تا مقاله عالی نمی تونن صدتا صفحه بی ارزش رو قایم کنن. صاحب سایت معمولا فکر می کنه صفحه های ضعیف فوقش رتبه نمی گیرن، ولی هم ارزیاب و هم داده، کل سایت رو با هم می بینن. اینجاست که هرس محتوا معنی پیدا می کنه.</p>
+  </div>
+</section>
+
+<section class="l-chapter" data-short="انحراف از موضوع" id="ch5">
+  <div class="l-ch-head"><div class="l-ch-num">فصل 05</div><h2>سایتی که از موضوع خودش دور می شه</h2></div>
+  <div class="l-prose">
+    <p><span class="l-tag l-tag-doc">سند</span>تو مثال های <bdi>Lowest</bdi> بخش 4.7 (صفحه 55) سایتی هست که خودش رو این طوری معرفی کرده: ما عاشق خرگوشیم و پرورش دهنده ایم و راهنماهامون رو اینجا می ذاریم. ولی کلی مقاله تو موضوع های کاملا بی ربط داره، از جمله سلامت انسان که <bdi>YMYL</bdi> هست. سند این رو غیرقابل اعتماد و اسپمی حساب کرده.</p>
+    <p><span class="l-tag l-tag-doc">سند</span>تو اسناد لو رفته دو فیلد دقیقا برای همین هست. فیلد <code class="l-fld" dir="ltr">siteFocusScore</code> طبق توضیحش عددیه که نشون می ده سایت چقدر روی یه موضوع متمرکزه. فیلد <code class="l-fld" dir="ltr">siteRadius</code> هم معیاریه از اینکه امبدینگ صفحه ها چقدر از امبدینگ کل سایت فاصله دارن. این دو فیلد داخل ماژول <code class="l-fld" dir="ltr">QualityAuthorityTopicEmbeddingsVersionedItem</code> هستن و از طریق فیلد <code class="l-fld" dir="ltr">topicEmbeddingsVersionedData</code> به <code class="l-fld" dir="ltr">CompressedQualitySignals</code> وصل می شن، یعنی همون مجموعه ای که طبق توضیح خودش می تونه تو امتیازدهی اولیه استفاده بشه.</p>
+  </div>
+  <figure class="l-fig" aria-label="شعاع موضوعی سایت">
+    <svg role="img" viewBox="0 0 700 270">
+      <circle class="l-box-a" cx="350" cy="135" r="60"></circle>
+      <circle cx="350" cy="135" r="115" style="fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:6 6"></circle>
+      <text class="l-t-b" text-anchor="middle" x="350" y="130">مرکز موضوعی</text>
+      <text class="l-t-en lt" text-anchor="middle" x="350" y="152">siteEmbedding</text>
+      <circle class="l-fill-g" cx="300" cy="105" r="9"></circle>
+      <circle class="l-fill-g" cx="395" cy="110" r="9"></circle>
+      <circle class="l-fill-g" cx="330" cy="180" r="9"></circle>
+      <circle class="l-fill-g" cx="385" cy="170" r="9"></circle>
+      <g class="l-blink"><circle class="l-fill-r" cx="560" cy="60" r="10"></circle><circle class="l-fill-r" cx="120" cy="220" r="10"></circle><circle class="l-fill-r" cx="590" cy="210" r="10"></circle></g>
+      <path class="l-ln-r" d="M560 60 L420 110 M120 220 L290 170 M590 210 L420 160" stroke-dasharray="4 5"></path>
+      <text class="l-t-sm" text-anchor="middle" x="590" y="40">سلامت انسان</text>
+      <text class="l-t-sm" text-anchor="middle" x="120" y="250">مقاله بی ربط</text>
+      <text class="l-t-en lt" text-anchor="middle" x="120" y="40">siteRadius</text>
+      <text class="l-t-sm" text-anchor="middle" x="120" y="62">فاصله صفحه ها از مرکز</text>
+    </svg>
+    <figcaption>نقطه های سبز صفحه های هم موضوع و قرمزها صفحه های دور از موضوع هستن. هرچی صفحه های دور بیشتر باشن، شعاع سایت بزرگ تر می شه. ساختار از توضیح فیلدهای <bdi class="l-fld" dir="ltr">siteFocusScore</bdi> و <bdi class="l-fld" dir="ltr">siteRadius</bdi> میاد.</figcaption>
+  </figure>
+  <div class="l-prose">
+    <p><span class="l-tag l-tag-inf">برداشت</span>مثال خرگوش دو مشکل رو با هم داره: انحراف از موضوع و ورود به <bdi>YMYL</bdi> بدون صلاحیت. سایتی که برای ترافیک بیشتر هر موضوعی رو می نویسه، هم شعاعش بزرگ می شه و هم وارد حوزه هایی می شه که سخت گیرانه تر سنجیده می شن.</p>
+  </div>
+</section>
+
+<section class="l-chapter" data-short="هوش مصنوعی بی ویرایش" id="ch6">
+  <div class="l-ch-head"><div class="l-ch-num">فصل 06</div><h2>هوش مصنوعی بی ویرایش و محتوای جعلی</h2></div>
+  <div class="l-prose">
+    <p><span class="l-tag l-tag-doc">سند</span>سند چند مثال <bdi>Lowest</bdi> داره که خوندنشون برای هر کسی که با هوش مصنوعی محتوا تولید می کنه واجبه:</p>
+  </div>
+  <ul class="l-checks l-bad">
+    <li><span>مقاله ای درباره آخوندک که وسطش نوشته آخوندک ها، برخلاف «praying mollies»، به خدا نزدیک ترن و هیچ مار سمی وجود نداره. سند این رو اطلاعات نادرست و عجیب حساب کرده (صفحه 45).</span></li>
+    <li><span>مقاله ای درباره سرطان که با «As a language model, I don't have real-time data» شروع می شه و آخرش وسط جمله قطع شده. سند این رو تولید انبوه با کمترین زحمت دونسته (صفحه 54).</span></li>
+    <li><span>وبلاگی که تو فوترش می گه برای کمک به والدین درباره تغذیه کودک ساخته شده، ولی تو شرایط استفاده ش نوشته مقاله ها با هوش مصنوعی و برای آزمایش تولید شدن و برای عموم نیستن. هدفش فریبکارانه شناخته شده (صفحه 46).</span></li>
+  </ul>
+  <div class="l-prose">
+    <p><span class="l-tag l-tag-doc">سند</span>تو اسناد لو رفته، داخل مجموعه <code class="l-fld" dir="ltr">QualityFringeFringeQueryPriorPerDocData</code> سه پیش بینی کنار هم هست: <code class="l-fld" dir="ltr">encodedChardXlqHoaxPrediction</code> یعنی پیش بینی جعلی و شایعه بودن محتوا، <code class="l-fld" dir="ltr">encodedChardXlqYmylPrediction</code> برای محتوای <bdi>YMYL</bdi>، و همون پیش بینی محتوای ترجمه شده که تو فصل 3 دیدیم. تو <code class="l-fld" dir="ltr">PerDocData</code> هم <code class="l-fld" dir="ltr">ymylHealthScore</code> و <code class="l-fld" dir="ltr">ymylNewsScore</code> هستن که طبق توضیحشون امتیاز طبقه بندی کننده های <bdi>YMYL</bdi> سلامت و خبرن.</p>
+    <p>گوگل 1 اکتبر 2026 هم تو مستندات محتوای تولیدشده با هوش مصنوعی نوشت بررسی دستی درستی اطلاعات حیاتیه، حتی برای متادیتا. یعنی تایتل، توضیحات، اسکیما و متن جایگزین تصویر هم باید از زیر دست آدم رد بشن.</p>
+  </div>
+  <div class="l-note l-warn"><p><span class="l-tag l-tag-inf">برداشت</span>مقاله آخوندک از نظر ظاهر مقاله کاملیه. چیزی که لوش می ده جمله های غلط و بی معنیه، دقیقا همون چیزی که یه پیش بینی جعلی بودن و یه امتیاز بی معنی بودن متن براش ساخته شدن. اگه با هوش مصنوعی می نویسی، هیچ متنی بدون خوندن کامل و چک کردن واقعیت ها منتشر نشه.</p></div>
+</section>
+
+<section class="l-chapter" data-short="هویت و فریب" id="ch7">
+  <div class="l-ch-head"><div class="l-ch-num">فصل 07</div><h2>نویسنده ساختگی، فروشگاه جعلی و سایت بی صاحب</h2></div>
+  <div class="l-prose">
+    <p><span class="l-tag l-tag-doc">سند</span>بخش 4.5.3 (صفحه های 36 و 37) یه فهرست از رفتارهای فریبکارانه داره. دو موردش برای خیلی از سایت های ایرانی آشناست. اول، سایتی که ادعا می کنه فروشگاه فیزیکی داره ولی فقط آنلاینه، با عکس یا آدرس جعلی. سند صریح می گه آنلاین بودن ایرادی نداره، ولی وانمود کردن به داشتن فروشگاه فیزیکی فریبه. دوم، محتوای هوش مصنوعی با پروفایل نویسنده ساختگی، یعنی عکس ساخته شده با هوش مصنوعی یا معرفی دروغ از نویسنده.</p>
+    <p>تو مثال های بخش 4.7 (صفحه 49) هم یه سایت دندانپزشکی هست که هیچ اطلاعاتی درباره صاحب سایت یا نویسنده مطالبش نداره، و یه فروشگاه کفش که تو صفحه شرایط مرجوعیش اسم یه شرکت دیگه جا مونده.</p>
+    <p><span class="l-tag l-tag-doc">سند</span>تو اسناد لو رفته، مجموعه <code class="l-fld" dir="ltr">LocalWWWInfo</code> که اطلاعات کسب و کارهای محلی رو نگه می داره، فیلدی به اسم <code class="l-fld" dir="ltr">brickAndMortarStrength</code> داره، یعنی قدرت حضور فیزیکی. خود سند توضیحی براش ننوشته. کنارش <code class="l-fld" dir="ltr">isLargeChain</code> هست که طبق توضیحش مشخص می کنه این کسب و کار یه زنجیره گسترده ست یا نه.</p>
+    <p><span class="l-tag l-tag-doc">سند</span>تو <code class="l-fld" dir="ltr">CompressedQualitySignals</code> هم <code class="l-fld" dir="ltr">scamness</code> هست که طبق توضیحش امتیاز مدل کلاهبرداریه، از 0 تا 1023، و یکی از سیگنال های کیفیت صفحه تو <bdi>Q*</bdi>. فیلد <code class="l-fld" dir="ltr">unauthoritativeScore</code> هم طبق توضیحش یکی دیگه از همین سیگنال هاست.</p>
+    <p>گوگل 5 اکتبر 2026 تو مستندات محتوای مفید هم نوشت نسبت دادن محتوا به نویسنده ساختگی یه نوع فریبه. حالا سند ارزیاب ها مثال روشنش رو هم داره.</p>
+  </div>
+  <div class="l-pair">
+    <div class="l-lo"><b>فریب</b>عکس فروشگاه از اینترنت، آدرسی که وجود نداره، نویسنده با عکس ساخته شده و سابقه ای که قابل تایید نیست.</div>
+    <div class="l-hi"><b>شفافیت</b>اگه آنلاینی بگو آنلاینی. نویسنده واقعی با سابقه ای که بیرون از سایت هم قابل پیدا کردنه، و اطلاعات تماس و صاحب سایت مشخص.</div>
+  </div>
+</section>
+
+<section class="l-chapter" data-short="اعتبار بیرونی" id="ch8">
+  <div class="l-ch-head"><div class="l-ch-num">فصل 08</div><h2>اعتبار رو بیرون از سایت می سنجن</h2></div>
+  <div class="l-prose">
+    <p><span class="l-tag l-tag-doc">سند</span>بخش 3.3.3 (صفحه 23) به ارزیاب ها یاد می ده چطور دنبال اعتبار یه سایت بگردن. روشش جستجو با عملگر -site: هست، مثلا [ibm reviews -site:ibm.com]، یعنی نظر بقیه درباره یه سایت بدون صفحه های خود اون سایت. تو همین بخش مثال فروشگاه هایی اومده که ظاهر حرفه ای دارن، ولی با همین جستجو گزارش کلاهبرداری و شکایت مشتری ازشون پیدا می شه.</p>
+    <p><span class="l-tag l-tag-doc">سند</span>این با چیزی که از دادگاه ضدانحصار می دونیم جوره. اچ جی کیم، معاون جستجوی گوگل، تو شهادتش گفت <bdi>Q*</bdi> که اعتبار و کیفیت سایت رو می سنجه تا حد زیادی ثابته و بیشتر به خود سایت مربوطه تا به کوئری. تو اسناد لو رفته هم فیلد <code class="l-fld" dir="ltr">siteAuthority</code> طبق توضیحش از <bdi>NSR</bdi> تبدیل شده و تو <bdi>Q*</bdi> اعمال می شه.</p>
+    <p>یعنی اعتبار یه شبه ساخته نمی شه و با نوشتن «ما بهترینیم» تو صفحه درباره ما هم به دست نمیاد.</p>
+  </div>
+  <ul class="l-checks">
+    <li><span>اسم برندت رو با -site: دامنه خودت جستجو کن. همون چیزی که می بینی، تقریبا همونیه که ارزیاب می بینه.</span></li>
+    <li><span>اگه شکایت یا نقد منفی هست، جوابش رو بده و مشکل رو حل کن. پاک کردن از بیرون شدنی نیست.</span></li>
+  </ul>
+</section>
+
+<section class="l-chapter" data-short="اعتبار قرضی" id="ch9">
+  <div class="l-ch-head"><div class="l-ch-num">فصل 09</div><h2>اعتبار قرضی: دامنه منقضی و اجاره سایت</h2></div>
+  <div class="l-prose">
+    <p><span class="l-tag l-tag-doc">سند</span>بخش 4.6.3 (صفحه 40) سوءاستفاده از دامنه منقضی رو این طوری توصیف می کنه: دامنه ای که قبلا مال یه نهاد معتبر مثل یه سازمان دولتی، خیریه یا مدرسه بوده، خریده می شه تا صاحب جدید با اعتبار قبلیش رتبه بگیره. مثال سند هم دامنه ruralschools.org هست که قبلا مال یه سازمان آموزش روستایی بوده و حالا محتوای لاتاری هنگ کنگ داره (صفحه 56).</p>
+    <p><span class="l-tag l-tag-doc">سند</span>بخش 4.6.4 (صفحه 41) هم سوءاستفاده از اعتبار سایت رو تعریف می کنه: انتشار محتوای شخص ثالث روی یه سایت فقط به خاطر سیگنال های رتبه ای که اون سایت با محتوای خودش به دست آورده.</p>
+    <p><span class="l-tag l-tag-doc">سند</span>تو <code class="l-fld" dir="ltr">PerDocData</code> فیلد <code class="l-fld" dir="ltr">hostAge</code> هست که طبق توضیحش قدیمی ترین تاریخ اولین مشاهده صفحه های یه هاست یا دامنه ست و «برای قرنطینه کردن اسپم تازه» موقع نمایش نتایج استفاده می شه. تو <bdi>Firefly</bdi> هم فیلد <code class="l-fld" dir="ltr">numOfGamblingPages</code> هست، یعنی تعداد صفحه های قمار سایت، بدون توضیح. <span class="l-tag l-tag-inf">برداشت</span>وقتی یه دامنه آموزشی یهو پر از صفحه قمار می شه، همین تغییر الگو تو داده ثبت می شه.</p>
+  </div>
+  <div class="l-note"><p>اگه دامنه منقضی می خری، نگاه کن قبلا چی بوده. اگه قراره همون موضوع رو ادامه بدی و ارزش واقعی بسازی، مشکلی نیست. اگه خریدیش فقط برای اعتبار قبلیش، دقیقا همون مثالیه که سند آورده.</p></div>
+</section>
+
+<section class="l-chapter" data-short="ادعای اغراق آمیز" id="ch10">
+  <div class="l-ch-head"><div class="l-ch-num">فصل 10</div><h2>ادعای اغراق آمیز و ریویوی خودساخته</h2></div>
+  <div class="l-prose">
+    <p><span class="l-tag l-tag-doc">سند</span>تا قبل از این، محتوای گمراه کننده بیشتر وقتی جدی گرفته می شد که می تونست آسیب جدی بزنه. بخش 5.2.3 (صفحه 62) یه پله پایین تر رو هم پوشش داده: صفحه محصولی که درباره یه محصول بی خطر ادعاهای آشکارا اغراق آمیز می کنه، ممکنه مستحق <bdi>Low</bdi> باشه چون خریدار بعدش ناامید می شه. بخش 5.6 (صفحه 63) هم اغراق درباره خود سایت یا نویسنده رو پوشش می ده.</p>
+    <p><span class="l-tag l-tag-doc">سند</span>تو اسناد لو رفته چند فیلد برای صفحه های ریویو هست. <code class="l-fld" dir="ltr">productReviewPReviewPage</code> و <code class="l-fld" dir="ltr">productReviewPUhqPage</code> طبق توضیحشون برای پروموت و دیموت صفحه های ریویوی باکیفیت و بی کیفیت هستن، و <code class="l-fld" dir="ltr">productReviewPDemoteSite</code> اطمینان دیموت یا پروموت در سطح سایته. تو <code class="l-fld" dir="ltr">PerDocData</code> هم <code class="l-fld" dir="ltr">commercialScore</code> هست که طبق توضیحش میزان تجاری بودن صفحه رو نشون می ده، یعنی اینکه چیزی می فروشه یا نه.</p>
+  </div>
+</section>
+
+<section class="l-chapter" data-short="المان مزاحم" id="ch11">
+  <div class="l-ch-head"><div class="l-ch-num">فصل 11</div><h2>تبلیغ و المان مزاحم</h2></div>
+  <div class="l-prose">
+    <p><span class="l-tag l-tag-doc">سند</span>بخش 5.3 (صفحه 62) می گه صفحه ای که تبلیغ، محتوای جانبی یا صفحه های میانی اونقدر مزاحمه که دسترسی به محتوای اصلی رو سخت می کنه، معمولا <bdi>Low</bdi> می گیره، حتی اگه بخشی از محتواش مفید باشه. مثالش تو بخش 5.7 (صفحه 67) صفحه دستور پخت یه نوشیدنیه که خود دستور رو زیر کلی محتوای بی ربط، تبلیغ و پاپ آپ قایم کرده.</p>
+    <p><span class="l-tag l-tag-doc">سند</span>تو اسناد لو رفته، فیلد <code class="l-fld" dir="ltr">clutterScore</code> تو مجموعه <code class="l-fld" dir="ltr">QualityNsrNsrData</code> این طوری توضیح داده شده: سیگنال دلتای سطح سایت تو <bdi>Q*</bdi> که سایت هایی با تعداد زیادی منبع مزاحم و آزاردهنده رو پایین میاره. یعنی شلوغی فقط تجربه بد نیست، یه سیگنال کیفیت سطح سایته. تو <code class="l-fld" dir="ltr">PerDocData</code> هم <code class="l-fld" dir="ltr">desktopInterstitials</code> هست که سیگنال صفحه های میانی دسکتاپه.</p>
+  </div>
+  <figure class="l-fig" aria-label="جواب زیر المان های مزاحم">
+    <svg role="img" viewBox="0 0 700 260">
+      <rect class="l-box" height="236" rx="12" width="300" x="380" y="12"></rect>
+      <rect class="l-fill-r" height="30" rx="6" width="268" x="396" y="28"></rect><text class="l-t-sm" text-anchor="middle" x="530" y="48" style="fill:#fff">پاپ آپ</text>
+      <rect class="l-fill-m" height="26" rx="6" width="268" x="396" y="68"></rect><text class="l-t-sm" text-anchor="middle" x="530" y="86">محتوای بی ربط</text>
+      <rect class="l-fill-r" height="26" rx="6" width="268" x="396" y="102"></rect><text class="l-t-sm" text-anchor="middle" x="530" y="120" style="fill:#fff">تبلیغ</text>
+      <rect class="l-fill-m" height="26" rx="6" width="268" x="396" y="136"></rect><text class="l-t-sm" text-anchor="middle" x="530" y="154">محتوای بی ربط</text>
+      <rect class="l-fill-r" height="26" rx="6" width="268" x="396" y="170"></rect><text class="l-t-sm" text-anchor="middle" x="530" y="188" style="fill:#fff">تبلیغ</text>
+      <rect class="l-fill-g l-pulse" height="34" rx="6" width="268" x="396" y="204"></rect><text class="l-t-sm" text-anchor="middle" x="530" y="226" style="fill:#fff">جوابی که کاربر می خواست</text>
+      <path class="l-ln-a l-flow" d="M380 130 H250"></path>
+      <rect class="l-box-r" height="70" rx="12" width="220" x="20" y="95"></rect>
+      <text class="l-t-en lt" text-anchor="middle" x="130" y="124">clutterScore</text>
+      <text class="l-t-sm" text-anchor="middle" x="130" y="148">سیگنال سطح سایت در Q*</text>
+    </svg>
+    <figcaption>چیدمانی شبیه مثال بخش 5.7 سند. جواب اصلی ته صفحه زیر لایه های مزاحم.</figcaption>
+  </figure>
+</section>
+
+<section class="l-chapter" data-short="انجمن ها" id="ch12">
+  <div class="l-ch-head"><div class="l-ch-num">فصل 12</div><h2>انجمن ها و تجربه واقعی</h2></div>
+  <div class="l-prose">
+    <p><span class="l-tag l-tag-doc">سند</span>بخش 9.3 (از صفحه 87) نشون می ده گوگل تو انجمن ها و صفحه های پرسش و پاسخ دنبال چیه. بحث هایی که تجربه شخصی واقعی دارن نمره <bdi>High</bdi> و <bdi>Highest</bdi> می گیرن، مثلا بحثی درباره بافتنی از کسی که بیشتر از 20 سال تجربه داره و عکس کارهای خودش رو گذاشته (صفحه 89). حتی تو موضوع حساسی مثل سرطان، تجربه صادقانه آدم های عادی ارزش داره، به شرطی که خودشون رو جای پزشک جا نزنن.</p>
+    <p><span class="l-tag l-tag-doc">سند</span>تو اسناد لو رفته فیلد <code class="l-fld" dir="ltr">ugcDiscussionEffortScore</code> طبق توضیحش سیگنال کیفیت صفحه های محتوای کاربرانه. تو <code class="l-fld" dir="ltr">PerDocData</code> هم <code class="l-fld" dir="ltr">spamtokensContentScore</code> هست که طبق توضیحش تو <bdi>SiteBoostTwiddler</bdi> برای تشخیص اسپم بودن محتوای کاربران استفاده می شه.</p>
+    <p><span class="l-tag l-tag-doc">سند</span>تو ماژول <code class="l-fld" dir="ltr">QualityTimebasedPageType</code> هم دو فیلد <code class="l-fld" dir="ltr">isForumPage</code> و <code class="l-fld" dir="ltr">isQnaPage</code> هست که طبق توضیحشون مشخص می کنن صفحه انجمن یا پرسش و پاسخ طبقه بندی شده یا نه. یعنی گوگل این نوع صفحه ها رو جدا تشخیص می ده.</p>
+    <p><span class="l-tag l-tag-inf">برداشت</span>پس بخش نظرات و پرسش و پاسخ سایت یا یه دارایی ارزشمنده یا یه بار. جواب های تک کلمه ای و تکراری چیزی اضافه نمی کنن، ولی تجربه واقعی کاربرها همون چیزیه که گوگل داره بهش امتیاز می ده.</p>
+  </div>
+</section>
+
+<section class="l-chapter" data-short="نیاز کاربر و هزینه جواب" id="ch13">
+  <div class="l-ch-head"><div class="l-ch-num">فصل 13</div><h2>نیاز کاربر و هزینه جواب</h2></div>
+  <div class="l-prose">
+    <p><span class="l-tag l-tag-doc">سند</span>یکی از جالب ترین مثال های این نسخه یه جواب آماده و روانه که ارزیاب ها نمره ش دادن (بخش 13.6.1، صفحه 143). سوال این بوده که دو تا بستنی فروشی تو سانتا کروز چه گزینه های بدون لبنیاتی دارن. جواب سه پاراگراف روان نوشته، از سابقه مغازه و تعداد طعم ها و پاستوریزه کردن پایه لبنی گفته، ولی درباره خود سوال هیچی نگفته. نمره ش <bdi>Fails to Meet</bdi> شده، یعنی کاملا بی فایده.</p>
+    <p><span class="l-tag l-tag-doc">سند</span>کنارش یه سرفصل تازه برای سوال های چندبخشی اومده (بخش 12.7.6، صفحه 112). مثالش اینه: کجا امشب شام برم که غذای خونگی داشته باشه، جای آرومی باشه و بتونم سگم رو هم ببرم. سند می گه این سوال چهار جزء به هم وصل داره و کاربر دنبال جاییه که هر چهار تا رو با هم داشته باشه. تو بخش 12.8.2 هم اومده که درستی اطلاعات بلوک های ویژه نتایج باید چک بشه، مخصوصا برای <bdi>YMYL</bdi> و محتوای ساخته شده با هوش مصنوعی.</p>
+    <p>گوگل وقتی 24 نوامبر آپدیت هسته دسامبر رو از قبل اعلام کرد، گفت تمرکزش روی سوال های طولانی تر و پیچیده تره. هم ارزیاب ها و هم سیستم ها دارن یاد می گیرن که جواب خوب باید به همه اجزای سوال جواب بده.</p>
+    <h3>هزینه جواب</h3>
+    <p><span class="l-tag l-tag-doc">سند</span>سه مثال دیگه همین بخش یه درس مشترک دارن. صفحه ای درباره شهر مانموث معتبره، ولی اسم شهرستان فقط لای یه نقل قول درباره کالج شهر اومده و نمره <bdi>Slightly Meets</bdi> گرفته (صفحه 139). مقاله ای درباره فیلم اوپنهایمر تنها جایی که به مدت فیلم اشاره کرده، جمله یه بازیگره که می گه «فکر کنم نزدیک سه ساعته». نمره ش <bdi>Fails to Meet</bdi> شده، چون کاربر نمی تونه به این جواب اطمینان کنه (صفحه 143). برای سرعت سرویس جوکوویچ هم یه جواب تقریبی «بیشتر از 200 کیلومتر» نمره <bdi>Slightly Meets</bdi> گرفته (صفحه 138).</p>
+    <p><span class="l-tag l-tag-inf">برداشت</span>اسم این رو گذاشتم هزینه جواب: هرچی کاربر برای رسیدن به جواب بیشتر بگرده یا حدس بزنه، نمره پایین تره، حتی اگه منبع معتبر باشه.</p>
+  </div>
+  <figure class="l-fig" aria-label="جای چهار مثال روی مقیاس Needs Met">
+    <svg role="img" viewBox="0 0 700 200">
+      <rect class="l-fill-m" height="12" opacity=".35" rx="6" width="600" x="50" y="120"></rect>
+      <rect class="l-fill-a l-grow" height="12" rx="6" width="600" x="50" y="120"></rect>
+      <text class="l-t-en lt" text-anchor="middle" x="650" y="160">FailsM</text>
+      <text class="l-t-en lt" text-anchor="middle" x="500" y="160">SM</text>
+      <text class="l-t-en lt" text-anchor="middle" x="350" y="160">MM</text>
+      <text class="l-t-en lt" text-anchor="middle" x="200" y="160">HM</text>
+      <text class="l-t-en lt" text-anchor="middle" x="50" y="160">FullyM</text>
+      <g class="l-pulse"><circle class="l-fill-r" cx="650" cy="126" r="14"></circle></g><text class="l-t-sm" text-anchor="middle" x="650" y="96">بستنی فروشی، اوپنهایمر</text>
+      <circle class="l-fill-r" cx="500" cy="126" r="12"></circle><text class="l-t-sm" text-anchor="middle" x="500" y="96">مانموث، جوکوویچ</text>
+      <text class="l-t-sm" text-anchor="middle" x="350" y="190">از راست به چپ: کاملا بی فایده تا جواب کامل</text>
+    </svg>
+    <figcaption>جای مثال های بخش 13 سند روی مقیاس <bdi>Needs Met</bdi>.</figcaption>
+  </figure>
+</section>
+
+<section class="l-chapter" data-short="تقویم آپدیت ها" id="ch14">
+  <div class="l-ch-head"><div class="l-ch-num">فصل 14</div><h2>این ها چطور به آپدیت ها می رسن</h2></div>
+  <div class="l-prose">
+    <p><span class="l-tag l-tag-doc">سند</span>بیشتر فیلدهایی که تو این مقاله دیدیم، مثل <code class="l-fld" dir="ltr">siteAuthority</code>، <code class="l-fld" dir="ltr">scamness</code> و <code class="l-fld" dir="ltr">siteRadius</code>، داخل <code class="l-fld" dir="ltr">CompressedQualitySignals</code> هستن. توضیح این مجموعه می گه این سیگنال ها فشرده شدن و تو <bdi>Mustang</bdi> و <bdi>TeraGoogle</bdi> قرار می گیرن، و برای <bdi>TeraGoogle</bdi> داخل <bdi>perdocdata</bdi> هستن که یعنی تو امتیازدهی اولیه قابل استفاده ان.</p>
+    <p><span class="l-tag l-tag-inf">برداشت</span>امتیازهای سطح سایت آفلاین حساب می شن و تا نسخه بعدی ثابت می مونن، و نسخه های بعدی معمولا با آپدیت هسته میان. برای همینه که اثر چیزهایی که تو این سند اومده معمولا پله ای و همراه آپدیت ها دیده می شه، نه روز به روز. سیستم های اسپم هم جدا، با آپدیت های اسپم دقیق تر می شن.</p>
+  </div>
+  <figure class="l-fig" aria-label="تقویم آپدیت های اسپم و هسته گوگل در 2026">
+    <svg role="img" viewBox="0 0 720 200">
+      <line class="l-ln" x1="20" x2="700" y1="150" y2="150"></line>
+      <g class="l-t-en lt" text-anchor="middle"><text x="48" y="176">Jan</text><text x="105" y="176">Feb</text><text x="162" y="176">Mar</text><text x="218" y="176">Apr</text><text x="275" y="176">May</text><text x="332" y="176">Jun</text><text x="388" y="176">Jul</text><text x="445" y="176">Aug</text><text x="502" y="176">Sep</text><text x="558" y="176">Oct</text><text x="615" y="176">Nov</text><text x="672" y="176">Dec</text></g>
+      <text class="l-t-sm" text-anchor="middle" x="360" y="24">ردیف بالا آپدیت اسپم، ردیف پایین آپدیت هسته. طول هر نوار مدت انتشاره</text>
+      <rect class="l-fill-r l-grow" height="22" rx="5" width="4" x="173" y="54"></rect>
+      <rect class="l-fill-r l-grow" height="22" rx="5" width="5" x="345" y="54"></rect>
+      <rect class="l-fill-r l-grow" height="22" rx="5" width="6" x="446" y="54"></rect>
+      <rect class="l-fill-r l-grow" height="22" rx="5" width="25" x="516" y="54"></rect>
+      <rect class="l-fill-r l-grow" height="22" rx="5" width="5" x="651" y="54"></rect>
+      <rect class="l-fill-a l-grow" height="22" rx="5" width="23" x="178" y="100"></rect>
+      <rect class="l-fill-a l-grow" height="22" rx="5" width="22" x="281" y="100"></rect>
+      <rect class="l-fill-a l-grow" height="22" rx="5" width="26" x="602" y="100"></rect>
+      <rect class="l-box-a l-blink" height="22" rx="5" width="26" x="655" y="100"></rect>
+    </svg>
+    <figcaption>طبق <bdi>Search Status Dashboard</bdi> گوگل. اسپم: 24 مارس، 24 ژوئن، 18 آگوست، 24 سپتامبر و 8 دسامبر. هسته: 27 مارس، 21 مه و 10 نوامبر. آپدیت هسته دسامبر 24 نوامبر از قبل اعلام شده و هنوز شروع نشده.</figcaption>
+  </figure>
+</section>
+
+<section class="l-chapter" data-short="چک لیست" id="ch15">
+  <div class="l-ch-head"><div class="l-ch-num">فصل 15</div><h2>چک لیست قبل از آپدیت هسته بعدی</h2></div>
+  <ul class="l-checks">
+    <li><span>تاریخ هیچ صفحه ای رو بدون تغییر واقعی محتوا عوض نکن، تاریخ <bdi>lastmod</bdi> سایت مپ هم همین طور.</span></li>
+    <li><span>سرعت انتشار سایت رو با سابقه خودش مقایسه کن. جهش ناگهانی تولید، بدون ارزش افزوده، همون امضای سرعته.</span></li>
+    <li><span>محتوای ترجمه شده رو فقط وقتی منتشر کن که ویرایش شده و برای مخاطب همون زبان چیزی اضافه می کنه.</span></li>
+    <li><span>چند صفحه تصادفی از سایتت رو مثل ارزیاب ببین. اگه بیشترشون ضعیفن، صفحه های خوب نجاتت نمی دن.</span></li>
+    <li><span>صفحه هایی که از موضوع اصلی سایت دورن رو هرس کن یا جدا کن، مخصوصا اگه وارد <bdi>YMYL</bdi> شدن.</span></li>
+    <li><span>هیچ متن هوش مصنوعی بدون خوندن کامل و چک کردن واقعیت ها منتشر نشه، متادیتا هم شاملشه.</span></li>
+    <li><span>نویسنده واقعی، صاحب سایت مشخص و اطلاعات تماس واقعی. اگه فروشگاه فیزیکی نداری، وانمود نکن.</span></li>
+    <li><span>اسم برندت رو با -site: جستجو کن و ببین بقیه درباره ت چی می گن.</span></li>
+    <li><span>ادعاهای تبلیغاتی صفحه محصول و لیست های مقایسه ای رو با واقعیت بسنج.</span></li>
+    <li><span>پاپ آپ و تبلیغی که جلوی محتوای اصلی رو می گیره رو بردار.</span></li>
+    <li><span>جواب سوال اصلی هر صفحه صریح، کامل و نزدیک شروع متن باشه و برای سوال های چندبخشی به همه اجزا جواب بده.</span></li>
+  </ul>
+</section>
+
+<section class="l-chapter" data-short="واژه نامه" id="gloss">
+  <div class="l-ch-head"><div class="l-ch-num"><bdi>GLOSSARY</bdi></div><h2>واژه نامه</h2></div>
+  <dl class="l-gloss">
+    <div><dt><bdi>Quality Rater Guidelines</bdi></dt><dd>راهنمای ارزیاب های انسانی کیفیت گوگل</dd></div>
+    <div><dt><bdi>Page Quality</bdi></dt><dd>نمره کیفیت صفحه که ارزیاب ها می دن، به اختصار PQ</dd></div>
+    <div><dt><bdi>Needs Met</bdi></dt><dd>نمره اینکه نتیجه چقدر نیاز کاربر رو برآورده کرده</dd></div>
+    <div><dt><bdi>YMYL</bdi></dt><dd>موضوعات حساس پول و سلامت</dd></div>
+    <div><dt><bdi>Scaled Content Abuse</bdi></dt><dd>تولید انبوه صفحه های کم ارزش، با هر ابزاری</dd></div>
+    <div><dt><bdi>Expired Domain Abuse</bdi></dt><dd>خرید دامنه منقضی برای استفاده از اعتبار قبلیش</dd></div>
+    <div><dt><bdi>Site Reputation Abuse</bdi></dt><dd>انتشار محتوای شخص ثالث روی سایت معتبر برای استفاده از اعتبارش</dd></div>
+    <div><dt><bdi>Multi-Part Query</bdi></dt><dd>سوالی که چند جزء به هم وصل داره</dd></div>
+    <div><dt><bdi>Q*</bdi></dt><dd>سیستم کیفیت مستقل از کوئری گوگل</dd></div>
+    <div><dt><bdi>NSR</bdi></dt><dd>امتیاز کیفیت سطح سایت گوگل</dd></div>
+    <div><dt><bdi>Firefly</bdi></dt><dd>سیگنال سطح سایت که سرعت انتشار رو در برش های 30 روزه نگه می داره</dd></div>
+    <div><dt class="l-fld" dir="ltr"><bdi>semanticDate</bdi></dt><dd>تاریخ برآوردی محتوای صفحه از خود متن و انکرها</dd></div>
+    <div><dt class="l-fld" dir="ltr"><bdi>bylineDate</bdi></dt><dd>تاریخ بایلاین صفحه که گوگل با سن محتوا می سنجه</dd></div>
+    <div><dt class="l-fld" dir="ltr"><bdi>lastSignificantUpdate</bdi></dt><dd>آخرین به روزرسانی معنادار صفحه</dd></div>
+    <div><dt class="l-fld" dir="ltr"><bdi>contentEffort</bdi></dt><dd>برآورد زحمت صفحه های مقاله با مدل زبانی</dd></div>
+    <div><dt class="l-fld" dir="ltr"><bdi>siteQualityStddev</bdi></dt><dd>پراکندگی نمره کیفیت صفحه های یه سایت</dd></div>
+    <div><dt class="l-fld" dir="ltr"><bdi>siteFocusScore</bdi></dt><dd>میزان تمرکز سایت روی یه موضوع</dd></div>
+    <div><dt class="l-fld" dir="ltr"><bdi>siteRadius</bdi></dt><dd>فاصله صفحه ها از مرکز موضوعی سایت</dd></div>
+    <div><dt class="l-fld" dir="ltr"><bdi>clutterScore</bdi></dt><dd>سیگنال سطح سایت در Q* برای المان های مزاحم</dd></div>
+    <div><dt class="l-fld" dir="ltr"><bdi>scamness</bdi></dt><dd>امتیاز مدل کلاهبرداری</dd></div>
+    <div><dt class="l-fld" dir="ltr"><bdi>brickAndMortarStrength</bdi></dt><dd>قدرت حضور فیزیکی کسب و کار، بدون توضیح در سند</dd></div>
+    <div><dt class="l-fld" dir="ltr"><bdi>ugcDiscussionEffortScore</bdi></dt><dd>سیگنال کیفیت صفحه های محتوای کاربران</dd></div>
+    <div><dt>آینه ارزیاب</dt><dd>نامگذاری من: هر مفهوم سند یه فیلد داده در لیک داره</dd></div>
+    <div><dt>شکاف تاریخ</dt><dd>نامگذاری من: فاصله تاریخ ادعایی با تاریخ واقعی محتوا</dd></div>
+    <div><dt>امضای سرعت</dt><dd>نامگذاری من: جهش انتشار در برش های 30 روزه</dd></div>
+    <div><dt>هزینه جواب</dt><dd>نامگذاری من: زحمتی که کاربر برای رسیدن به جواب می کشه</dd></div>
+  </dl>
+  <div class="l-note"><p>اسناد لو رفته ساختار داده رو نشون می دن نه وزن ها. وجود یه فیلد یعنی این داده ذخیره می شه، نه اینکه حتما امروز تو رتبه بندی استفاده می شه. شماره بخش ها و صفحه ها از نسخه 10 دسامبر 2026 راهنمای ارزیاب ها و توضیح فیلدها از نسخه 0.4.0 مستندات لیک برداشته شدن.</p></div>
+</section>
+</div>{% endraw %}
