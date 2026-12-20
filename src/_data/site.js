@@ -13,10 +13,10 @@ export default {
   // numbers shown on the home page, about page and author box
   stats: [
     { value: "20", label: "سال سابقه", icon: "clock", tone: "sky" },
+    { value: "3500", label: "دانشجو در 4 دوره", icon: "grad", tone: "indigo" },
     { value: "700", label: "جلسه مشاوره", icon: "users", tone: "violet" },
     { value: "45", label: "سایت ریکاوری شده", icon: "life", tone: "teal" },
     { value: "25", label: "منتورینگ", icon: "brief", tone: "rose" },
-    { value: "3500", label: "دانشجو در 4 دوره", icon: "grad", tone: "indigo" },
   ],
   social: {
     telegram: "tg://resolve?domain=ShahramRahbari",
