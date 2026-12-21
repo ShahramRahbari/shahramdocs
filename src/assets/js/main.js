@@ -118,12 +118,17 @@
       requestAnimationFrame(step);
     };
     var sio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { sio.unobserve(e.target); run(e.target); } }); }, { threshold: 0.6 });
-    counts.forEach(function (el) {
-      var r = el.getBoundingClientRect();
-      if (r.top < innerHeight && r.bottom > 0) return;
-      el.style.display = "inline-block"; el.style.minWidth = el.offsetWidth + "px";
-      el.textContent = "0"; sio.observe(el);
-    });
+    var setup = function () {
+      /* measure everything first, then write: one layout pass, no forced reflow. runs after fonts load so widths are final */
+      var vh = innerHeight;
+      var plan = counts.map(function (el) { var r = el.getBoundingClientRect(); return { el: el, seen: r.top < vh && r.bottom > 0, w: el.offsetWidth }; });
+      plan.forEach(function (p) {
+        if (p.seen) return;
+        p.el.style.display = "inline-block"; p.el.style.minWidth = p.w + "px";
+        p.el.textContent = "0"; sio.observe(p.el);
+      });
+    };
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(setup); else setup();
   }
 
   /* charts: load the interaction layer only when a chart is about to be seen */

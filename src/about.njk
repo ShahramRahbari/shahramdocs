@@ -29,7 +29,7 @@ eleventyComputed:
     <div class="container-x relative pb-10 pt-8 md:pb-14 md:pt-12">
       <nav class="crumbs" aria-label="مسیر صفحه"><a href="/">خانه</a>{{ icon("chev") }}<span aria-current="page">درباره من</span></nav>
       <div class="mt-8 grid items-center gap-8 md:grid-cols-[auto_1fr] md:gap-10">
-        <img class="avatar size-36 md:size-44" src="{{ site.author.image }}" alt="{{ site.author.name }}" width="176" height="176">
+        <img class="avatar size-36 md:size-44" src="{{ site.author.image }}" srcset="{{ site.author.srcset }}" sizes="(min-width: 768px) 176px, 144px" alt="{{ site.author.name }}" width="176" height="176">
         <div>
           <span class="kicker">مشاور سئو</span>
           <h1 class="mt-2 text-[clamp(2rem,5.4vw,3.4rem)] font-black leading-[1.35]">درباره <span class="hl">شهرام رهبری</span></h1>

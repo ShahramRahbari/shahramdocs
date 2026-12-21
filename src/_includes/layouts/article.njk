@@ -19,7 +19,7 @@ hasToc: true
         <h1 class="a-title mt-4">{{ h1 }}</h1>
         {%- if lead %}<p class="mt-5 max-w-3xl text-[1.06rem] leading-9 text-ink-2 md:text-[1.12rem]">{{ lead }}</p>{% endif %}
         <div class="meta-row mt-6">
-          <span class="text-ink"><img class="avatar size-8 !rounded-full" src="{{ site.author.thumb }}" alt="" width="32" height="32"><b>{{ site.author.name }}</b></span>
+          <span class="text-ink"><img class="avatar size-8 !rounded-full" src="{{ site.author.thumb }}" srcset="{{ site.author.srcset }}" sizes="32px" alt="" width="32" height="32"><b>{{ site.author.name }}</b></span>
           <span>{{ icon("calendar") }}انتشار {{ dateFa }}</span>
           {%- if updatedFa %}<span>{{ icon("refresh") }}آپدیت {{ updatedFa }}</span>{% endif %}
           <span>{{ icon("clock") }}{{ mins }} دقیقه مطالعه</span>
@@ -73,7 +73,7 @@ hasToc: true
 
       <section class="author-card mt-14 p-5 sm:p-7" aria-label="نویسنده">
         <div class="relative flex flex-wrap items-center gap-4">
-          <img class="avatar size-20" src="{{ site.author.thumb }}" alt="{{ site.author.name }}" width="80" height="80" loading="lazy">
+          <img class="avatar size-20" src="{{ site.author.thumb }}" srcset="{{ site.author.srcset }}" sizes="80px" alt="{{ site.author.name }}" width="80" height="80" loading="lazy">
           <div class="min-w-0 flex-1">
             <span class="kicker">نویسنده این تحلیل</span>
             <b class="mt-1 block text-xl font-black">{{ site.author.name }}</b>

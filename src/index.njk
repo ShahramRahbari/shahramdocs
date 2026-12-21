@@ -5,6 +5,7 @@ title: "تحلیل های مستند سئو | شهرام رهبری"
 description: "تحلیل الگوریتم های گوگل بر پایه پتنت ها، اسناد دادگاه و مستندات رسمی. بدون کلیشه و بدون حدس."
 h1: "تحلیل مستند الگوریتم های گوگل"
 ogImage: "/assets/og/home.png"
+preloadLatin: ["Black"]
 eleventyComputed:
   schema:
     "@context": "https://schema.org"
@@ -30,7 +31,7 @@ eleventyComputed:
           <a class="btn btn-ghost" href="/about">{{ icon("users") }}درباره من</a>
         </div>
         <div class="mt-8 flex items-center gap-3">
-          <img class="avatar size-12" src="{{ site.author.thumb }}" alt="{{ site.author.name }}" width="48" height="48">
+          <img class="avatar size-12" src="{{ site.author.thumb }}" srcset="{{ site.author.srcset }}" sizes="48px" alt="{{ site.author.name }}" width="48" height="48">
           <div class="leading-7">
             <b class="block">{{ site.author.name }}</b>
             <span class="text-[.9rem] text-ink-3">مشاور سئو و تحلیلگر الگوریتم های گوگل</span>

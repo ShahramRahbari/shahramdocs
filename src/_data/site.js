@@ -8,6 +8,8 @@ export default {
     url: "https://shahramseo.com",
     image: "/assets/img/shahram-rahbari.jpg",
     thumb: "/assets/img/shahram-rahbari-240.jpg",
+    // right-sized avatar files; the browser picks one from the sizes attribute of each <img>
+    srcset: "/assets/img/shahram-rahbari-64.webp 64w, /assets/img/shahram-rahbari-96.webp 96w, /assets/img/shahram-rahbari-160.webp 160w, /assets/img/shahram-rahbari-240.webp 240w, /assets/img/shahram-rahbari-352.webp 352w",
     sameAs: ["https://t.me/ShahramRahbari", "https://www.linkedin.com/in/shahramrahbari", "https://shahramseo.com"],
   },
   // numbers shown on the home page, about page and author box
