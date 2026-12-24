@@ -62,11 +62,14 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("json", (v) => JSON.stringify(v));
   eleventyConfig.addFilter("domain", (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } });
 
-  // reading time: Persian ~180 words per minute, ignoring markup and charts
+  // reading time: ~230 words per minute, ignoring markup, charts, inline CSS/JS and the sources list
   eleventyConfig.addFilter("readingTime", (html = "") => {
-    const text = html.replace(/<svg[\s\S]*?<\/svg>/g, " ").replace(/<[^>]+>/g, " ");
+    const cut = html.search(/<(?:section|div)[^>]*class="[^"]*\b(?:l-sources-sec|l-srcbox)\b/);
+    const text = (cut > 0 ? html.slice(0, cut) : html)
+      .replace(/<(svg|style|script)\b[\s\S]*?<\/\1>/g, " ")
+      .replace(/<[^>]+>/g, " ");
     const words = text.split(/\s+/).filter(Boolean).length;
-    return Math.max(1, Math.round(words / 180));
+    return Math.max(1, Math.round(words / 230));
   });
 
 
