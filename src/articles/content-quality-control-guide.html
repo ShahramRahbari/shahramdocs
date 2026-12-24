@@ -3,352 +3,566 @@ slug: content-quality-control-guide
 title: "راهنمای جامع تولید و کنترل کیفیت محتوا"
 description: "چک لیست تولید محتوا و فرم کنترل کیفیت نهایی برای تیم محتوا و سئو، با ترتیب کار، تفکیک نقش نویسنده و متخصص سئو و یه مثال عملی"
 h1: "راهنمای جامع تولید و کنترل کیفیت محتوا"
-lead: "چک لیست تولید محتوا و فرم کنترل کیفیت نهایی برای تیم محتوا و سئو، با ترتیب کار، تفکیک نقش نویسنده و متخصص سئو و یه مثال عملی"
+lead: "بیشتر مقاله ها موقع نوشتن خراب نمیشن. یا قبلش کسی نپرسیده کاربر دقیقا دنبال چیه، یا بعدش کسی متن رو برای اصلاح به نویسنده برنگردونده. تو این راهنما از تهیه بریف محتوا تا انتشار مقاله، قدم به قدم پیش میریم و مشخص میکنیم هر کاری با کیه."
 topic: content
 date: 2026-10-18
+updated: 2026-12-24
 ogImage: /assets/og/content-quality-control-guide.png
 toc:
-  - { id: "layer1", label: "لایه 1 چک‌ لیست ساده تولید محتوای خوب" }
-  - { id: "layer2", label: "لایه 2 راهنمای تولید محتوا؛ چطور این چک‌لیست را اجرا کنیم؟" }
-  - { id: "layer3", label: "لایه 3 SEO & Content Quality Control" }
-  - { id: "finalqc", label: "فرم اجرایی کنترل کیفیت نهایی متخصص سئو" }
-  - { id: "dont", label: "تمرکز تیم چیزهایی که نباید وقت تیم را بگیرند" }
-  - { id: "workflow", label: "فرآیند استاندارد ترتیب درست کار" }
-  - { id: "roles", label: "تفکیک مسئولیت تفاوت نقش نویسنده و متخصص سئو" }
-  - { id: "example", label: "مثال عملی «تعمیر جک S5»" }
-  - { id: "mapping", label: "کنترل کامل نگاشت مفاهیم اصلی به این سیستم" }
-  - { id: "golden", label: "قانون نهایی پنج سؤال طلایی" }
-  - { id: "s11", label: "منابع و مراجع" }
+  - { id: "tldr", label: "اگه وقت نداری" }
+  - { id: "ch1", label: "مسیر مقاله" }
+  - { id: "ch2", label: "بریف محتوا" }
+  - { id: "ch3", label: "موقع نوشتن" }
+  - { id: "ch4", label: "چک لیست نویسنده" }
+  - { id: "ch5", label: "فرم کنترل کیفیت" }
+  - { id: "ch6", label: "راستی آزمایی" }
+  - { id: "ch7", label: "هوش مصنوعی و استوک" }
+  - { id: "ch8", label: "کارهای وقت گیر" }
+  - { id: "ch9", label: "به روزرسانی" }
+  - { id: "ch10", label: "مثال کامل" }
+  - { id: "gloss", label: "واژه نامه" }
+  - { id: "final", label: "پنج سوال آخر" }
+sources:
+  - type: doc
+    title: "Creating helpful, reliable, people-first content"
+    desc: "سوال های ارزیابی محتوا، نشونه های هشدار و تغییر تاریخ صفحه"
+    url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+  - type: doc
+    title: "SEO Starter Guide"
+    desc: "عنوان، تیترها، طول متن، آدرس صفحه، متن جایگزین و E-E-A-T"
+    url: "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+  - type: doc
+    title: "Spam policies for Google web search"
+    desc: "تکرار کلمات، تولید انبوه محتوا و صفحه های همکاری در فروش"
+    url: "https://developers.google.com/search/docs/essentials/spam-policies"
+  - type: doc
+    title: "Using generative AI content"
+    desc: "بررسی دستی خروجی هوش مصنوعی قبل از انتشار"
+    url: "https://developers.google.com/search/docs/fundamentals/using-gen-ai-content"
+  - type: doc
+    title: "Control your snippets in search results"
+    desc: "متن نتیجه جستجو و نقش توضیحات متا"
+    url: "https://developers.google.com/search/docs/appearance/snippet"
+  - type: doc
+    title: "Google image SEO best practices"
+    desc: "عکس ها و متن جایگزین"
+    url: "https://developers.google.com/search/docs/appearance/google-images"
+  - type: pat
+    title: "Contextual estimation of link information gain"
+    desc: "تعریف Information Gain تو پتنت گوگل"
+    url: "https://patents.google.com/patent/US12013887B2/en"
 ---
 {% raw %}<div class="lg">
-<section class="l-section" id="layer1">
-<h2><span>لایه 1<br/></span>چک  لیست ساده تولید محتوای خوب</h2>
-<p>اگر وقت کمی دارید، قبل از انتشار فقط به این 10 سؤال جواب دهید. اگر جواب اکثر آنها «بله» است، احتمالا مسیر درستی را طی کرده اید.</p>
-<h3>1. آیا دقیقا می دانیم مخاطب این صفحه چه می خواهد؟</h3>
-<p>قبل از نوشتن باید هدف واقعی کاربر از جستجو را بفهمیم. معنی کلمه کلیدی به تنهایی کافی نیست.</p>
-<h3>2. آیا جواب اصلی سؤال کاربر را سریع به او می دهیم؟</h3>
-<p>مخاطب نباید برای رسیدن به پاسخ، مجبور شود چندین پاراگراف مقدمه بخواند.</p>
-<div class="l-quote">قاعده ساده: <strong>اول جواب، بعد توضیح.</strong></div>
-<h3>3. آیا موضوع را کامل و از زوایای لازم پوشش داده ایم؟</h3>
-<p>باید ببینیم کاربر برای تصمیم گیری یا انجام کار موردنظرش به چه اطلاعات دیگری نیاز دارد.</p>
-<h3>4. آیا چیز ارزشمندی به اطلاعات موجود اضافه کرده ایم؟</h3>
-<p>محتوا نباید صرفا نسخه دیگری از مطالب رقبا باشد.</p>
-<h3>5. آیا تجربه واقعی، داده اختصاصی یا اطلاعات دست اول داریم؟</h3>
-<p>تجربه پروژه، آمار فروش، قیمت های واقعی، عکس واقعی، نتایج آزمایش، نظر متخصص و داده داخلی می توانند محتوا را متمایز کنند.</p>
-<h3>6. آیا متن برای انسان نوشته شده، نه فقط برای موتور جستجو؟</h3>
-<p>از تکرار غیرطبیعی کلمات کلیدی، متن مصنوعی، پاراگراف های بی فایده و پر کردن متن برای رسیدن به تعداد کلمه مشخص خودداری کنید.</p>
-<h3>7. آیا ساختار صفحه واضح است؟</h3>
-<p>عنوان اصلی، زیرعنوان ها و ترتیب مطالب باید مسیر منطقی موضوع را نشان دهند.</p>
-<h3>8. آیا هر پاراگراف یک کار مشخص انجام می دهد؟</h3>
-<p>هر پاراگراف باید حداقل یک سؤال یا نیاز مشخص را پاسخ دهد.</p>
-<h3>9. آیا اطلاعات مهم را بررسی کرده ایم؟</h3>
-<p>اعداد، قیمت ها، تاریخ ها، آمار، مشخصات فنی، نام ها و ادعاهای مهم باید قبل از انتشار بررسی شوند.</p>
-<h3>10. آیا اگر خودمان کاربر بودیم، از این صفحه راضی می شدیم؟</h3>
-<p>صفحه را یک بار بدون نگاه کردن از زاویه نویسنده، فقط از دید کاربر بخوانید.</p>
-<h3>چک لیست 2 دقیقه ای</h3>
-<div class="l-checklist">
-<div class="l-check">هدف جستجو مشخص است.</div><div class="l-check">سؤال اصلی پاسخ داده شده.</div>
-<div class="l-check">پاسخ اصلی زود ارائه شده.</div><div class="l-check">موضوع به اندازه کافی پوشش داده شده.</div>
-<div class="l-check">سؤالات مرتبط مهم پاسخ داده شده اند.</div><div class="l-check">اطلاعات ارزشمند یا جدید وجود دارد.</div>
-<div class="l-check">متن صرفا بازنویسی رقبا نیست.</div><div class="l-check">اعداد و تاریخ ها بررسی شده اند.</div>
-<div class="l-check">ادعاهای مهم پشتوانه دارند.</div><div class="l-check">Title و Headingها منطقی اند.</div>
-<div class="l-check">زبان و لوکیشن با مخاطب هماهنگ است.</div><div class="l-check">متن اضافی و کش دار نیست.</div>
-</div>
-</section>
-<div aria-hidden="true" class="l-cut">
-<svg preserveAspectRatio="none" viewBox="0 0 200 20">
-<line class="l-cut-line" pathLength="100" x1="0" x2="200" y1="10" y2="10"></line>
-<circle class="l-cut-dot" cx="100" cy="10" r="3.5"></circle>
-</svg>
-</div>
-<section class="l-section" id="layer2">
-<h2><span>لایه 2<br/></span>راهنمای تولید محتوا، چطور این چک لیست را اجرا کنیم؟</h2>
-<h3>1. Search Intent چیست؟</h3>
-<p>منظور از Search Intent این است که کاربر چرا این عبارت را جستجو کرده و واقعا دنبال چه چیزی است.</p>
-<p>مثلا «تعمیر جک S5» می تواند نیاز به خدمات، قیمت، علائم خرابی، عیب یابی یا پیدا کردن تعمیرگاه داشته باشد. باید SERP و نوع نتایج غالب را بررسی کنیم.</p>
-<div class="l-tip"><strong>خروجی مورد انتظار:</strong> قبل از نوشتن بتوانیم بگوییم «کاربری که این عبارت را جستجو می کند، عمدتا می خواهد ...»</div>
-<h3>2. جواب اصلی را بالای صفحه قرار دهید</h3>
-<p>مقدمه نباید مانع رسیدن کاربر به جواب شود. اطلاعات تکمیلی را بعد از پاسخ اولیه ارائه کنید.</p>
-<h3>3. Semantic Relevance چیست؟</h3>
-<p>یعنی صفحه فقط به یک کلمه کلیدی محدود نباشد و از نظر مفهومی با موضوع اصلی ارتباط کامل داشته باشد. هدف، پوشش واقعی موضوع است، نه تکرار اجباری کلمات.</p>
-<h3>4. Topical Authority چیست؟</h3>
-<p>در این چارچوب، Topical Authority یک امتیاز رسمی و قابل مشاهده در گوگل نیست، منظور، پوشش منسجم و عمیق یک حوزه در سطح سایت است. کیفیت و ارتباط صفحات مهم تر از صرفا زیاد بودن تعداد مقالات است.</p>
-<h3>5. Information Gain چیست؟</h3>
-<p>سؤال اصلی این است: <strong>کاربر بعد از خواندن این صفحه چه چیزی می داند که قبل از ورود نمی دانست؟</strong></p>
-<p>داده اختصاصی، تجربه واقعی، مطالعه موردی، تست، مقایسه، جدول اختصاصی و تحلیل می توانند Information Gain ایجاد کنند.</p>
-<h3>6. First-Party Data چیست؟</h3>
-<p>داده ای است که خود کسب وکار یا مجموعه تولیدکننده در اختیار دارد یا تولید کرده است، مانند داده فروش، پرسش های مشتریان، نتایج پروژه ها و تجربه تیم فنی.</p>
-<h3>7. محتوای Original با Rewrite چه فرقی دارد؟</h3>
-<p>منظور از Rewrite صرفا تغییر جملات منابع موجود است. محتوای Original علاوه بر تحقیق، تحلیل، تجربه، داده، مثال یا نتیجه گیری اختصاصی دارد.</p>
-<h3>8. تجربه واقعی را وارد محتوا کنید</h3>
-<p>تجربه متخصص یا کسب وکار می تواند چیزی به متن اضافه کند که در منابع عمومی پیدا نمی شود. تجربه باید صادقانه و در جای درست ارائه شود.</p>
-<h3>9. ساختار Headingها</h3>
-<p>تگ H1 باید موضوع اصلی صفحه را مشخص کند و H2/H3ها باید ساختار منطقی موضوع را نشان دهند، نه اینکه صرفا برای درج Keyword ساخته شوند.</p>
-<h3>10. Title باید دقیقا با موضوع صفحه هماهنگ باشد</h3>
-<p>عنوان نباید چیزی را وعده دهد که صفحه ارائه نمی کند. تگ Title باید انتظار درستی در ذهن کاربر ایجاد کند.</p>
-<h3>11. H1 چه نقشی دارد؟</h3>
-<p>تگ H1 عنوان اصلی محتوای صفحه است و در صورت طبیعی بودن، می تواند شامل موضوع یا کلمه کلیدی اصلی باشد.</p>
-<h3>12. هر پاراگراف باید مستقل و مفید باشد</h3>
-<p>هر پاراگراف بهتر است یک وظیفه مشخص داشته باشد و چیزی به پاسخ اضافه کند.</p>
-<h3>13. Passage-Level Relevance چیست؟</h3>
-<p>بخش های مختلف یک صفحه نیز باید به صورت مستقل اطلاعات مفید و مرتبط ارائه کنند. هر بخش باید دلیل مشخصی برای حضور در صفحه داشته باشد.</p>
-<h3>14. زبان و لوکیشن محتوا</h3>
-<p>زبان، کشور، شهر، واحد پول، شرایط بازار و اصطلاحات باید با مخاطب واقعی هماهنگ باشند.</p>
-<h3>15. سؤال های مرتبط</h3>
-<p>کاربر معمولا فقط یک سؤال ندارد. مسیر فکری او را دنبال کنید، اما قرار نیست هر سؤال مرتبطی در همان صفحه پاسخ داده شود، گاهی صفحه جداگانه و لینک داخلی بهتر است.</p>
-<h3>16. به روزرسانی</h3>
-<p>قیمت ها، قوانین، آمار، محصولات، خدمات و سایر اطلاعات تغییرپذیر باید دوره ای بررسی شوند.</p>
-<h3>17. نویسنده و اعتبار</h3>
-<p>در موضوعات تخصصی مشخص بودن نویسنده، تخصص و در صورت نیاز بررسی متخصص حوزه، به اعتمادپذیری محتوا کمک می کند.</p>
-<h3>18. Fact Checking</h3>
-<p>اعداد، تاریخ ها، آمار، مشخصات فنی، نقل قول ها و ادعاهای حساس باید بررسی شوند.</p>
-<h3>19. تعداد کلمات معیار کیفیت نیست</h3>
-<p>هدف حل مسئله کاربر است، نه رسیدن به عدد مشخصی از کلمات.</p>
-<h3>20. تصویر و Alt Text</h3>
-<p>تصویر باید در درجه اول برای کاربر مفید باشد. متن Alt Text نیز باید توصیفی و طبیعی باشد، نه اینکه برای Keyword Stuffing استفاده شود.</p>
-<h3>21. تصویر استوک</h3>
-<p>استوک بودن تصویر به خودی خود مسئله اصلی نیست، مسئله این است که آیا تصویر ارزش واقعی به کاربر اضافه می کند یا فقط صفحه را پر می کند.</p>
-<h3>22. استفاده از هوش مصنوعی</h3>
-<p>مشکل اصلی استفاده از AI نیست، مشکل، انتشار خروجی خام، عمومی، تکراری یا بررسی نشده است. خروجی AI باید Fact Check و توسط انسان مسئول بررسی شود.</p>
-<h3>23. Affiliate Content</h3>
-<p>وجود Affiliate به خودی خود معیار کیفیت نیست. مسئله این است که آیا صفحه واقعا به تصمیم کاربر کمک می کند یا فقط برای دریافت کمیسیون ساخته شده است.</p>
-</section>
-<div aria-hidden="true" class="l-cut">
-<svg preserveAspectRatio="none" viewBox="0 0 200 20">
-<line class="l-cut-line" pathLength="100" x1="0" x2="200" y1="10" y2="10"></line>
-<circle class="l-cut-dot" cx="100" cy="10" r="3.5"></circle>
-</svg>
-</div>
-<section class="l-section" id="layer3">
-<h2><span>لایه 3<br/></span>SEO &amp; Content Quality Control</h2>
-<p>این لایه برای متخصص سئو، ویراستار و مسئول کنترل کیفیت است، اما توضیحات آن به گونه ای نوشته شده که فردی با دانش متوسط نیز بتواند آن را یاد بگیرد و اجرا کند.</p>
-<h3>1. بررسی Search Intent</h3>
-<p><strong>سؤال کنترل:</strong> آیا محتوا دقیقا با هدف غالب کاربر مطابقت دارد؟</p>
-<ol><li>ابتدا Keyword را جستجو کنید.</li><li>نتایج اصلی را بررسی کنید.</li><li>نوع صفحات را دسته بندی کنید.</li><li>حالا Intent غالب را مشخص کنید.</li><li>صفحه خودتان را با آن مقایسه کنید.</li></ol>
-<h3>2. بررسی Topic Coverage</h3>
-<p>برای موضوع یک Topic Map بسازید: موضوع اصلی ← زیرموضوع ها ← سؤالات مرتبط ← نیازهای بعدی کاربر.</p>
-<p>پوشش کامل یعنی تمام اطلاعات ضروری برای حل مسئله کاربر، نه تمام چیزهایی که می توان درباره موضوع گفت.</p>
-<h3>3. Semantic Relevance</h3>
-<p>عنوان، مقدمه، Headingها، پاراگراف ها، تصاویر، FAQ و لینک ها باید در خدمت موضوع صفحه باشند.</p>
-<div class="l-tip"><strong>تست ساده:</strong> هر پاراگراف را جدا بخوانید و بپرسید «این پاراگراف چه چیزی به کاربر اضافه می کند؟»</div>
-<h3>4. Information Gain</h3>
-<p>بررسی کنید آیا صفحه داده اختصاصی، تجربه واقعی، مطالعه موردی، تست، مقایسه، عکس واقعی، جدول اختصاصی یا تحلیل دارد.</p>
-<div class="l-score">
-<div><b>0</b>بدون ارزش افزوده</div>
-<div><b>1</b>ارزش بسیار محدود</div>
-<div><b>2</b>چند نکته اضافه</div>
-<div><b>3</b>ارزش افزوده قابل توجه</div>
-<div><b>4–5</b>ارزش دست اول قوی</div>
-</div>
-<p class="l-small">این امتیاز صرفا معیار داخلی کنترل کیفیت است و امتیاز رسمی گوگل نیست.</p>
-<h3>5. Original Research &amp; First-Party Data</h3>
-<p>از خود کسب وکار بپرسید: «شما درباره این موضوع چه چیزی می دانید که در اینترنت به راحتی پیدا نمی شود؟» سپس بررسی کنید آیا واقعا این اطلاعات وارد صفحه شده است.</p>
-<h3>6. Originality</h3>
-<p>ساختار مشابه رقبا، مثال های یکسان، جملات عمومی و نبود تجربه یا تحلیل می تواند نشانه Rewrite ضعیف باشد.</p>
-<h3>7. Topical Authority و جایگاه صفحه</h3>
-<p>این مورد در سطح کل سایت بررسی می شود: صفحه چه جایگاهی در Topic Cluster دارد؟ چه صفحات مکملی وجود دارند؟ چه موضوعاتی هنوز پوشش داده نشده اند؟</p>
-<h3>8. Internal Linking</h3>
-<p>هر لینک داخلی باید رابطه موضوعی واقعی داشته باشد و به کاربر کمک کند. تعداد لینک به تنهایی هدف نیست.</p>
-<h3>9. Passage-Level Relevance</h3>
-<p>هر بخش مهم باید موضوع مشخص، پاسخ مشخص و ارتباط روشن با موضوع اصلی داشته باشد.</p>
-<h3>10. Title / H1 / Headings</h3>
-<ul><li>تگ Title با Intent هماهنگ است.</li><li>عنوان اصلی یا H1 موضوع صفحه را روشن می کند.</li><li>تگ های H2/H3 مسیر منطقی موضوع را نشان می دهند.</li><li>ساختار Headingها صرفا برای Keyword Insertion ایجاد نشده است.</li></ul>
-<h3>11. Localization</h3>
-<p>زبان، کشور، شهر، واحد پول، قوانین، شرایط بازار و اصطلاحات مخاطب را بررسی کنید.</p>
-<h3>12. Credibility / Author</h3>
-<p>نویسنده، تخصص و در موضوعات حساس، بررسی متخصص حوزه را ارزیابی کنید.</p>
-<h3>13. Fact Checking</h3>
-<table data-stack=""><thead><tr><th>ادعا</th><th>نوع</th><th>منبع</th><th>وضعیت</th></tr></thead>
-<tbody><tr><td data-label="ادعا">قیمت X</td><td data-label="نوع">قیمت</td><td data-label="منبع">منبع رسمی</td><td data-label="وضعیت">بررسی شود</td></tr>
-<tr><td data-label="ادعا">توان Y</td><td data-label="نوع">مشخصات فنی</td><td data-label="منبع">کاتالوگ</td><td data-label="وضعیت">بررسی شود</td></tr>
-<tr><td data-label="ادعا">آمار Z</td><td data-label="نوع">آماری</td><td data-label="منبع">گزارش اصلی</td><td data-label="وضعیت">بررسی شود</td></tr></tbody></table>
-<h3>14. Freshness</h3>
-<p>اطلاعات تغییرپذیر مثل قیمت، قوانین، آمار، محصولات، خدمات و موجودی باید دوره ای بررسی شوند.</p>
-<h3>15. تجربه کاربری</h3>
-<ul><li>جواب اصلی قابل مشاهده است.</li><li>پاراگراف ها قابل خواندن اند.</li><li>ساختار Headingها واضح است.</li><li>جدول ها کاربردی اند.</li><li>تصاویر کمک می کنند.</li><li>عناصر مزاحم صفحه کنترل شده اند.</li></ul>
-<h3>16. Keyword Usage</h3>
-<p>هدف استفاده طبیعی از زبان موضوع است، نه رسیدن به درصد مشخصی از Keyword Density.</p>
-<h3>17. URL</h3>
-<p>آدرس یا URL بهتر است کوتاه، قابل فهم، پایدار و مرتبط با موضوع باشد. ساختار سایت را فقط برای قرار دادن Keyword در URL خراب نکنید.</p>
-<h3>18. Exact Match Domain</h3>
-<p>دامنه دقیقا مطابق با کلمه کلیدی نباید به عنوان جایگزین استراتژی محتوایی، برند و کیفیت سایت در نظر گرفته شود.</p>
-<h3>19. Meta Description</h3>
-<p>تگ Meta Description را عامل مستقیم رتبه بندی تلقی نکنید، اما برای توضیح صفحه و کمک به نمایش و کلیک کاربر می تواند مفید باشد.</p>
-<h3>20. Alt Text</h3>
-<p>متن Alt باید توصیفی و طبیعی باشد. از Keyword Stuffing پرهیز کنید.</p>
-<h3>21. AI Content QC</h3>
-<ul><li>آیا Fact Check انجام شده؟</li><li>تجربه واقعی وارد شده؟</li><li>مثال ها واقعی اند؟</li><li>ادعای ساختگی وجود ندارد؟</li><li>متن کلیشه ای نیست؟</li><li>متخصص انسانی بررسی کرده؟</li></ul>
-<h3>22. Stock Image QC</h3>
-<p>برای هر تصویر بپرسید: «آیا این تصویر اطلاعات یا تجربه ای به کاربر اضافه می کند؟»</p>
-<h3>23. Affiliate Content QC</h3>
-<p>بررسی کنید صفحه واقعا به تصمیم کاربر کمک می کند، اطلاعات مستقل دارد و صرفا فهرست لینک های Affiliate نیست.</p>
-</section>
-<div aria-hidden="true" class="l-cut">
-<svg preserveAspectRatio="none" viewBox="0 0 200 20">
-<line class="l-cut-line" pathLength="100" x1="0" x2="200" y1="10" y2="10"></line>
-<circle class="l-cut-dot" cx="100" cy="10" r="3.5"></circle>
-</svg>
-</div>
-<section class="l-section" id="finalqc">
-<h2><span>فرم اجرایی </span>کنترل کیفیت نهایی متخصص سئو </h2>
-<div class="l-checklist">
-<div class="l-check">Search Intent صحیح</div><div class="l-check">Topic Coverage کافی</div>
-<div class="l-check">Semantic Relevance مناسب</div><div class="l-check">Information Gain مشخص</div>
-<div class="l-check">Originality مناسب</div><div class="l-check">First-Party Data بررسی شد</div>
-<div class="l-check">جایگاه صفحه در Topic Cluster مشخص است</div><div class="l-check">Internal Linking منطقی است</div>
-<div class="l-check">Title / H1 / H2 / H3 صحیح است</div><div class="l-check">Localization مناسب است</div>
-<div class="l-check">Author / Expertise بررسی شد</div><div class="l-check">Fact Check انجام شد</div>
-<div class="l-check">Freshness بررسی شد</div><div class="l-check">UX بررسی شد</div>
-<div class="l-check">AI Content کنترل شد</div><div class="l-check">Media و Alt کنترل شد</div>
-</div>
-</section>
-<div aria-hidden="true" class="l-cut">
-<svg preserveAspectRatio="none" viewBox="0 0 200 20">
-<line class="l-cut-line" pathLength="100" x1="0" x2="200" y1="10" y2="10"></line>
-<circle class="l-cut-dot" cx="100" cy="10" r="3.5"></circle>
-</svg>
-</div>
-<section class="l-section" id="dont">
-<h2><span>تمرکز تیم<br/></span>چیزهایی که نباید وقت تیم را بگیرند</h2>
-<ul>
-<li><strong>وسواس روی تعداد کلمات:</strong> هدف حل مسئله کاربر است.</li>
-<li><strong>تکرار کلمه کلیدی:</strong> Keyword Density هدف تولید محتوا نیست.</li>
-<li><strong>وسواس بیش از حد روی Meta Description:</strong> مفید است، اما نباید زمان تیم را از محتوای اصلی بگیرد.</li>
-<li><strong>Keyword در URL:</strong> اگر URL منطقی است خوب است، اما ساختار سایت را برای آن خراب نکنید.</li>
-<li><strong dir="ltr">Exact Match Domain:</strong> نام دامنه به تنهایی استراتژی سئو نیست.</li>
-<li><strong>Alt Text به عنوان ترفند رتبه گیری:</strong> درست بنویسید، اما روی آن به عنوان عامل اصلی رتبه حساب نکنید.</li>
-<li><strong>تصاویر استوک صرفا برای پر کردن صفحه:</strong> تصویر باید کاربرد داشته باشد.</li>
-<li><strong>تولید انبوه محتوای AI بدون کنترل:</strong> تعداد زیاد مقاله جای کیفیت را نمی گیرد.</li>
+<style>
+.sdm{--ro:var(--sd-rose,#fb7185);--bl:var(--sd-sky,#38bdf8);--gr:var(--sd-emerald,#34d399);--nu:var(--sd-ink-3,#8b95a9);--am:var(--sd-amber,#fbbf24);--i:var(--sd-ink,#e8ecf3);--i2:var(--sd-ink-2,#b3bccb);--ln:var(--sd-line,#222d42);--l2:var(--sd-line-2,#314060);--s1:var(--sd-surface,#111722);--s2:var(--sd-surface-2,#172030);direction:rtl;background:var(--s1);border:1px solid var(--ln);border-radius:18px;padding:18px;margin:28px 0;color:var(--i)}
+.sdm *{box-sizing:border-box}
+.sdm-h{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.lg .sdm-t{margin:0;font-weight:800;font-size:1.08rem;line-height:1.8}
+.lg .sdm-sub{margin:2px 0 14px;font-size:.88rem;line-height:1.8;color:var(--i2)}
+.sdm-b{flex:none;visibility:hidden;min-width:104px;min-height:44px;padding:0 14px;border:1px solid var(--l2);border-radius:12px;background:transparent;color:var(--i);font-weight:700;font-size:.84rem;line-height:1;font-family:inherit;cursor:pointer}
+.sdm.js .sdm-b{visibility:visible}
+.sdm button:focus-visible{outline:2px solid var(--am);outline-offset:2px}
+/* توضیح ها همه روی یه خونه، بدون اسکرول */
+.lg .sdm-c{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
+.lg .sdm-c>li{margin:0;position:relative;overflow:hidden;background:var(--s2);border:1px solid var(--am);border-radius:14px;padding:18px 16px 16px;display:grid;gap:6px 24px;align-content:start}
+.lg .sdm-c>li::before{content:none}
+.js .sdm-c>li{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .35s,visibility .35s}
+.js .sdm-c>li.on{visibility:visible;opacity:1}
+.sdm-g{position:absolute;inset:0 0 auto;height:4px;background:var(--am);transform:scaleX(0);transform-origin:right}
+.on>.sdm-g{transform:none}.go .on>.sdm-g{animation:sdmg 6.5s linear both}
+@keyframes sdmg{from{transform:scaleX(0)}to{transform:none}}
+.sdm.off *,.sdm.off *::after{animation-play-state:paused!important}
+.lg .sdm-c b.n{font-weight:800;font-size:1.02rem;line-height:1.7}
+.lg .sdm-c p{margin:0;font-size:.94rem;line-height:2;color:var(--i2)}
+.lg .sdm-c p strong{color:var(--i);font-weight:800}
+.lg .sdm-c p.x{border-top:1px dashed var(--l2);padding-top:8px;color:var(--i)}
+.lg .sdm figcaption{margin-top:14px;font-size:.84rem;line-height:1.95;color:var(--i2)}
+@media (min-width:44.01rem){.lg .sdm-c>li.two{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.lg .sdm-c>li.two b.n{grid-column:1/-1}.lg .sdm-c>li.two p.x{border-top:0;padding-top:0;border-inline-start:1px dashed var(--l2);padding-inline-start:20px}}
+@media (max-width:44rem){.sdm{padding:14px}}
+/* مسیر مقاله */
+.sdw{position:relative;height:300px;border-radius:14px;background:var(--s2);overflow:hidden}
+.sdw-l{position:absolute;inset-inline:0;height:50%;padding:10px 14px;font-size:.82rem;font-weight:800;color:var(--i2)}
+.sdw-l+.sdw-l{top:50%;border-top:1px dashed var(--l2);display:flex;align-items:flex-end}
+.sdw svg{position:absolute;inset:0;width:100%;height:100%}.sdw svg.v{display:none}
+.sdw path{fill:none;stroke:var(--l2);stroke-width:3;vector-effect:non-scaling-stroke;stroke-linecap:round;transition:stroke .5s}
+.sdw path.done{stroke:var(--am)}
+.sdw button{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-26px);display:grid;justify-items:center;gap:4px;width:15.6%;min-height:78px;padding:8px 4px;border:1px solid transparent;border-radius:14px;background:transparent;color:var(--i);font-family:inherit;font-size:.86rem;font-weight:700;line-height:1.55;cursor:pointer;transition:border-color .35s,background .35s}
+.sdw button i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:.95rem;background:var(--s1);border:2px solid var(--l2);transition:background .4s,border-color .4s,color .4s}
+.sdw button.done i{border-color:var(--am)}
+.sdw button.on{background:var(--s1);border-color:var(--am)}
+.sdw button.on i{background:var(--am);border-color:var(--am);color:var(--s1)}
+.go .sdw button.on i{animation:sdwp 1.8s ease-out infinite}
+@keyframes sdwp{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--am) 55%,transparent)}70%,100%{box-shadow:0 0 0 12px transparent}}
+@media (max-width:44rem){
+.sdw{height:440px}.sdw svg.h{display:none}.sdw svg.v{display:block}
+.sdw-l{inset:0 0 0 50%;height:auto;text-align:center;padding:10px 4px}
+.sdw-l+.sdw-l{inset:0 50% 0 0;border-top:0;border-inline-start:1px dashed var(--l2);display:block}
+.sdw button{left:var(--y2);top:var(--x2);transform:translate(-50%,-50%);width:46%;min-height:52px;grid-template-columns:auto auto;align-items:center;justify-content:center;gap:8px;padding:6px 8px;background:var(--s2);border-color:var(--ln)}
+.sdw button i{width:28px;height:28px;font-size:.85rem}}
+/* جدول ها بدون اسکرول */
+.lg table.sdt{display:table;width:100%;min-width:0;table-layout:fixed;border-collapse:separate;border-spacing:0;margin:22px 0;border:1px solid var(--sd-line);border-radius:16px;overflow:hidden;background:var(--sd-surface);font-size:.95rem}
+.lg table.sdt :is(th,td){padding:14px 16px;text-align:start;vertical-align:top;line-height:1.9;white-space:normal;overflow-wrap:anywhere;border:0;border-bottom:1px solid var(--sd-line);background:transparent;color:var(--sd-ink-2);position:static}
+.lg table.sdt thead th{background:var(--sd-surface-2);color:var(--sd-ink);font-weight:800;font-size:.9rem}
+.lg table.sdt tbody th{color:var(--sd-ink);font-weight:800}
+.lg table.sdt tr:last-child>*{border-bottom:0}
+.lg table.sdt td.k{position:relative;padding-inline-start:44px!important}
+.sdt .k::before{content:""!important;display:block!important;position:absolute;inset-inline-start:15px;top:18px;width:18px;height:18px;border-radius:50%;background:var(--q);-webkit-mask:var(--m) center/18px no-repeat;mask:var(--m) center/18px no-repeat}
+.sdt .ok{--q:var(--sd-emerald);--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath fill-rule='evenodd' d='M9 0a9 9 0 100 18A9 9 0 009 0zM7.8 12.9L4.2 9.3l1.3-1.3 2.3 2.3 4.8-4.8 1.3 1.3z'/%3E%3C/svg%3E")}
+.sdt .no{--q:var(--sd-rose);--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath fill-rule='evenodd' d='M9 0a9 9 0 100 18A9 9 0 009 0zm3.9 11.6l-1.3 1.3L9 10.3l-2.6 2.6-1.3-1.3L7.7 9 5.1 6.4l1.3-1.3L9 7.7l2.6-2.6 1.3 1.3L10.3 9z'/%3E%3C/svg%3E")}
+@media (max-width:44rem){
+.lg table.sdt,.lg table.sdt tbody{display:grid;gap:12px;border:0;background:transparent;border-radius:0;overflow:visible}
+.lg table.sdt thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.lg table.sdt tr{display:block;border:1px solid var(--sd-line);border-radius:16px;background:var(--sd-surface);overflow:hidden}
+.lg table.sdt tbody th{display:block;background:var(--sd-surface-2);padding:11px 16px;font-size:1rem}
+.lg table.sdt td{display:block;border-bottom:0;padding:11px 16px}
+.lg table.sdt td+td{border-top:1px dashed var(--sd-line)}
+.lg table.sdt td small{display:block;font-size:.8rem;font-weight:700;color:var(--sd-ink-3);line-height:1.7}}
+@media (min-width:44.01rem){.sdt td small{display:none}}
+/* دکمه های بالای نمودار */
+.sdm-k{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.sdm-k button{flex:1 1 auto;min-height:44px;padding:6px 14px;border:1px solid var(--ln);border-radius:12px;background:var(--s2);color:var(--i2);font-family:inherit;font-weight:700;font-size:.88rem;line-height:1.5;cursor:pointer;transition:border-color .35s,color .35s,background .35s}
+.sdm-k button.on{border-color:var(--am);color:var(--i);background:color-mix(in srgb,var(--am) 14%,var(--s2))}
+/* جای هر سوال */
+.sdp{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.sdp>div{display:grid;gap:12px;align-content:space-between}
+.sdp section{border:1px solid var(--ln);border-radius:14px;background:var(--s2);overflow:hidden}
+.sdp section>b{display:block;padding:10px 14px;font-size:.88rem;font-weight:800;border-bottom:1px solid var(--ln)}
+.sdp section>b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:8px;background:var(--nu)}
+.sdp span{display:grid;gap:7px;margin:10px;padding:10px 12px;border:1px solid transparent;border-radius:10px;font-size:.86rem;font-weight:700;line-height:1.6;color:var(--i2);cursor:pointer;transition:border-color .35s,background .35s,color .35s}
+.sdp span::after{content:"";height:14px;border-radius:4px;background:repeating-linear-gradient(var(--ln) 0 5px,transparent 5px 9px);width:var(--w,86%)}
+.sdp span.on{border-color:var(--am);background:color-mix(in srgb,var(--am) 14%,var(--s2));color:var(--i)}
+.sdp span.on::after{background:repeating-linear-gradient(var(--am) 0 5px,transparent 5px 9px);opacity:.75}
+.go .sdp span.on::after{animation:sdpw .9s cubic-bezier(.2,.8,.2,1);transform-origin:right}
+@keyframes sdpw{from{transform:scaleX(0)}to{transform:none}}
+/* دو صفحه کنار هم */
+.sdv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.sdv>strong{padding:11px 14px;font-size:.92rem;font-weight:800;border:1px solid var(--ln);border-bottom:3px solid var(--q);border-radius:14px 14px 0 0;background:var(--s2)}
+.lg .sdv>p{margin:0;padding:11px 14px;font-size:.9rem;line-height:1.95;color:var(--i2);background:var(--s2);border:1px solid var(--ln);border-top:0;cursor:pointer;transition:background .35s,color .35s,box-shadow .35s}
+.lg .sdv>p.z{border-radius:0 0 14px 14px}
+.lg .sdv>p.on{background:color-mix(in srgb,var(--q) 16%,var(--s2));color:var(--i);box-shadow:inset -4px 0 0 var(--q)}
+/* پله ها */
+.sdl{position:relative;height:300px;padding:0;border-radius:14px;background:var(--s2);overflow:hidden;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:end}
+.sdl button{--q:var(--ro);height:calc(var(--n)*11% + 22%);margin:0 3px;padding:10px 4px;border:0;border-radius:10px 10px 0 0;background:color-mix(in srgb,var(--q) 20%,var(--s2));color:var(--i);font-family:inherit;display:grid;align-content:start;justify-items:center;gap:2px;cursor:pointer;transition:background .4s}
+.sdl button:nth-of-type(n+4){--q:var(--gr)}
+.sdl button b{font-size:1.25rem;font-weight:900;line-height:1.4}.sdl button small{font-size:.78rem;font-weight:700;line-height:1.5;color:var(--i2)}
+.sdl button.done{background:color-mix(in srgb,var(--q) 38%,var(--s2))}
+.sdl button.on{background:color-mix(in srgb,var(--q) 62%,var(--s2))}.sdl button.on small{color:var(--i)}
+.sdl i{position:absolute;inset:0;pointer-events:none;transform:translate(calc(var(--s,0)*-16.6667%),calc(var(--s,0)*-11%));transition:transform .8s cubic-bezier(.3,.8,.3,1)}
+.sdl i::after{content:"مقاله";position:absolute;right:8.333%;bottom:calc(22% + 8px);transform:translateX(50%);font:inherit;font-style:normal;font-weight:800;font-size:.82rem;line-height:1.5;padding:4px 10px;border-radius:9px;background:var(--am);color:var(--s1);white-space:nowrap}
+.sdl em{position:absolute;right:calc(50% + 8px);top:14px;font-style:normal;font-size:.82rem;font-weight:800;color:var(--i2)}
+.sdl::before{content:"";position:absolute;right:50%;top:0;bottom:0;border-right:2px dashed var(--l2)}
+/* فرم های تیک دار */
+.sdm-pg{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-size:.92rem;font-weight:800}
+.sdm-pg b{min-width:5.2em}
+.sdm-pg span{flex:1;height:8px;border-radius:4px;background:var(--ln);overflow:hidden}
+.sdm-pg i{display:block;height:100%;border-radius:4px;background:var(--gr);transform:scaleX(var(--d,0));transform-origin:right;transition:transform .4s}
+.sdm-pg button{visibility:hidden;min-height:44px;padding:0 14px;border:1px solid var(--l2);border-radius:12px;background:transparent;color:var(--i);font-family:inherit;font-weight:700;font-size:.84rem;cursor:pointer}
+.js .sdm-pg button{visibility:visible}
+.lg .sdm-ck{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lg .sdm-ck li{margin:0;padding:0}.lg .sdm-ck li::before{content:none}
+.sdm-ck label{display:flex;gap:12px;align-items:flex-start;height:100%;padding:12px 14px;border:1px solid var(--ln);border-radius:12px;background:var(--s2);font-size:.94rem;line-height:1.85;color:var(--i);cursor:pointer;transition:border-color .3s}
+.sdm-ck input{flex:none;width:22px;height:22px;margin:3px 0 0;accent-color:var(--gr);cursor:pointer}
+.sdm-ck label:has(:checked){border-color:var(--gr);color:var(--i2)}
+.lg .sdm-gr{margin:18px 0 8px;font-size:.95rem;font-weight:800;color:var(--i)}.lg .sdm-pg+.sdm-gr{margin-top:0}
+.lg table.sdt.c2 :is(th,td):first-child{width:34%}
+.sdg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+.sdg details{border:1px solid var(--sd-line);border-radius:14px;background:var(--sd-surface)}
+.sdg summary{display:flex;align-items:center;justify-content:space-between;min-height:50px;padding:8px 16px;font-weight:800;color:var(--sd-ink);cursor:pointer;list-style:none}
+.sdg summary::-webkit-details-marker{display:none}
+.sdg summary::after{content:"";flex:none;width:9px;height:9px;margin:-4px 4px 0;border:solid var(--sd-amber);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .25s}
+.sdg details[open] summary::after{transform:rotate(-135deg);margin-top:5px}
+.lg .sdg p{margin:0;padding:0 16px 14px;font-size:.95rem;line-height:2;color:var(--sd-ink-2)}
+@media (max-width:44rem){
+.sdm-k{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.sdm-k button{padding:6px 8px;font-size:.82rem}
+.sdp{gap:10px}.sdp span{margin:7px;padding:8px;font-size:.8rem}.sdp section>b{padding:9px 10px;font-size:.8rem}
+.sdv{gap:0 8px}.lg .sdv>p{padding:10px;font-size:.82rem;line-height:1.85}.sdv>strong{padding:9px 10px;font-size:.84rem}
+.sdl{height:260px}.sdl button small{display:none}.sdl em{font-size:.74rem;top:10px}
+.sdm-pg{flex-wrap:wrap}.sdm-pg span{order:3;flex:1 0 100%}.sdm-pg button{margin-inline-start:auto}
+.lg .sdm-ck{grid-template-columns:minmax(0,1fr)}
+.sdg{grid-template-columns:minmax(0,1fr);gap:8px}
+.sdm-ck label{padding:10px 12px;font-size:.9rem;line-height:1.75}
+.lg table.sdt.c2 :is(th,td):first-child{width:auto}.lg table.sdt.c2 td small,.lg table.sdt.fx td:nth-child(2) small{display:none}
+.lg table.sdt.c2 tbody{gap:8px}.lg table.sdt.c2 tbody th{background:transparent;border-bottom:0;padding:11px 14px 0;font-size:.95rem}.lg table.sdt.c2 td{padding:2px 14px 11px}
+.lg table.sdt.yn tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.lg table.sdt.yn tbody th{grid-column:1/-1;padding-block:8px}.lg table.sdt.yn td{padding:9px 12px;font-size:.88rem;line-height:1.8}.lg table.sdt.yn td.k{padding-inline-start:36px!important}.lg table.sdt.yn td+td{border-top:0;border-inline-start:1px dashed var(--sd-line)}.sdt.yn .k::before{inset-inline-start:10px;top:13px}}
+@media (prefers-reduced-motion:reduce){.sdm *,.sdm *::after{animation:none!important;transition:none!important}}
+</style>
+<div class="l-note"><p>هر جا کنار جمله ای <span class="l-ev l-ev-doc">سند</span> دیدی، یعنی اون مطلب تو مستندات خود گوگل اومده. بقیه مطالب روش کاره و جزو قوانین گوگل نیست.</p></div>
+<section class="l-chapter" data-short="اگه وقت نداری" id="tldr">
+<div class="l-ch-head"><div class="l-ch-num">خلاصه</div><h2>اگه وقت نداری همین رو بخون</h2></div>
+<ul class="l-checks">
+<li><span>اول مشخص کن کاربر چرا این عبارت رو سرچ کرده. اگه ندونی دنبال چیه، ممکنه بهترین متن رو هم نوشته باشی، ولی در جواب یه سوال دیگه.</span></li>
+<li><span>جواب اصلی رو همون بالای صفحه بده، بعد برو سراغ توضیحات.</span></li>
+<li><span>هر مقاله باید حداقل یه چیزی داشته باشه که تو نتایج فعلی گوگل وجود نداره. عکس کاری که خودت انجام دادی، قیمت واقعی، آمار فروش یا صحبت های متخصص مجموعه ات.</span></li>
+<li><span>نویسنده موقع تحویل متن، چک لیست خودش رو تکمیل میکنه و متخصص سئو هم فرم کنترل کیفیت رو. این دو تا کار با هم فرق دارن.</span></li>
+<li><span>مقاله ای که هدف جستجو رو اشتباه گرفته، حرف تازه ای نداره یا عدد بررسی نشده داره، باید به نویسنده برگرده. حتی اگه بقیه موارد رو به بهترین شکل رعایت کرده باشه.</span></li>
+<li><span>درگیر شدن با تعداد کلمات، چگالی کلمه کلیدی و استفاده از کلمه کلیدی تو آدرس صفحه، فقط وقت تیمت رو میگیره و نتیجه ای هم برات نداره.</span></li>
 </ul>
 </section>
-<div aria-hidden="true" class="l-cut">
-<svg preserveAspectRatio="none" viewBox="0 0 200 20">
-<line class="l-cut-line" pathLength="100" x1="0" x2="200" y1="10" y2="10"></line>
-<circle class="l-cut-dot" cx="100" cy="10" r="3.5"></circle>
-</svg>
+
+<section class="l-chapter" data-short="مسیر مقاله" id="ch1">
+<div class="l-ch-head"><div class="l-ch-num">فصل 01</div><h2>مسیر یه مقاله از انتخاب موضوع تا انتشار</h2></div>
+<div class="l-prose">
+<p>تو خیلی از تیم ها، نویسنده یه کلمه کلیدی میگیره و یه فایل تحویل میده. متخصص سئو هم آخر کار چند تا کلمه به متن اضافه میکنه. نتیجه اش میشه مقاله ای که هیچ کس مسئولیتش رو قبول نمیکنه.</p>
+<p>ترتیب درست کار اینطوریه که متخصص سئو هم اول کار حضور داره، هم آخر کار و نویسنده بین این دو مرحله کارش رو انجام میده.</p>
 </div>
-<section class="l-section" id="workflow">
-<h2><span>فرآیند استاندارد</span>ترتیب درست کار</h2>
-<div class="l-flow">
-<span dir="ltr">Topic / Keyword</span><i aria-hidden="true">←</i><span dir="ltr">Search Intent</span><i aria-hidden="true">←</i><span dir="ltr">SERP Research</span><i aria-hidden="true">←</i><span dir="ltr">Topic Coverage</span><i aria-hidden="true">←</i><span dir="ltr">Information Gain</span><i aria-hidden="true">←</i><span dir="ltr">First-Party Data</span><i aria-hidden="true">←</i><span>Outline</span><i aria-hidden="true">←</i><span>Writing</span><i aria-hidden="true">←</i><span dir="ltr">Fact Check</span><i aria-hidden="true">←</i><span dir="ltr">SEO QC</span><i aria-hidden="true">←</i><span dir="ltr">UX QC</span><i aria-hidden="true">←</i><span>Publish</span><i aria-hidden="true">←</i><span>Update</span>
+<figure class="sdm" id="sdq-flow" data-s="0">
+<div class="sdm-h"><p class="sdm-t">تو هر مرحله چه کسی باید چیکار کنه؟</p><button class="sdm-b" type="button">توقف حرکت</button></div>
+<p class="sdm-sub">روی هر مرحله بزن تا ببینی کار کیه و آخرش چی باید تحویل بده.</p>
+<div class="sdw">
+<div class="sdw-l">متخصص سئو</div><div class="sdw-l">نویسنده</div>
+<svg class="h" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path data-i="0" d="M91.7 25.0C83.3 25.0 83.3 68.0 75.0 68.0"/><path data-i="1" d="M75.0 68.0C66.7 68.0 66.7 68.0 58.3 68.0"/><path data-i="2" d="M58.3 68.0C50.0 68.0 50.0 25.0 41.7 25.0"/><path data-i="3" d="M41.7 25.0C33.3 25.0 33.3 25.0 25.0 25.0"/><path data-i="4" d="M25.0 25.0C16.7 25.0 16.7 46.0 8.3 46.0"/></svg><svg class="v" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path data-i="0" d="M75.0 16.6C75.0 24.2 25.0 24.2 25.0 31.8"/><path data-i="1" d="M25.0 31.8C25.0 39.3 25.0 39.3 25.0 46.9"/><path data-i="2" d="M25.0 46.9C25.0 54.5 75.0 54.5 75.0 62.1"/><path data-i="3" d="M75.0 62.1C75.0 69.7 75.0 69.7 75.0 77.2"/><path data-i="4" d="M75.0 77.2C75.0 84.8 50.0 84.8 50.0 92.4"/></svg>
+<button type="button" class="on" data-i="0" data-k="0" aria-pressed="true" style="--x:91.7%;--y:25%;--x2:16.6%;--y2:75%"><i>1</i>بریف محتوا</button>
+<button type="button" data-i="1" data-k="1" aria-pressed="false" style="--x:75.0%;--y:68%;--x2:31.8%;--y2:25%"><i>2</i>جمع آوری اطلاعات</button>
+<button type="button" data-i="2" data-k="2" aria-pressed="false" style="--x:58.3%;--y:68%;--x2:46.9%;--y2:25%"><i>3</i>نوشتن</button>
+<button type="button" data-i="3" data-k="3" aria-pressed="false" style="--x:41.7%;--y:25%;--x2:62.1%;--y2:75%"><i>4</i>کنترل کیفیت</button>
+<button type="button" data-i="4" data-k="4" aria-pressed="false" style="--x:25.0%;--y:25%;--x2:77.2%;--y2:75%"><i>5</i>انتشار</button>
+<button type="button" data-i="5" data-k="5" aria-pressed="false" style="--x:8.3%;--y:46%;--x2:92.4%;--y2:50%"><i>6</i>به روزرسانی</button>
+</div>
+<ol class="sdm-c">
+<li class="on two" data-k="0"><span class="sdm-g"></span><b class="n">1. بریف محتوا</b><p><strong>متخصص سئو:</strong> با بررسی نتایج گوگل، هدف جستجو رو تشخیص میده و مشخص میکنه کاربر دنبال چیه.</p><p class="x"><strong>خروجی:</strong> یه جمله درباره نیاز کاربر و فهرست سوال هایی که صفحه باید بهشون جواب بده.</p></li>
+<li class="two" data-k="1"><span class="sdm-g"></span><b class="n">2. جمع آوری اطلاعات</b><p><strong>نویسنده:</strong> میره سراغ اطلاعاتی که فقط خود کسب و کار در اختیار داره. عکس، قیمت، آمار و صحبت های متخصص.</p><p class="x"><strong>خروجی:</strong> حداقل یه داده یا تجربه که تو نتایج فعلی گوگل وجود نداره.</p></li>
+<li class="two" data-k="2"><span class="sdm-g"></span><b class="n">3. نوشتن</b><p><strong>نویسنده:</strong> اول جواب رو مینویسه، بعد توضیح میده و در نهایت تیترها رو مرتب میکنه.</p><p class="x"><strong>خروجی:</strong> متن کامل به همراه چک لیستی که نویسنده تکمیل کرده.</p></li>
+<li class="two" data-k="3"><span class="sdm-g"></span><b class="n">4. کنترل کیفیت</b><p><strong>متخصص سئو:</strong> متن رو با بریف مقایسه میکنه و برای بررسی ادعاهای مهم، سراغ منبع اصلی میره.</p><p class="x"><strong>خروجی:</strong> تصمیم میگیره مقاله منتشر بشه، اصلاح بشه یا به نویسنده برگرده.</p></li>
+<li class="two" data-k="4"><span class="sdm-g"></span><b class="n">5. انتشار</b><p><strong>متخصص سئو:</strong> عنوان، لینک های داخلی و جایگاه صفحه تو ساختار سایت رو نهایی میکنه.</p><p class="x"><strong>خروجی:</strong> صفحه منتشر شده به همراه تاریخ بررسی بعدی.</p></li>
+<li class="two" data-k="5"><span class="sdm-g"></span><b class="n">6. به روزرسانی</b><p><strong>هر دو:</strong> اگه قیمت، قانون یا مشخصاتی تغییر کرد، همون قسمت از محتوا رو اصلاح میکنن.</p><p class="x"><strong>خروجی:</strong> صفحه ای که اطلاعاتش همچنان درسته.</p></li>
+</ol>
+</figure>
+</section>
+
+<section class="l-chapter" data-short="بریف محتوا" id="ch2">
+<div class="l-ch-head"><div class="l-ch-num">فصل 02</div><h2>قبل از نوشتن، بریف محتوا رو کامل کن</h2></div>
+<div class="l-prose">
+<h3>کاربر دقیقا چی میخواد؟</h3>
+<p>منظور از هدف جستجو یا <bdi>Search Intent</bdi> اینه که کاربر چرا این عبارت رو سرچ کرده. دونستن معنی کلمه به تنهایی کافی نیست. کسی که سرچ میکنه «تعمیر جک <bdi>S5</bdi>» شاید دنبال تعمیرگاهه، شاید میخواد هزینه تعمیر رو بدونه، شاید هم ماشینش صدا میده و هنوز نمیدونه مشکل از کجاست.</p>
+<p>عبارت رو سرچ کن و ببین بیشتر صفحه هایی که تو نتایج گوگل میبینی از چه نوعی هستن. صفحه خدمات، مقاله آموزشی، لیست قیمت یا انجمن؟ نوع صفحه ای که بیشتر تو نتایج تکرار شده، معمولا نشون میده نیاز اصلی کاربر چیه.</p>
+<p>این مرحله زمانی تموم میشه که بتونی این جمله رو کامل کنی: «کسی که این عبارت رو سرچ میکنه، بیشتر از همه میخواد ...»</p>
+<h3>به کدوم سوال ها باید جواب بدی و به کدوم ها نه؟</h3>
+<p>پوشش کامل یه موضوع یعنی کاربر بتونه با خوندن صفحه کارش رو راه بندازه. قرار نیست هر چیزی که درباره اون موضوع میدونی رو تو یه صفحه بنویسی. بعضی سوال ها نیاز به یه صفحه جدا دارن و تو این صفحه کافیه بهشون لینک بدی.</p>
+<p>برگردیم به همون مثال «تعمیر جک <bdi>S5</bdi>» که بالاتر گفتم.</p>
+</div>
+<figure class="sdm" id="sdq-map" data-s="0">
+<div class="sdm-h"><p class="sdm-t">جای هر سوال کجاست؟</p><button class="sdm-b" type="button">توقف حرکت</button></div>
+<p class="sdm-sub">روی هر سوال بزن تا ببینی جوابش باید کجا بیاد.</p>
+<div class="sdm-k"><button type="button" class="on" data-k="0" aria-pressed="true">کجا تعمیرش کنم؟</button><button type="button" data-k="1" aria-pressed="false">چقدر آب میخوره؟</button><button type="button" data-k="2" aria-pressed="false">چقدر طول میکشه؟</button><button type="button" data-k="3" aria-pressed="false">چرا صدا میده؟</button><button type="button" data-k="4" aria-pressed="false">خودم میتونم درستش کنم؟</button></div>
+<div class="sdp">
+<section><b>صفحه «تعمیر جک <bdi>S5</bdi>»</b><span data-k="0" class="on" style="--w:92%">آدرس، محدوده خدمات و تماس</span><span data-k="1" style="--w:70%">بازه قیمت با تاریخ</span><span data-k="2" style="--w:46%">زمان تعمیر</span><span data-k="3" style="--w:60%">صدای ماشین، توضیح کوتاه و لینک</span></section>
+<div><section><b>صفحه عیب یابی</b><span data-k="3" style="--w:86%">همه مراحل عیب یابی صدا</span></section><section><b>صفحه آموزش</b><span data-k="4" style="--w:86%">تعمیر توسط خود کاربر</span></section></div>
+</div>
+<ol class="sdm-c">
+<li class="on two" data-k="0"><span class="sdm-g"></span><b class="n">کجا تعمیرش کنم؟</b><p><strong>جاش:</strong> بالای همین صفحه</p><p class="x">کسی که این عبارت رو سرچ کرده، بیشتر از هر چیزی دنبال تعمیرگاهه. آدرس، محدوده خدمات و راه ارتباطی باید بدون اینکه کاربر صفحه رو پایین بکشه، قابل مشاهده باشن.</p></li>
+<li class="two" data-k="1"><span class="sdm-g"></span><b class="n">چقدر آب میخوره؟</b><p><strong>جاش:</strong> تو همین صفحه</p><p class="x">بازه قیمت رو با ذکر تاریخ بنویس. اگه هزینه تعمیر به قطعه بستگی داره، مشخص کن کدوم قطعه.</p></li>
+<li class="two" data-k="2"><span class="sdm-g"></span><b class="n">چقدر طول میکشه؟</b><p><strong>جاش:</strong> تو همین صفحه</p><p class="x">یه جواب کوتاه کافیه. زمان واقعی تعمیرهای قبلی خودت از هر تخمینی بهتره.</p></li>
+<li class="two" data-k="3"><span class="sdm-g"></span><b class="n">چرا صدا میده؟</b><p><strong>جاش:</strong> یه توضیح کوتاه و لینک به یه صفحه جدا</p><p class="x">عیب یابی خودش یه نیاز مستقله. اگه بخوای تمام مراحل عیب یابی رو اینجا توضیح بدی، کاربری که دنبال تعمیرگاهه بین این همه مطلب گم میشه.</p></li>
+<li class="two" data-k="4"><span class="sdm-g"></span><b class="n">خودم میتونم درستش کنم؟</b><p><strong>جاش:</strong> صفحه جدا</p><p class="x">این کاربر دنبال آموزشه، نه تعمیرگاه. سعی نکن دو تا نیاز متفاوت رو تو یه صفحه جا بدی.</p></li>
+</ol>
+</figure>
+<div class="l-prose">
+<h3>این صفحه با کدوم صفحه سایتت رقابت میکنه؟</h3>
+<p>قبل از سفارش محتوا، یه نگاهی به صفحه های سایت خودت بنداز. اگه صفحه ای داری که همین نیاز کاربر رو برطرف میکنه، همون رو کامل تر کن. وقتی دو تا صفحه با یه هدف ساخته میشن، با هم رقابت میکنن. به این وضعیت تو سئو <bdi>Cannibalization</bdi> گفته میشه.</p>
+<p>بعد مشخص کن صفحه جدید قراره به کدوم صفحه ها لینک بده و از کدوم صفحه ها لینک بگیره. لینک داخلی باید به کاربر کمک کنه جواب سوال بعدیش رو پیدا کنه. تعداد لینک ها مهم نیست.</p>
+<h3>چی داری که بقیه ندارن؟</h3>
+<p>این سوال رو از صاحب کسب و کار بپرس: «درباره این موضوع چی میدونی که با یه سرچ ساده پیدا نمیشه؟» جواب همین سوال میشه محتوای اصلی مقاله ات.</p>
+<ul>
+<li>سوال هایی که مشتری ها پشت تلفن میپرسن</li>
+<li>هزینه و مدت زمان واقعی کارهایی که انجام دادی</li>
+<li>عکس هایی که خودت گرفتی</li>
+<li>اشتباه های رایجی که تو کارت میبینی</li>
+<li>آمار فروش یا خرابی، بدون اطلاعات شخصی مشتری ها</li>
+</ul>
+<p>اگه هیچ کدوم از این اطلاعات رو نداری، هنوز وقت نوشتن نیست.</p>
+</div>
+<div class="l-note"><p>چرا حرف تازه انقدر مهمه؟ تو <a href="/articles/seo-content-guide">آموزش سئو محتوا</a> با پتنت و سند توضیحش دادم.</p></div>
+</section>
+
+<section class="l-chapter" data-short="موقع نوشتن" id="ch3">
+<div class="l-ch-head"><div class="l-ch-num">فصل 03</div><h2>موقع نوشتن حواست به این موارد باشه</h2></div>
+<div class="l-prose">
+<h3>اول جواب، بعد توضیح</h3>
+<p>کاربر نباید سه تا پاراگراف مقدمه بخونه تا به جواب سوالش برسه. جواب رو همون اول بده. کسی که دنبال جزئیات باشه، خودش ادامه مطلب رو میخونه.</p>
+<p><span class="l-ev l-ev-doc">سند</span> یکی از سوال هایی که گوگل برای ارزیابی محتوا پیشنهاد داده همینه: کاربر بعد از خوندن محتوای صفحه احساس میکنه باید دوباره سرچ کنه؟</p>
+<h3>هر پاراگراف باید یه دلیلی برای بودن داشته باشه</h3>
+<p>هر پاراگراف رو جداگانه بخون و از خودت بپرس این پاراگراف چه چیزی به اطلاعات کاربر اضافه کرد؟ اگه جوابی نداری، حذفش کن. متن کوتاه تر میشه و کسی هم دلش برای اون پاراگراف تنگ نمیشه.</p>
+<h3>تیترها باید نقشه صفحه باشن</h3>
+<p>کسی که فقط تیترها رو میخونه، باید متوجه بشه صفحه درباره چیه و جواب سوالش رو کجای صفحه میتونه پیدا کنه. تیتر <bdi>H1</bdi> موضوع اصلی رو مشخص میکنه و تیترهای <bdi>H2</bdi> و <bdi>H3</bdi> مسیر رو به کاربر نشون میدن. تیتری که صرفا برای جا دادن کلمه کلیدی نوشته شده، این نظم رو به هم میزنه.</p>
+<p><span class="l-ev l-ev-doc">سند</span> از نظر گوگل ترتیب تیترها اهمیتی نداره و تعداد ایده آلی هم براشون وجود نداره. پس تیترها رو طوری بچین که خوندن مطلب برای کاربر راحت تر باشه.</p>
+<h3>عنوان، قولیه که به کاربر میدی</h3>
+<p>عنوان صفحه باید با محتوای اون همخوانی داشته باشه. <span class="l-ev l-ev-doc">سند</span> از نظر گوگل یه عنوان خوب باید مختص همون صفحه، واضح، کوتاه و دقیق باشه. اگه تو عنوان نوشتی «قیمت تعمیر» و داخل صفحه نوشتی «برای قیمت تماس بگیرید»، به قولی که به کاربر دادی عمل نکردی.</p>
+<h3>برای همون کاربر بنویس، نه برای همه</h3>
+<p>واحد پول، اسم شهر، قوانین، فصل و حتی اسم قطعات باید متناسب با شرایط مخاطبت باشه. متنی که از یه سایت خارجی برداشته شده، معمولا همین جا لو میره.</p>
+<h3>یه موضوع، دو تا صفحه</h3>
+<p>هر دو صفحه درباره تعمیر جک <bdi>S5</bdi> هستن. محتوای صفحه اول از روی مطالب چند تا رقیب بازنویسی شده. صفحه دوم رو کسی نوشته که با تعمیرکار صحبت کرده.</p>
+</div>
+<figure class="sdm" id="sdq-pages" data-s="0">
+<div class="sdm-h"><p class="sdm-t">تفاوت بازنویسی با محتوای خودت</p><button class="sdm-b" type="button">توقف حرکت</button></div>
+<p class="sdm-sub">روی هر قسمت بزن تا ببینی فرقشون کجاست.</p>
+<div class="sdm-k"><button type="button" class="on" data-k="0" aria-pressed="true">شروع صفحه</button><button type="button" data-k="1" aria-pressed="false">قیمت</button><button type="button" data-k="2" aria-pressed="false">تجربه</button><button type="button" data-k="3" aria-pressed="false">آخر صفحه</button></div>
+<div class="sdv">
+<strong style="--q:var(--ro)">بازنویسی</strong><strong style="--q:var(--gr)">محتوای خودت</strong>
+<p data-k="0" class="on " style="--q:var(--ro)">خودروی جک <bdi>S5</bdi> یکی از خودروهای محبوب بازار ایران است.</p><p data-k="0" class="on " style="--q:var(--gr)">برای تعمیر جک <bdi>S5</bdi> تو غرب تهران، همین امروز میتونی وقت بگیری. آدرس و شماره تماس رو پایین همین خط میبینی.</p>
+<p data-k="1" style="--q:var(--ro)">هزینه تعمیر به عوامل مختلفی بستگی دارد.</p><p data-k="1" style="--q:var(--gr)">جدول اجرت همین ماه رو پایین گذاشتیم. قیمت قطعه جدا حساب میشه.</p>
+<p data-k="2" style="--q:var(--ro)">این خودرو ممکن است دچار مشکلات مختلفی شود.</p><p data-k="2" style="--q:var(--gr)">این ماه بیشتر از همه با این سه تا خرابی مواجه شدیم. عکس هر کدوم رو هم کنارش گذاشتیم.</p>
+<p data-k="3" class="z" style="--q:var(--ro)">امیدواریم این مقاله برای شما مفید بوده باشد.</p><p data-k="3" class="z" style="--q:var(--gr)">اگه ماشینت فقط صدا میده، اول صفحه عیب یابی رو ببین.</p>
+</div>
+<ol class="sdm-c">
+<li class="on" data-k="0"><span class="sdm-g"></span><b class="n">شروع صفحه</b><p>بالای صفحه به نیاز اصلی کاربر جواب دادی، به جای اینکه ماشین رو بهش معرفی کنی.</p></li>
+<li data-k="1"><span class="sdm-g"></span><b class="n">قیمت</b><p>قیمت ها تاریخ دارن و مشخصه چه هزینه هایی رو شامل میشن.</p></li>
+<li data-k="2"><span class="sdm-g"></span><b class="n">تجربه</b><p>این اطلاعات رو فقط همین تعمیرگاه داره.</p></li>
+<li data-k="3"><span class="sdm-g"></span><b class="n">آخر صفحه</b><p>کاربر رو برای پیدا کردن جواب سوال بعدیش راهنمایی میکنه.</p></li>
+</ol>
+<figcaption>هر دو صفحه نمونه فرضی هستن.</figcaption>
+</figure>
+</section>
+
+<section class="l-chapter" data-short="چک لیست نویسنده" id="ch4">
+<div class="l-ch-head"><div class="l-ch-num">فصل 04</div><h2>چک لیست تولید محتوا برای نویسنده</h2></div>
+<div class="l-prose">
+<p>نویسنده قبل از تحویل متن باید خودش این 10 مورد رو بررسی کنه. اگه جواب حتی یکی از این موارد منفی بود، متن هنوز آماده تحویل نیست.</p>
+</div>
+<div class="sdm cta" id="sdq-writer" data-form>
+<div class="sdm-pg"><b aria-live="polite">10 مورد</b><span><i></i></span><button type="button">پاک کردن تیک ها</button></div>
+<ul class="sdm-ck">
+<li><label><input type="checkbox"><span>میتونم تو یه جمله بگم کاربری که وارد این صفحه میشه دنبال چیه</span></label></li>
+<li><label><input type="checkbox"><span>جواب اصلی تو پاراگراف اول اومده</span></label></li>
+<li><label><input type="checkbox"><span>به تمام سوال های مهمی که تو بریف مطرح شده جواب دادم</span></label></li>
+<li><label><input type="checkbox"><span>حداقل یه چیز تو متن هست که تو نتایج فعلی گوگل وجود نداره</span></label></li>
+<li><label><input type="checkbox"><span>متن رو از روی مطالب چند تا رقیب بازنویسی نکردم</span></label></li>
+<li><label><input type="checkbox"><span>عددها، قیمت ها، تاریخ ها و اسم ها رو با مراجعه به منبعشون بررسی کردم</span></label></li>
+<li><label><input type="checkbox"><span>چیزی که تو عنوان به کاربر وعده دادم، تو متن وجود داره</span></label></li>
+<li><label><input type="checkbox"><span>تیترها بدون خوندن متن هم قابل درکن</span></label></li>
+<li><label><input type="checkbox"><span>واحد پول، شهر و اصطلاحاتی که استفاده کردم با شرایط مخاطب همخوانی دارن</span></label></li>
+<li><label><input type="checkbox"><span>یه بار متن رو از دید کاربر خوندم و جمله اضافه ای توش نیست</span></label></li>
+</ul>
 </div>
 </section>
-<div aria-hidden="true" class="l-cut">
-<svg preserveAspectRatio="none" viewBox="0 0 200 20">
-<line class="l-cut-line" pathLength="100" x1="0" x2="200" y1="10" y2="10"></line>
-<circle class="l-cut-dot" cx="100" cy="10" r="3.5"></circle>
-</svg>
+
+<section class="l-chapter" data-short="فرم کنترل کیفیت" id="ch5">
+<div class="l-ch-head"><div class="l-ch-num">فصل 05</div><h2>فرم کنترل کیفیت محتوا برای متخصص سئو</h2></div>
+<div class="l-prose">
+<p>کار متخصص سئو غلط گیری متن نیست. باید تصمیم بگیره مقاله منتشر بشه، نیاز به اصلاح داره یا باید به نویسنده برگرده. به همین دلیل فرم کنترل کیفیت رو با مواردی شروع میکنیم که اگه ایراد داشته باشن، دیگه بررسی بقیه موارد اهمیتی نداره.</p>
+<h3>سه موردی که باعث میشه مقاله رو به نویسنده برگردونی</h3>
 </div>
-<section class="l-section" id="roles">
-<h2><span>تفکیک مسئولیت<br/></span>تفاوت نقش نویسنده و متخصص سئو</h2>
-<h3>نویسنده باید بتواند:</h3>
-<ul>
-<li>هدف جستجو یا Intent را بفهمد.</li><li>سؤال کاربر را جواب دهد.</li><li>اطلاعات درست ارائه کند.</li>
-<li>متن واضح بنویسد.</li><li>موضوع را کامل پوشش دهد.</li><li>تجربه و داده واقعی را وارد کند.</li>
-<li>از Rewrite ساده رقبا خودداری کند.</li><li>متن را قبل از تحویل بررسی کند.</li>
+<ul class="l-checks">
+<li class="l-no"><span>نوع صفحه با هدف جستجوی کاربر همخوانی نداره. مثلا کاربر دنبال تعمیرگاهه، ولی نویسنده درباره تاریخچه ماشین نوشته.</span></li>
+<li class="l-no"><span>مقاله هیچ حرف تازه ای برای گفتن نداره و تمام مطالبش رو میشه تو نتایج فعلی گوگل پیدا کرد.</span></li>
+<li class="l-no"><span>تو مقاله ادعای ساختگی مطرح شده، تجربه یا نویسنده ساختگیه یا عدد مهمی تو متن وجود داره که منبعش مشخص نیست.</span></li>
 </ul>
-<h3>متخصص سئو باید علاوه بر این موارد:</h3>
-<ul>
-<li>نتایج SERP و Intent را تحلیل کند.</li><li>میزان Topic Coverage و Semantic Relevance را بررسی کند.</li>
-<li>ساختار Topic Cluster و پوشش موضوعی سایت را تحلیل کند.</li><li>میزان Information Gain را ارزیابی کند.</li>
-<li>وضعیت Internal Linking و ساختار صفحات را بررسی کند.</li><li>وجود Cannibalization احتمالی را بررسی کند.</li>
-<li>فرصت های محتوایی جدید را پیدا کند.</li><li>کیفیت محتوا را در سطح کل سایت بررسی کند.</li>
+<div class="l-prose">
+<p>این سه مورد با ویرایش چند تا جمله درست نمیشن. باید برگردی به مرحله تهیه بریف یا جمع آوری اطلاعات.</p>
+<h3>چطور به ارزش افزوده محتوا نمره بدی؟</h3>
+<p>از 0 تا 5 نمره بده. این امتیازدهی برای هماهنگی بین اعضای تیمه و هیچ ارتباطی با امتیازهای گوگل نداره. پیشنهاد من اینه که مقاله ای با امتیاز کمتر از 3 منتشر نشه.</p>
+</div>
+<figure class="sdm" id="sdq-steps" data-s="0">
+<div class="sdm-h"><p class="sdm-t">این مقاله روی کدوم پله است؟</p><button class="sdm-b" type="button">توقف حرکت</button></div>
+<p class="sdm-sub">روی هر پله بزن تا ببینی مقاله با این امتیاز چی داره و باید باهاش چیکار کنی.</p>
+<div class="sdl">
+<button type="button" class="on" data-i="0" aria-label="0، هیچی" data-k="0" aria-pressed="true" style="--n:0"><b>0</b><small>هیچی</small></button>
+<button type="button" data-i="1" aria-label="1، خیلی کم" data-k="1" aria-pressed="false" style="--n:1"><b>1</b><small>خیلی کم</small></button>
+<button type="button" data-i="2" aria-label="2، چند تا نکته" data-k="2" aria-pressed="false" style="--n:2"><b>2</b><small>چند تا نکته</small></button>
+<button type="button" data-i="3" aria-label="3، قابل قبول" data-k="3" aria-pressed="false" style="--n:3"><b>3</b><small>قابل قبول</small></button>
+<button type="button" data-i="4" aria-label="4، دست اول" data-k="4" aria-pressed="false" style="--n:4"><b>4</b><small>دست اول</small></button>
+<button type="button" data-i="5" aria-label="5، اطلاعات اختصاصی" data-k="5" aria-pressed="false" style="--n:5"><b>5</b><small>اطلاعات اختصاصی</small></button>
+<i aria-hidden="true"></i><em aria-hidden="true">از پله 3 به بعد منتشر کن</em>
+</div>
+<ol class="sdm-c">
+<li class="on two" data-k="0"><span class="sdm-g"></span><b class="n">امتیاز 0، هیچی</b><p>همون حرف هایی که تو نتایج فعلی گوگل میبینی، فقط با کلمات متفاوت.</p><p class="x"><strong>تصمیم:</strong> به نویسنده برش گردون.</p></li>
+<li class="two" data-k="1"><span class="sdm-g"></span><b class="n">امتیاز 1، خیلی کم</b><p>مطالب بهتر دسته بندی شدن و توضیحات واضح تره، ولی اطلاعات تازه ای نداره.</p><p class="x"><strong>تصمیم:</strong> خوندنش راحت تر شده، ولی هنوز دلیلی برای انتشارش وجود نداره.</p></li>
+<li class="two" data-k="2"><span class="sdm-g"></span><b class="n">امتیاز 2، چند تا نکته</b><p>چند تا نکته داره که فقط یکی دو تا از رقبا بهش اشاره کردن.</p><p class="x"><strong>تصمیم:</strong> با اضافه کردن یه داده یا عکس واقعی، میره روی پله بعدی.</p></li>
+<li class="two" data-k="3"><span class="sdm-g"></span><b class="n">امتیاز 3، قابل قبول</b><p>مقایسه، جدول یا تحلیلی داره که کار خودته.</p><p class="x"><strong>تصمیم:</strong> میتونه منتشر بشه.</p></li>
+<li class="two" data-k="4"><span class="sdm-g"></span><b class="n">امتیاز 4، دست اول</b><p>عکس، قیمت یا نتیجه کاری که خودت واقعا انجام دادی تو متن هست.</p><p class="x"><strong>تصمیم:</strong> منتشرش کن و از صفحه های مرتبط بهش لینک بده.</p></li>
+<li class="two" data-k="5"><span class="sdm-g"></span><b class="n">امتیاز 5، اطلاعات اختصاصی</b><p>داده ای داره که هیچ کس دیگه در اختیار نداره. مثلا آمار خرابی های سه ماه اخیر تعمیرگاه.</p><p class="x"><strong>تصمیم:</strong> این صفحه رو به روز نگه دار، بقیه بهش ارجاع میدن.</p></li>
+</ol>
+<figcaption>این امتیاز معیار داخلی تیمه و گوگل چنین نمره ای نداره.</figcaption>
+</figure>
+<div class="l-prose">
+<h3>فرم نهایی کنترل کیفیت محتوا</h3>
+<p>این فرم رو برای هر مقاله یه بار تکمیل کن. تیک هایی که میزنی تو مرورگر خودت ذخیره میشن و برای بررسی مقاله بعدی، با یه دکمه میتونی همه رو پاک کنی.</p>
+</div>
+<div class="sdm cta" id="sdq-form" data-form>
+<div class="sdm-pg"><b aria-live="polite">16 مورد</b><span><i></i></span><button type="button">پاک کردن تیک ها</button></div>
+<p class="sdm-gr">هدف و پوشش موضوع</p>
+<ul class="sdm-ck">
+<li><label><input type="checkbox"><span>نوع صفحه با بیشتر نتایج گوگل برای این عبارت همخوانی داره</span></label></li>
+<li><label><input type="checkbox"><span>به تمام سوال های بریف جواب داده شده و مطلبی خارج از موضوع تو متن نیست</span></label></li>
+<li><label><input type="checkbox"><span>صفحه دیگه ای تو سایت نداریم که همین نیاز کاربر رو برطرف کنه</span></label></li>
+<li><label><input type="checkbox"><span>جایگاه این صفحه بین بقیه صفحه های مرتبط با موضوع مشخصه</span></label></li>
 </ul>
+<p class="sdm-gr">ارزش و اصالت محتوا</p>
+<ul class="sdm-ck">
+<li><label><input type="checkbox"><span>امتیاز ارزش افزوده محتوا 3 یا بیشتره</span></label></li>
+<li><label><input type="checkbox"><span>از داده ها یا تجربه واقعی خود کسب و کار تو متن استفاده شده</span></label></li>
+<li><label><input type="checkbox"><span>ساختار محتوا و مثال ها از روی مطالب رقبا کپی نشده</span></label></li>
+<li><label><input type="checkbox"><span>هر قسمت از متن رو که جداگانه بخونی، باز هم جواب کاملی به سوالت میده</span></label></li>
+</ul>
+<p class="sdm-gr">دقت و اعتبار</p>
+<ul class="sdm-ck">
+<li><label><input type="checkbox"><span>برای تمام ادعاهای مهم تو جدول راستی آزمایی، منبع مشخص شده</span></label></li>
+<li><label><input type="checkbox"><span>نویسنده واقعیه و مشخصه چرا باید به حرفش اعتماد کرد</span></label></li>
+<li><label><input type="checkbox"><span>اگه موضوع مقاله پزشکی، مالی یا حقوقیه، یه متخصص اون حوزه متن رو خونده</span></label></li>
+<li><label><input type="checkbox"><span>اگه از هوش مصنوعی استفاده شده، یه نفر تمام خروجی رو بررسی کرده</span></label></li>
+</ul>
+<p class="sdm-gr">ساختار و نحوه نمایش</p>
+<ul class="sdm-ck">
+<li><label><input type="checkbox"><span>عنوان صفحه، <bdi>H1</bdi> و بقیه تیترها با هم و با محتوای صفحه همخوانی دارن</span></label></li>
+<li><label><input type="checkbox"><span>لینک های داخلی به کاربر کمک میکنن جواب سوال بعدیش رو پیدا کنه</span></label></li>
+<li><label><input type="checkbox"><span>جدول ها و عکس ها تو موبایل درست نمایش داده میشن و چیزی جلوی متن رو نگرفته</span></label></li>
+<li><label><input type="checkbox"><span>متن جایگزین عکس ها چیزی رو توصیف میکنه که واقعا تو عکس دیده میشه</span></label></li>
+</ul>
+</div>
 </section>
-<div aria-hidden="true" class="l-cut">
-<svg preserveAspectRatio="none" viewBox="0 0 200 20">
-<line class="l-cut-line" pathLength="100" x1="0" x2="200" y1="10" y2="10"></line>
-<circle class="l-cut-dot" cx="100" cy="10" r="3.5"></circle>
-</svg>
+
+<section class="l-chapter" data-short="راستی آزمایی" id="ch6">
+<div class="l-ch-head"><div class="l-ch-num">فصل 06</div><h2>راستی آزمایی، برای بررسی هر ادعا سراغ منبع اصلی برو</h2></div>
+<div class="l-prose">
+<p>قرار نیست تک تک جمله های مقاله رو راستی آزمایی کنی. ولی عددها، تاریخ ها، قیمت ها، اسم ها، نقل قول ها و هر ادعایی که ممکنه کسی بر اساسش تصمیم بگیره یا پولی خرج کنه، نیاز به بررسی دارن.</p>
+<p>نویسنده این جدول رو همراه متن تحویل میده و متخصص سئو هم چند مورد از اطلاعات جدول رو شخصا بررسی میکنه. منظورم از منبع، جاییه که اون مطلب برای اولین بار مطرح شده، نه سایتی که اون رو از جای دیگه نقل کرده.</p>
 </div>
-<section class="l-section" id="example">
-<h2><span>مثال عملی</span>«تعمیر جک S5»</h2>
-<h3>Intent</h3>
-<p>ابتدا SERP را بررسی کنید تا Intent غالب مشخص شود، سپس خدمات، قیمت، علائم خرابی، عیب یابی و نیازهای محلی احتمالی را ارزیابی کنید.</p>
-<h3>Topic Coverage</h3>
-<p>علائم خرابی، مشکلات موتور، گیربکس، برق، هزینه، زمان تعمیر، قطعات، تعمیرگاه، محدوده خدمات و سؤالات متداول.</p>
-<h3>Information Gain</h3>
-<p>تجربه واقعی تعمیرگاه، نمونه خرابی ها، عکس قطعات، زمان واقعی تعمیر، نمونه فاکتور یا اشتباهات رایج در تشخیص.</p>
-<h3>ساختار پیشنهادی</h3>
-<ul>
-<li>H1: تعمیر جک S5</li>
-<li>پاسخ کوتاه و مستقیم</li>
-<li>H2: رایج ترین مشکلات جک S5</li>
-<li>H3: مشکلات موتور</li>
-<li>H3: مشکلات گیربکس</li>
-<li>H3: مشکلات برق</li>
-<li>H2: هزینه تعمیر جک S5</li>
-<li>H2: تعمیر جک S5 چقدر زمان می برد؟</li>
-<li>H2: چه زمانی باید خودرو را به تعمیرگاه برد؟</li>
-<li>H2: محدوده خدمات</li>
-<li>H2: سؤالات متداول</li>
-</ul>
-</section>
-<div aria-hidden="true" class="l-cut">
-<svg preserveAspectRatio="none" viewBox="0 0 200 20">
-<line class="l-cut-line" pathLength="100" x1="0" x2="200" y1="10" y2="10"></line>
-<circle class="l-cut-dot" cx="100" cy="10" r="3.5"></circle>
-</svg>
-</div>
-<section class="l-section" id="mapping">
-<h2><span>کنترل کامل </span>نگاشت مفاهیم اصلی به این سیستم </h2>
-<table>
-<thead><tr><th>مفهوم</th><th>محل بررسی</th></tr></thead>
+<table class="sdt yn">
+<thead><tr><th scope="col">نوع ادعا</th><th scope="col">منبع قابل قبول</th><th scope="col">منبع غیر قابل قبول</th></tr></thead>
 <tbody>
-<tr><td data-label="مفهوم">Search Intent</td><td data-label="محل بررسی">لایه 1 + لایه 2 + QC</td></tr>
-<tr><td data-label="مفهوم">Semantic Relevance</td><td data-label="محل بررسی">لایه 2 + QC</td></tr>
-<tr><td data-label="مفهوم">Topical Authority</td><td data-label="محل بررسی">لایه 2 + QC در سطح سایت</td></tr>
-<tr><td data-label="مفهوم">Title / H1 / Headings</td><td data-label="محل بررسی">لایه 1 و 2 + QC</td></tr>
-<tr><td data-label="مفهوم">Passage-Level Relevance</td><td data-label="محل بررسی">لایه 2 + QC</td></tr>
-<tr><td data-label="مفهوم">Language / Location</td><td data-label="محل بررسی">لایه 2 + QC</td></tr>
-<tr><td data-label="مفهوم">Original Research / First-Party Data</td><td data-label="محل بررسی">لایه 2 + QC</td></tr>
-<tr><td data-label="مفهوم">Originality</td><td data-label="محل بررسی">لایه 2 + QC</td></tr>
-<tr><td data-label="مفهوم">Information Gain</td><td data-label="محل بررسی">لایه 2 + QC</td></tr>
-<tr><td data-label="مفهوم">Freshness</td><td data-label="محل بررسی">لایه 2 + QC</td></tr>
-<tr><td data-label="مفهوم">Real Experience</td><td data-label="محل بررسی">لایه 2 + QC</td></tr>
-<tr><td data-label="مفهوم">Answer First</td><td data-label="محل بررسی">لایه 1 + 2</td></tr>
-<tr><td data-label="مفهوم">Related Questions</td><td data-label="محل بررسی">لایه 2 + QC</td></tr>
-<tr><td data-label="مفهوم">Author / Credibility</td><td data-label="محل بررسی">لایه 2 + QC</td></tr>
-<tr><td data-label="مفهوم">Fact Checking</td><td data-label="محل بررسی">لایه 2 + QC</td></tr>
-<tr><td data-label="مفهوم">Word Count</td><td data-label="محل بررسی">بخش «تمرکز تیم»</td></tr>
-<tr><td data-label="مفهوم">Alt Text</td><td data-label="محل بررسی">لایه 2 + QC</td></tr>
-<tr><td data-label="مفهوم">URL / Exact Match Domain</td><td data-label="محل بررسی">QC</td></tr>
-<tr><td data-label="مفهوم">AI Content</td><td data-label="محل بررسی">لایه 2 + QC</td></tr>
-<tr><td data-label="مفهوم">Stock Images</td><td data-label="محل بررسی">لایه 2 + QC</td></tr>
-<tr><td data-label="مفهوم">Affiliate Content</td><td data-label="محل بررسی">لایه 2 + QC</td></tr>
+<tr><th scope="row">قیمت</th><td class="k ok"><small>منبع قابل قبول</small>فاکتور، لیست قیمت رسمی با تاریخ</td><td class="k no"><small>منبع غیر قابل قبول</small>قیمت درج شده تو سایت رقیب</td></tr>
+<tr><th scope="row">مشخصات فنی</th><td class="k ok"><small>منبع قابل قبول</small>کاتالوگ یا سایت سازنده</td><td class="k no"><small>منبع غیر قابل قبول</small>مقاله معرفی محصول</td></tr>
+<tr><th scope="row">آمار</th><td class="k ok"><small>منبع قابل قبول</small>گزارش اصلی با ذکر سال انتشار</td><td class="k no"><small>منبع غیر قابل قبول</small>جمله ای که با «طبق آمار» شروع میشه</td></tr>
+<tr><th scope="row">قانون</th><td class="k ok"><small>منبع قابل قبول</small>متن قانون یا سایت سازمان مربوطه</td><td class="k no"><small>منبع غیر قابل قبول</small>خلاصه ای که تو یه وبلاگ نوشته شده</td></tr>
+<tr><th scope="row">نقل قول</th><td class="k ok"><small>منبع قابل قبول</small>مصاحبه، ویدیو یا نوشته خود شخص</td><td class="k no"><small>منبع غیر قابل قبول</small>عکس نوشته</td></tr>
+<tr><th scope="row">تجربه کسب و کار</th><td class="k ok"><small>منبع قابل قبول</small>کسی که کار رو انجام داده، عکس یا فاکتور</td><td class="k no"><small>منبع غیر قابل قبول</small>حدس نویسنده</td></tr>
 </tbody>
 </table>
 </section>
-<div aria-hidden="true" class="l-cut">
-<svg preserveAspectRatio="none" viewBox="0 0 200 20">
-<line class="l-cut-line" pathLength="100" x1="0" x2="200" y1="10" y2="10"></line>
-<circle class="l-cut-dot" cx="100" cy="10" r="3.5"></circle>
-</svg>
+
+<section class="l-chapter" data-short="هوش مصنوعی و استوک" id="ch7">
+<div class="l-ch-head"><div class="l-ch-num">فصل 07</div><h2>هوش مصنوعی، عکس استوک و لینک های همکاری در فروش</h2></div>
+<div class="l-prose">
+<p>هیچ کدوم از این سه مورد به خودی خود ایرادی ندارن. مشکل از جایی شروع میشه که جای کاری رو بگیرن که باید خودت انجام میدادی.</p>
+<h3>متنی که با هوش مصنوعی نوشته شده</h3>
+<p><span class="l-ev l-ev-doc">سند</span> گوگل گفته مدل های مولد دنبال واقعیت نمیگردن و کلمه بعدی رو پیش بینی میکنن. به همین دلیل باید قبل از انتشار، تمام خروجی رو به صورت دستی بررسی کنی. این موضوع شامل عنوان صفحه، توضیحات متا، اسکیما و متن جایگزین عکس ها هم میشه.</p>
+<p>موقع بررسی محتوا حواست به سه مورد باشه. عددی که منبع نداره، تجربه ای که در واقع هیچ کس نداشته و مثالی که هیچ ارتباطی با یه شهر یا آدم واقعی نداره.</p>
 </div>
-<section class="l-section" id="golden">
-<h2><span>قانون نهایی </span>پنج سؤال طلایی</h2>
-<div class="l-quote">
-<p><strong>1.</strong> کاربر دقیقا چه می خواهد؟</p>
-<p><strong>2.</strong> آیا جواب اصلی را سریع به او داده ایم؟</p>
-<p><strong>3.</strong> آیا اطلاعات لازم برای حل مسئله اش را پوشش داده ایم؟</p>
-<p><strong>4.</strong> آیا چیزی بیشتر از مطالب تکراری اینترنت به او داده ایم؟</p>
-<p><strong>5.</strong> آیا اطلاعات ما درست، به روز و قابل اعتماد است؟</p>
-</div>
-<div class="l-tip"><strong>اصل نهایی:</strong> اول ارزش برای کاربر، بعد بهینه سازی برای موتور جستجو.</div>
-</section><section class="l-sources-sec">
-<div class="l-container">
-<h2 id="s11">منابع و مراجع</h2>
-<div class="l-sources">
-<div class="l-src-item"><h4 aria-level="3" class="l-nm">کانال شهرام رهبری — چک لیست ها و نکات اولیه مورد استفاده در تدوین این راهنما.</h4></div>
-<div class="l-src-item"><h4 aria-level="3" class="l-nm" dir="ltr"><a dir="ltr" href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content" rel="noopener" target="_blank">Google Search Central — Creating helpful, reliable, people-first content</a></h4></div>
-<div class="l-src-item"><h4 aria-level="3" class="l-nm" dir="ltr"><a dir="ltr" href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide" rel="noopener" target="_blank">Google Search Central — SEO Starter Guide</a></h4></div>
-<div class="l-src-item"><h4 aria-level="3" class="l-nm" dir="ltr"><a dir="ltr" href="https://developers.google.com/search/docs/essentials/spam-policies" rel="noopener" target="_blank">Google Search Central — Spam Policies</a></h4></div>
-<div class="l-src-item"><h4 aria-level="3" class="l-nm" dir="ltr"><a dir="ltr" href="https://developers.google.com/search/docs/appearance" rel="noopener" target="_blank">Google Search Central — Search Appearance Documentation</a></h4></div>
-<div class="l-src-item"><h4 aria-level="3" class="l-nm" dir="ltr"><a dir="ltr" href="https://developers.google.com/search/docs/appearance/structured-data/article" rel="noopener" target="_blank">Google Search Central — Article Structured Data</a></h4></div>
-<div class="l-src-item"><h4 aria-level="3" class="l-nm" dir="ltr"><a dir="ltr" href="https://developers.google.com/search/docs/appearance/google-images" rel="noopener" target="_blank">Google Search Central — Image SEO Best Practices</a></h4></div>
-</div>
-<div class="l-credit">گردآورنده و تنظیم: سعید نصرتی</div>
-<p class="l-small" style="margin-bottom:0">این سند یک چارچوب آموزشی و اجرایی برای تولید و کنترل کیفیت محتواست و معیارهای داخلی آن، امتیاز رسمی یا فاکتور اعلام شده رتبه بندی گوگل محسوب نمی شوند.</p>
+<div class="l-note"><p>متن کامل این تغییر گوگل رو تو مقاله <a href="/articles/google-helpful-content-ai-guidelines-update">تغییرات راهنمای محتوای مفید گوگل</a> باز کردم.</p></div>
+<div class="l-prose">
+<h3>عکس آماده یا استوک</h3>
+<p>از خودت بپرس این عکس چه اطلاعاتی به کاربر میده؟ عکس دو نفر که پشت میز نشستن و لبخند میزنن، هیچی. ولی یه عکس کج و کم نور از قطعه ای که خودت باز کردی، میتونه کلی اطلاعات به کاربر بده.</p>
+<h3>لینک های <bdi>Affiliate</bdi> یا همکاری در فروش</h3>
+<p><span class="l-ev l-ev-doc">سند</span> از نظر گوگل، صفحه ای که توضیحات و نقد محصول رو از سایت فروشنده کپی کرده و چیزی بهش اضافه نکرده، ایراد داره. یه صفحه خوب، قیمت، نتیجه بررسی عملی محصول، نقد یا مقایسه ای رو در اختیار کاربر میذاره که حاصل کار خودشه.</p>
+<p>یه راه ساده برای تشخیصش اینه که لینک ها رو از صفحه برداری. اگه دیگه چیزی برای خوندن باقی نموند، اون صفحه برای گرفتن کمیسیون ساخته شده.</p>
 </div>
 </section>
+
+<section class="l-chapter" data-short="کارهای وقت گیر" id="ch8">
+<div class="l-ch-head"><div class="l-ch-num">فصل 08</div><h2>کارهایی که وقت تیم رو میگیرن</h2></div>
+<div class="l-prose">
+<p>هر ساعتی که صرف این کارها میکنی، از وقتی که میتونستی برای جمع آوری اطلاعات و صحبت با متخصص بذاری کم میشه.</p>
+</div>
+<table class="sdt fx">
+<thead><tr><th scope="col">موضوعی که تیم روش وسواس داره</th><th scope="col">واقعیت ماجرا</th><th scope="col">به جاش چیکار کنی؟</th></tr></thead>
+<tbody>
+<tr><th scope="row">رسوندن مقاله به 2000 کلمه</th><td><small>واقعیت ماجرا</small><span class="l-ev l-ev-doc">سند</span> طول متن به تنهایی تاثیری روی رتبه نداره و عدد مشخصی هم برای تعداد کلمات وجود نداره</td><td><small>به جاش چیکار کنی؟</small>وقتی کاربر جواب سوالش رو گرفت، مقاله رو تموم کن</td></tr>
+<tr><th scope="row">چگالی کلمه کلیدی</th><td><small>واقعیت ماجرا</small><span class="l-ev l-ev-doc">سند</span> تکرار بیش از حد کلمات هم خواننده رو خسته میکنه، هم خلاف سیاست های اسپم گوگله</td><td><small>به جاش چیکار کنی؟</small>به زبون خود کاربر بنویس</td></tr>
+<tr><th scope="row">استفاده از کلمه کلیدی تو آدرس صفحه یا دامنه</th><td><small>واقعیت ماجرا</small><span class="l-ev l-ev-doc">سند</span> تاثیرش روی رتبه تقریبا صفره</td><td><small>به جاش چیکار کنی؟</small>یه آدرس کوتاه، خوانا و ثابت انتخاب کن</td></tr>
+<tr><th scope="row">چند بار بازنویسی توضیحات متا</th><td><small>واقعیت ماجرا</small><span class="l-ev l-ev-doc">سند</span> گوگل متنی که تو نتایج جستجو نمایش میده رو بیشتر از محتوای خود صفحه انتخاب میکنه</td><td><small>به جاش چیکار کنی؟</small>یکی دو جمله درست بنویس و برو سراغ بقیه کارها</td></tr>
+<tr><th scope="row">پر کردن متن جایگزین عکس با کلمات کلیدی</th><td><small>واقعیت ماجرا</small><span class="l-ev l-ev-doc">سند</span> متن جایگزین باید کوتاه و توصیفی باشه و ارتباط عکس با محتوای صفحه رو مشخص کنه</td><td><small>به جاش چیکار کنی؟</small>بنویس تو عکس چی دیده میشه</td></tr>
+<tr><th scope="row">معرفی نویسنده برای گرفتن امتیاز <bdi>E-E-A-T</bdi></th><td><small>واقعیت ماجرا</small><span class="l-ev l-ev-doc">سند</span> گوگل گفته به خودی خود یه عامل رتبه بندی نیست</td><td><small>به جاش چیکار کنی؟</small>کسی رو معرفی کن که واقعا به موضوع تسلط داره</td></tr>
+<tr><th scope="row">انتشار چند مقاله در روز</th><td><small>واقعیت ماجرا</small><span class="l-ev l-ev-doc">سند</span> تولید انبوه صفحه هایی که ارزشی برای کاربر ندارن، خلاف سیاست های اسپم گوگله</td><td><small>به جاش چیکار کنی؟</small>کمتر منتشر کن و کیفیت هر مقاله رو با استفاده از فرم کنترل کیفیت بررسی کن</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="l-chapter" data-short="به روزرسانی" id="ch9">
+<div class="l-ch-head"><div class="l-ch-num">فصل 09</div><h2>بعد از انتشار، چه چیزی رو چه زمانی به روز کنی؟</h2></div>
+<div class="l-prose">
+<p>به روز کردن محتوا یعنی اطلاعاتی رو که تغییر کردن اصلاح کنی. <span class="l-ev l-ev-doc">سند</span> گوگل عوض کردن تاریخ صفحه بدون ایجاد تغییر واقعی تو محتوا رو یکی از نشونه های هشدار میدونه.</p>
+</div>
+<table class="sdt c2">
+<thead><tr><th scope="col">چی تغییر کرده؟</th><th scope="col">چیکار کنی؟</th></tr></thead>
+<tbody>
+<tr><th scope="row">قیمت، موجودی یا اجرت</th><td><small>چیکار کنی؟</small>همون عدد و تاریخ مربوط بهش رو به روز کن</td></tr>
+<tr><th scope="row">قانون یا بخشنامه</th><td><small>چیکار کنی؟</small>متن رو با نسخه جدید قانون مقایسه کن و قسمت هایی رو که لغو شدن بردار</td></tr>
+<tr><th scope="row">مدل یا مشخصات محصول</th><td><small>چیکار کنی؟</small>به تغییر یه جمله اکتفا نکن، جدول و عکس ها رو هم اصلاح کن</td></tr>
+<tr><th scope="row">سوال جدید مشتری ها</th><td><small>چیکار کنی؟</small>اگه به هدف همین صفحه ربط داره، به محتوا اضافه اش کن، در غیر این صورت براش یه صفحه جدا بساز</td></tr>
+<tr><th scope="row">هیچ چیز</th><td><small>چیکار کنی؟</small>به تاریخ صفحه دست نزن</td></tr>
+</tbody>
+</table>
+<div class="l-prose">
+<p>متخصص سئو هر چند وقت یه بار باید محتوای کل سایت رو هم بررسی کنه. ببینه چه موضوعی از قلم افتاده، کدوم صفحه ها دارن حرف همدیگه رو تکرار میکنن و کدوم ها دیگه به درد کسی نمیخورن.</p>
+</div>
+</section>
+
+<section class="l-chapter" data-short="مثال کامل" id="ch10">
+<div class="l-ch-head"><div class="l-ch-num">فصل 10</div><h2>یه مثال کامل از بریف و فرم کنترل کیفیت صفحه «تعمیر جک <bdi>S5</bdi>»</h2></div>
+<div class="l-prose">
+<p>این مثال فرضیه. فرض کن یه تعمیرگاه تو غرب تهران میخواد برای این عبارت یه صفحه بسازه. بریف محتوای این صفحه به این شکله:</p>
+</div>
+<table class="sdt c2 nl">
+<thead><tr><th scope="col">مورد</th><th scope="col">جواب</th></tr></thead>
+<tbody>
+<tr><th scope="row">نیاز اصلی کاربر</th><td><small>جواب</small>پیدا کردن تعمیرگاهی که این ماشین رو بشناسه و همین هفته وقت داشته باشه</td></tr>
+<tr><th scope="row">نوع صفحه</th><td><small>جواب</small>صفحه خدمات، نه مقاله آموزشی</td></tr>
+<tr><th scope="row">سوال هایی که باید تو همین صفحه بهشون جواب بدیم</th><td><small>جواب</small>آدرس، قیمت، مدت زمان تعمیر، محدوده خدمات و اینکه از قطعه اصلی استفاده میشه یا متفرقه</td></tr>
+<tr><th scope="row">سوال هایی که نیاز به صفحه جدا دارن</th><td><small>جواب</small>عیب یابی صدا، آموزش تعمیر و بررسی مشکلات گیربکس با جزئیات</td></tr>
+<tr><th scope="row">اطلاعات دست اول</th><td><small>جواب</small>عکس سه تا تعمیر اخیر، جدول اجرت همین ماه و نیم ساعت صحبت با تعمیرکار</td></tr>
+<tr><th scope="row">ادعاهایی که نیاز به بررسی دارن</th><td><small>جواب</small>اجرت، قیمت قطعه، مدت زمان تعمیر و مدت گارانتی</td></tr>
+</tbody>
+</table>
+<div class="l-prose">
+<p>حالا ببینیم ساختار این صفحه به چه شکلی میشه.</p>
+</div>
+<ol class="l-steps">
+<li>تعمیر جک <bdi>S5</bdi> در غرب تهران، همراه با آدرس، شماره تماس و ساعت کاری</li>
+<li>اجرت تعمیر و قیمت قطعات با ذکر تاریخ</li>
+<li>سه مورد خرابی که این ماه بیشتر از بقیه باهاشون مواجه شدیم، همراه با عکس</li>
+<li>تعمیر چقدر طول میکشه؟</li>
+<li>کدوم محله ها رو پوشش میدیم؟</li>
+<li>سوال های پرتکرار و لینک به صفحه عیب یابی</li>
+</ol>
+<div class="l-prose">
+<p>حالا همین صفحه رو با فرم کنترل کیفیت بررسی کن. نوع صفحه با نیاز کاربر همخوانی داره، عکس ها و جدول اجرت باعث میشن امتیاز ارزش افزوده محتوا به 4 برسه و ادعاهای مطرح شده هم منبع دارن. اگه عکس ها و جدول رو از صفحه برداری، امتیازش به 1 میرسه و باید به نویسنده برگرده.</p>
+</div>
+</section>
+
+<section class="l-chapter" data-short="واژه نامه" id="gloss">
+<div class="l-ch-head"><div class="l-ch-num">واژه نامه</div><h2>واژه نامه تیم محتوا</h2></div>
+<div class="sdg gloss">
+<details><summary><bdi>Search Intent</bdi></summary><p>هدف واقعی کاربر از جستجوی یه عبارت. از روی نوع نتایجی که گوگل نمایش میده، میشه حدس زد کاربر دنبال چیه.</p></details>
+<details><summary><bdi>Semantic Relevance</bdi></summary><p>ارتباط معنایی کل صفحه با موضوع. یعنی تیترها، متن، عکس ها و لینک ها همه به همون موضوع مربوط باشن، نه اینکه صرفا یه کلمه رو مدام تکرار کنیم.</p></details>
+<details><summary><bdi>Topical Authority</bdi></summary><p>پوشش عمیق و منسجم یه حوزه تو کل سایت. گوگل امتیازی با این اسم معرفی نکرده. توضیح کاملش تو <a href="/articles/topical-authority">مقاله آتوریتی موضوعی</a> هست.</p></details>
+<details><summary><bdi>Topic Cluster</bdi></summary><p>مجموعه ای از صفحه های مرتبط با یه حوزه که هر کدوم یه نیاز کاربر رو برطرف میکنن و به هم لینک دارن.</p></details>
+<details><summary><bdi>Information Gain</bdi></summary><p>اطلاعات تازه ای که یه صفحه در مقایسه با صفحه هایی که همون کاربر قبلا دیده، در اختیارش میذاره. تو پتنت گوگل این امتیاز برای هر کاربر جداگانه محاسبه میشه و یه نمره ثابت برای مقاله نیست.</p></details>
+<details><summary><bdi>First-Party Data</bdi></summary><p>داده هایی که خود کسب و کار تولید کرده یا در اختیار داره. مثل آمار فروش، سوال های مشتری ها و نتایج پروژه ها.</p></details>
+<details><summary><bdi>Rewrite</bdi></summary><p>بیان حرف بقیه با کلمات متفاوت. نقطه مقابلش محتواییه که حاصل تحقیق، تحلیل یا تجربه خودته.</p></details>
+<details><summary><bdi>Passage-Level Relevance</bdi></summary><p>اینکه هر قسمت از محتوای صفحه به تنهایی هم جواب مفید و مرتبطی به سوال کاربر بده.</p></details>
+<details><summary><bdi>Cannibalization</bdi></summary><p>وقتی دو تا صفحه از یه سایت برای پاسخ به یه نیاز مشترک کاربر، با هم رقابت میکنن.</p></details>
+<details><summary><bdi>Localization</bdi></summary><p>هماهنگ کردن زبان، شهر، واحد پول، قوانین و اصطلاحات محتوا با شرایط مخاطب واقعی.</p></details>
+</div>
+</section>
+
+<section class="l-chapter" data-short="پنج سوال آخر" id="final">
+<div class="l-ch-head"><div class="l-ch-num">پایان</div><h2>پنج سوال آخر قبل از زدن دکمه انتشار</h2></div>
+<ol class="l-steps">
+<li>کاربر دقیقا چی میخواد؟</li>
+<li>جواب اصلی رو همون اول بهش دادیم؟</li>
+<li>با خوندن همین صفحه کارش راه میفته؟</li>
+<li>چیزی بیشتر از حرف های تکراری در اختیارش گذاشتیم؟</li>
+<li>اطلاعاتمون درست و به روزه؟</li>
+</ol>
+<div class="l-prose">
+<p>اگه جواب هر پنج تا سوال مثبت بود، منتشرش کن. اگه نه، یه روز دیرتر منتشر شدن مقاله ضرری نداره.</p>
+<p>این راهنما رو سعید نصرتی از روی چک لیست ها و نکته های کانال شهرام رهبری گردآوری کرده.</p>
+</div>
+</section>
+<script>(function(){
+var still=matchMedia("(prefers-reduced-motion:reduce)").matches,A=[].slice;
+A.call(document.querySelectorAll("figure.sdm")).forEach(function(f){
+var B=f.querySelector(".sdm-b"),n=f.querySelectorAll(".sdm-c>li").length,all=A.call(f.querySelectorAll("[data-k]")),st=A.call(f.querySelectorAll("[data-i]")),k=0;
+function go(i){k=i;f.dataset.s=i;f.style.setProperty("--s",i);all.forEach(function(e){var on=+e.dataset.k===i;e.classList.toggle("on",on);if(e.hasAttribute("aria-pressed"))e.setAttribute("aria-pressed",on)});st.forEach(function(e){e.classList.toggle("done",+e.dataset.i<i)})}
+function play(on){f.classList.toggle("go",on);B.textContent=on?"توقف حرکت":"ادامه حرکت"}
+f.addEventListener("click",function(e){if(e.target===B)return play(!f.classList.contains("go"));var x=e.target.closest("[data-k]");if(x){play(false);go(+x.dataset.k)}});
+f.addEventListener("animationend",function(e){if(e.target.classList.contains("sdm-g"))go((k+1)%n)});
+if(still||!("IntersectionObserver" in window))return;
+f.classList.add("js","off");play(true);
+new IntersectionObserver(function(e){f.classList.toggle("off",!e[e.length-1].isIntersecting)},{threshold:.35}).observe(f)});
+A.call(document.querySelectorAll("[data-form]")).forEach(function(q){var I=A.call(q.querySelectorAll("input")),n=q.querySelector(".sdm-pg b"),K="sd-"+q.id,v=[];
+try{v=JSON.parse(localStorage.getItem(K))||[]}catch(e){}
+function up(save){var d=I.filter(function(x){return x.checked}).length;n.textContent=d===I.length?"تکمیل شد":d+" از "+I.length;q.style.setProperty("--d",d/I.length);if(save)try{localStorage.setItem(K,JSON.stringify(I.map(function(y){return y.checked?1:0})))}catch(e){}}
+I.forEach(function(x,i){x.checked=!!v[i];x.addEventListener("change",function(){up(1)})});
+q.querySelector("button").addEventListener("click",function(){I.forEach(function(x){x.checked=false});up(1)});up()});
+})()</script>
 </div>{% endraw %}
