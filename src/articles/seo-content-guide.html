@@ -1,0 +1,675 @@
+---
+slug: seo-content-guide
+title: "آموزش سئو محتوا - تولید محتوای اصولی برای گوگل"
+description: "آموزش تولید محتوای اصولی برای گوگل با پتنت و سند: فقر محتوا، باورهای غلط و روشی که به جای ابزار از تجربه خودت شروع میشه."
+h1: "آموزش سئو محتوا، تولید محتوای اصولی برای گوگل"
+crumb: "آموزش سئو محتوا"
+lead: "بیشتر آموزش های تولید محتوا بهت میگن چی بنویسی. من میخوام قبل از هر چیزی یه سوال ازت بپرسم. رتبه ای که الان داری از کجا اومده؟ تا جواب این سوال رو ندونی، ممکنه هر روشی که یاد میگیری بر اساس یه نتیجه گیری اشتباه باشه."
+topic: content
+date: 2026-12-24
+ogImage: /assets/og/seo-content-guide.png
+toc:
+  - { id: "tldr", label: "اگه وقت نداری" }
+  - { id: "ch1", label: "1000 تا برچسب" }
+  - { id: "ch2", label: "فقر محتوا" }
+  - { id: "ch3", label: "از کپی تا هوش مصنوعی" }
+  - { id: "ch4", label: "محتوای خوب" }
+  - { id: "ch5", label: "باورهای غلط" }
+  - { id: "ch6", label: "تازگی محتوا" }
+  - { id: "ch7", label: "قدم به قدم" }
+  - { id: "ch8", label: "رقیب بهتر" }
+  - { id: "ch9", label: "سایت خودت" }
+  - { id: "faq", label: "سوالات پرتکرار" }
+sources:
+  - type: doc
+    title: "Creating helpful, reliable, people-first content"
+    desc: "مستند محتوای مفید و چهار معیار تلاش، اصالت، مهارت و دقت"
+    url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+  - type: doc
+    title: "SEO Starter Guide"
+    desc: "طول متن، تکرار کلمه کلیدی، ترتیب تیترها و جایگاه تجربه و تخصص"
+    url: "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+  - type: doc
+    title: "Using generative AI content"
+    desc: "راهنمای گوگل درباره محتوای هوش مصنوعی مولد"
+    url: "https://developers.google.com/search/docs/fundamentals/using-gen-ai-content"
+  - type: doc
+    title: "Spam policies for Google web search"
+    desc: "تکرار کلمات و تولید انبوه محتوا در سیاست های اسپم"
+    url: "https://developers.google.com/search/docs/essentials/spam-policies"
+  - type: doc
+    title: "A guide to Google Search ranking systems"
+    desc: "سیستم های رتبه بندی، تازگی و حذف نتایج تکراری"
+    url: "https://developers.google.com/search/docs/ranking/ranking-systems-guide"
+  - type: doc
+    title: "Google Search reviews system"
+    desc: "زبان های سیستم نقد و بررسی و توصیه هاش"
+    url: "https://developers.google.com/search/docs/ranking/reviews-system"
+  - type: doc
+    title: "Search Quality Rater Guidelines"
+    desc: "راهنمای ارزیاب های کیفیت جستجو"
+    url: "https://services.google.com/fh/files/misc/hsw-sqrg.pdf"
+  - type: doc
+    title: "Google Search Status Dashboard"
+    desc: "پیش اعلام آپدیت هسته ژانویه 2027"
+    url: "https://status.search.google.com/incidents/XMdX5PmbMvKW4fv3CRvn"
+  - type: pat
+    title: "Identifying Inadequate Search Content"
+    desc: "پتنت شناسایی محتوای ناکافی، پایه بحث فقر محتوا"
+    url: "https://patents.google.com/patent/US20080249786A1/en"
+  - type: pat
+    title: "Detecting duplicate and near-duplicate files"
+    desc: "پتنت اثر انگشت صفحه ها، درخواست سال 2001"
+    url: "https://patents.google.com/patent/US6658423"
+  - type: pat
+    title: "Near-duplicate document detection for web crawling"
+    desc: "تشخیص نسخه تکراری موقع خزش"
+    url: "https://patents.google.com/patent/US8140505"
+  - type: pat
+    title: "Contextual estimation of link information gain"
+    desc: "پتنت امتیاز اطلاعات تازه نسبت به دیده های قبلی کاربر"
+    url: "https://patents.google.com/patent/US12013887B2/en"
+  - type: pat
+    title: "Generating author vectors"
+    desc: "نمایه عددی سبک نوشتن نویسنده"
+    url: "https://patents.google.com/patent/US10599770B1/en"
+  - type: pat
+    title: "Managing URLs"
+    desc: "ظرفیت ایندکس و آستانه اهمیت صفحه ها"
+    url: "https://patents.google.com/patent/US7509315B1/en"
+  - type: court
+    title: "PXR0356 · Call with Google Engineer HJ Kim (Feb 18, 2025)"
+    desc: "یادداشت تماس درباره تیم کیفیت صفحه و مزرعه های محتوا"
+    url: "https://www.justice.gov/atr/media/1398871/dl"
+  - type: leak
+    title: "QualityNsrPQData · Content Warehouse 0.4.0"
+    desc: "فیلد contentEffort"
+    url: "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityNsrPQData.html"
+  - type: leak
+    title: "PerDocData · Content Warehouse 0.4.0"
+    desc: "فیلدهای OriginalContentScore و lastSignificantUpdate"
+    url: "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.PerDocData.html"
+  - type: leak
+    title: "Topic Embeddings · Content Warehouse 0.4.0"
+    desc: "فیلدهای siteFocusScore و siteRadius"
+    url: "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityAuthorityTopicEmbeddingsVersionedItem.html"
+  - type: leak
+    title: "QualityNsrNsrData · Content Warehouse 0.4.0"
+    desc: "فیلد siteQualityStddev"
+    url: "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityNsrNsrData.html"
+  - type: googler
+    title: "John Mueller · content marketing in competitive niches"
+    desc: "جواب مولر به صاحب یه سایت تازه، 22 دسامبر 2026"
+    url: "https://www.seroundtable.com/google-on-content-marketing-in-competitive-niches-42822.html"
+  - type: expert
+    title: "How Google might suggest topics for you to write about"
+    desc: "تحلیل بیل اسلاوسکی از پتنت محتوای ناکافی"
+    url: "https://www.seobythesea.com/2010/06/how-google-might-suggest-topics-for-you-to-write-about/"
+  - type: expert
+    title: "Author Vectors · Bill Slawski"
+    desc: "تحلیل پتنت نمایه نویسنده"
+    url: "https://www.searchenginejournal.com/author-vectors-google-knows-who-wrote-which-articles/357388/"
+  - type: expert
+    title: "Google's Information Gain patent"
+    desc: "تحلیل پتنت و برداشت های غلط ازش"
+    url: "https://www.searchenginejournal.com/googles-information-gain-patent-for-ranking-web-pages/524464/"
+  - type: expert
+    title: "William Pugh · detecting near-duplicates"
+    desc: "صفحه یکی از مخترع های پتنت اثر انگشت"
+    url: "https://www.cs.umd.edu/~pugh/google/"
+  - type: expert
+    title: "BERT is rolling out in over 70 languages"
+    desc: "فعال شدن BERT برای فارسی، دسامبر 2019"
+    url: "https://searchengineland.com/bert-is-rolling-out-to-google-search-in-over-70-languages-326146"
+  - type: expert
+    title: "Google Question Hub to close down"
+    desc: "تعطیلی Question Hub در ژانویه 2023"
+    url: "https://searchengineland.com/google-question-hub-to-close-down-390375"
+  - type: expert
+    title: "How Google manages its search index"
+    desc: "حرف گری ایلیس و مارتین اسپلیت درباره خارج شدن از ایندکس"
+    url: "https://indexinginsight.com/blog/how-google-manages-its-search-index"
+---
+{% raw %}<div class="lg">
+<style>
+.sdm{--ro:var(--sd-rose,#fb7185);--bl:var(--sd-sky,#38bdf8);--nu:var(--sd-ink-3,#8b95a9);--am:var(--sd-amber,#fbbf24);--i:var(--sd-ink,#e8ecf3);--i2:var(--sd-ink-2,#b3bccb);--ln:var(--sd-line,#222d42);--s2:var(--sd-surface-2,#172030);direction:rtl;background:var(--sd-surface,#111722);border:1px solid var(--ln);border-radius:18px;padding:18px;margin:28px 0;color:var(--i)}
+.sdm *{box-sizing:border-box}
+.sdm-h{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.lg .sdm-t{margin:0;font-weight:800;font-size:1.08rem;line-height:1.8}
+.lg .sdm-sub{margin:2px 0 14px;font-size:.88rem;line-height:1.8;color:var(--i2)}
+.sdm-b{flex:none;visibility:hidden;min-width:104px;min-height:44px;padding:0 14px;border:1px solid var(--sd-line-2,#314060);border-radius:12px;background:transparent;color:var(--i);font-weight:700;font-size:.84rem;line-height:1;font-family:inherit;cursor:pointer}
+.sdm.js .sdm-b{visibility:visible}
+.sdm button:focus-visible{outline:2px solid var(--am);outline-offset:2px}
+.sdm-m{display:grid;grid-template-columns:24px minmax(0,1fr);grid-template-rows:340px 26px;direction:ltr;gap:4px}
+.sdm-y,.sdm-x{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--i2);direction:ltr;white-space:nowrap}
+.sdm-y{writing-mode:vertical-rl;transform:rotate(180deg)}
+.sdm-x{grid-column:2}.sdm-y b,.sdm-x b{font-weight:700;color:var(--i)}
+.sdm-p{position:relative;border-radius:14px;overflow:hidden;background:var(--s2)}
+.sdm-p svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sdm-p path{fill:var(--c);fill-opacity:.12;stroke:var(--sd-surface,#111722);stroke-width:2;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill-opacity .45s}
+.sdm-p path:hover{fill-opacity:.2}.sdm-p path.on{fill-opacity:.36}
+.sdm-l{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);border:0;border-radius:12px;background:transparent;padding:8px 10px;min-height:44px;color:var(--i2);font-weight:500;font-size:.82rem;line-height:1.75;font-family:inherit;direction:rtl;text-align:center;white-space:nowrap;cursor:pointer;transition:background .35s,color .35s}
+.sdm-l b{display:block;font-size:1rem;font-weight:800;color:var(--i)}
+.sdm-l.on{background:var(--sd-surface,#111722);color:var(--i)}
+.sdm-l.ex{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.84rem;padding:6px 10px;color:var(--i)}
+.sdm-l.r{transform:translate(-100%,-50%);margin-left:17px}.sdm-l.e{transform:translate(0,-50%);margin-left:-17px;flex-direction:row-reverse}
+.sdm-d{flex:none;width:14px;height:14px;border-radius:50%;background:var(--am);border:2px solid var(--sd-surface,#111722);position:relative}
+.on .sdm-d::after,.sdm-d.on::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--am);opacity:0}
+.go .on .sdm-d::after,.go .sdm-d.on::after{animation:sdmp 1.8s ease-out infinite}
+@keyframes sdmp{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+.sdm-w{position:absolute;left:21%;width:35%;top:46%;height:2px;background:repeating-linear-gradient(90deg,var(--am) 0 6px,transparent 6px 12px);opacity:.55;transition:opacity .4s}
+.sdm-w.on{opacity:1}
+.sdm-w i{position:absolute;inset:0;transform:translateX(-100%);opacity:0}
+.sdm-w i::after{content:"";position:absolute;right:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--am)}
+.go .sdm-w.on i{animation:sdmm 2.6s ease-in-out infinite}
+@keyframes sdmm{0%{transform:translateX(-100%);opacity:0}15%{opacity:1}80%{opacity:1}100%{transform:translateX(0);opacity:0}}
+.lg .sdm-c{list-style:none;margin:16px -18px 0;padding:0 18px 12px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:18px;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--sd-line-2,#314060) transparent}
+.lg .sdm-c>li{flex:0 0 min(86%,300px);scroll-snap-align:start;margin:0;position:relative;overflow:hidden;display:flex;flex-direction:column;background:var(--s2);border:1px solid var(--ln);border-radius:14px;padding:16px 14px 14px;cursor:pointer;transition:border-color .35s}
+.lg .sdm-c>li::before{content:none}
+.lg .sdm-c>li.on{border-color:var(--c)}
+.sdm-g{position:absolute;inset:0 0 auto 0;height:4px;background:var(--c);transform:scaleX(0);transform-origin:right}
+.on .sdm-g{transform:none}
+.go .on .sdm-g{animation:sdmg 6.5s linear both}
+@keyframes sdmg{from{transform:scaleX(0)}to{transform:none}}
+.sdm.off *,.sdm.off *::after{animation-play-state:paused!important}
+.lg .sdm-c b.n{display:block;font-weight:800;font-size:.98rem;line-height:1.7;margin:0 0 8px}
+.lg .sdm-c p{margin:0 0 8px;font-size:.88rem;line-height:1.95;color:var(--i2)}
+.lg .sdm-c p strong{color:var(--i);font-weight:800}
+.sdm-q{margin:auto 0 0;padding-top:8px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;align-items:center;font-size:.8rem;color:var(--i2)}
+.sdm-q i{display:block;height:8px;border-radius:4px;background:var(--ln);overflow:hidden}
+.sdm-q i::after{content:"";display:block;height:100%;width:var(--v);border-radius:4px;background:var(--c);transform-origin:right}
+.sdm-q i.w::after{background:var(--nu)}
+.go .on .sdm-q i::after{animation:sdmg .9s cubic-bezier(.2,.8,.2,1)}
+.lg .sdm figcaption{margin-top:14px;font-size:.84rem;line-height:1.95;color:var(--i2)}
+@media (max-width:44rem){
+.sdm{padding:14px}
+.sdm-m{grid-template-rows:350px 26px;grid-template-columns:20px minmax(0,1fr)}
+.sdm-l{font-size:.76rem;padding:6px 7px}.sdm-l.ex{font-size:.8rem;padding:6px 8px}
+.lg .sdm-c{margin-inline:-14px;padding-inline:14px;gap:10px;scroll-padding-inline:14px}
+}
+
+.sdm-k{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.sdm-k button{flex:1 1 auto;min-height:44px;padding:6px 14px;border:1px solid var(--ln);border-radius:12px;background:var(--s2);color:var(--i2);font-family:inherit;font-weight:700;font-size:.86rem;line-height:1.5;cursor:pointer;transition:border-color .35s,color .35s}
+.sdm-k button.on{border-color:var(--am);color:var(--i);background:color-mix(in srgb,var(--am) 14%,var(--s2))}
+.sdm-f{border-radius:14px;background:var(--s2);padding:16px 14px}
+/* زمان */
+.sdm-v{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center}
+.sdm-z{grid-column:1/-1;text-align:right;font-size:.8rem;font-weight:700;color:var(--i2);padding:0 4px 6px}
+.sdm-v button{border:1px solid transparent;border-radius:12px;background:transparent;font-family:inherit;color:var(--i2);cursor:pointer;min-height:64px;margin:0 3px;padding:8px 4px;font-size:.78rem;line-height:1.65;transition:background .35s,color .35s,border-color .35s}
+.sdm-v button b{display:block;font-size:1rem;font-weight:800;color:var(--i)}
+.sdm-v button.on{background:var(--sd-surface,#111722);border-color:var(--c);color:var(--i)}
+.sdm-r{grid-column:1/-1;position:relative;height:34px;overflow:hidden}
+.sdm-r::before,.sdm-r span{content:"";position:absolute;top:16px;right:12.5%;left:12.5%;height:3px;border-radius:2px;background:var(--sd-line-2,#314060)}
+.sdm-r span{background:var(--am);transform-origin:right;transform:scaleX(calc(var(--s,0)/3));transition:transform .9s cubic-bezier(.4,0,.2,1)}
+.sdm-r i{position:absolute;top:12px;width:11px;height:11px;border-radius:50%;background:var(--sd-line-2,#314060);transform:translateX(50%)}
+.sdm-r em{position:absolute;inset:0;transform:translateX(calc(var(--s,0)*-25%));transition:transform .9s cubic-bezier(.4,0,.2,1)}
+.sdm-r em::after{content:"";position:absolute;right:12.5%;top:8px;width:19px;height:19px;border-radius:50%;background:var(--am);border:3px solid var(--sd-surface,#111722);transform:translateX(50%)}
+.sdm-u{grid-column:1/-1;margin:12px 3px 0;padding:10px 12px;border-radius:12px;border:1px dashed var(--ro);font-size:.9rem;line-height:1.8;color:var(--i)}
+.sdm-u b{font-weight:800}
+/* آستانه */
+.sdm-a{position:relative;height:300px;overflow:hidden;border-radius:14px;background:var(--s2)}
+.sdm-a ul,.lg .sdm-a ul{position:absolute;inset:26px 12px 0 104px;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.lg .sdm-a li{position:relative;margin:0;padding:0;height:100%}.lg .sdm-a li::before{content:none}
+.sdm-a li i{position:absolute;inset:0;border-radius:7px 7px 0 0;background:var(--nu);transform:translateY(calc(100% - var(--h)*1%));opacity:var(--o);transition:transform 1s cubic-bezier(.3,.8,.3,1),opacity .6s .5s}
+.sdm-a li.me{z-index:2}.sdm-a li.me i{background:var(--am)}
+.sdm-a li.me b{position:absolute;bottom:0;right:50%;transform:translate(50%,calc(var(--h)*-2.74px - 4px));white-space:nowrap;font-size:.84rem;font-weight:800;color:var(--i);background:var(--sd-surface,#111722);border-radius:8px;padding:1px 8px;transition:transform 1s cubic-bezier(.3,.8,.3,1)}
+.sdm-tl{position:absolute;left:0;right:0;bottom:0;height:0;border-top:3px dashed var(--ro);transform:translateY(calc(var(--t)*-2.74px));transition:transform 1s cubic-bezier(.3,.8,.3,1)}
+.sdm-tl b{position:absolute;left:8px;bottom:6px;font-size:.82rem;font-weight:800;color:var(--i);line-height:1.5}
+[data-s="0"]{--t:20}[data-s="1"]{--t:36}[data-s="2"],[data-s="3"]{--t:60}
+[data-s="0"] .sdm-a li{--h:var(--h0);--o:var(--o0)}[data-s="1"] .sdm-a li{--h:var(--h1);--o:var(--o1)}[data-s="2"] .sdm-a li{--h:var(--h2);--o:var(--o2)}[data-s="3"] .sdm-a li{--h:var(--h3);--o:var(--o3)}
+.sdm-e{display:flex;flex-wrap:wrap;gap:4px 18px;margin:10px 0 0;font-size:.8rem;color:var(--i2)}
+.sdm-e span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:7px;vertical-align:-1px;background:var(--q);opacity:var(--w,1)}
+/* اثر انگشت */
+.lg .sdm-o{margin:0 0 12px;font-size:.94rem;line-height:2;color:var(--i)}.sdm-o small{display:block;font-size:.8rem;color:var(--i2)}
+.sdm-n{display:grid;gap:6px}
+.sdm-n>*{display:grid;grid-template-columns:150px minmax(0,1fr) 66px;gap:12px;align-items:center;width:100%;min-height:46px;padding:6px 12px;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--i2);font-family:inherit;font-size:.86rem;text-align:right;line-height:1.6}
+.sdm-n button{cursor:pointer;transition:background .35s,border-color .35s}
+.sdm-n button.on{background:var(--sd-surface,#111722);border-color:var(--am)}
+.sdm-n b{font-weight:800;color:var(--i)}
+.sdm-n em{font-style:normal;font-weight:800;color:var(--i);text-align:left;white-space:nowrap}
+.sdm-n span{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+.sdm-n i{height:24px;border-radius:5px;border:1px solid var(--sd-line-2,#314060)}
+.sdm-n i.y{background:var(--am);border-color:transparent}.sdm-n .or i{background:var(--nu);border-color:transparent}
+.go .sdm-n .on i{animation:sdmc .5s ease-out both;animation-delay:calc(var(--n)*70ms)}
+@keyframes sdmc{0%{transform:scaleY(.2);opacity:.2}100%{transform:none;opacity:1}}
+.lg .sdm-c p.sdm-s{border-inline-start:3px solid var(--c);padding-inline-start:10px;color:var(--i)}
+.lg .sdm mark{background:color-mix(in srgb,var(--c) 30%,transparent);color:inherit;border-radius:4px;padding:0 4px}
+/* معیارها */
+.sdm-j{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sdm-j>div{border-radius:14px;background:var(--s2);border:1px solid var(--ln);overflow:hidden}
+.sdm-j strong{display:block;padding:10px 14px;font-size:.9rem;font-weight:800;border-bottom:3px solid var(--q)}
+.lg .sdm-j p{margin:0;padding:10px 14px;font-size:.88rem;line-height:1.9;color:var(--i2);cursor:pointer;border-inline-start:4px solid transparent;transition:background .35s,color .35s,border-color .35s}
+.lg .sdm-j p.on{background:color-mix(in srgb,var(--q) 16%,transparent);border-color:var(--q);color:var(--i);font-weight:700}
+/* چک لیست */
+.sdm-pg{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-size:.88rem;font-weight:700}
+.sdm-pg span{flex:1;height:8px;border-radius:4px;background:var(--ln);overflow:hidden}
+.sdm-pg i{display:block;height:100%;border-radius:4px;background:var(--sd-emerald,#34d399);transform:scaleX(var(--d,0));transform-origin:right;transition:transform .4s}
+.lg .sdm-ck{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lg .sdm-ck li{margin:0;padding:0}.lg .sdm-ck li::before{content:none}
+.sdm-ck label{display:flex;gap:12px;align-items:flex-start;height:100%;padding:12px 14px;border:1px solid var(--ln);border-radius:12px;background:var(--s2);font-size:.92rem;line-height:1.85;color:var(--i);cursor:pointer}
+.sdm-ck input{flex:none;width:22px;height:22px;margin:3px 0 0;accent-color:var(--sd-emerald,#34d399);cursor:pointer}
+.sdm-ck label:has(:checked){border-color:var(--sd-emerald,#34d399);color:var(--i2)}
+@media (max-width:44rem){
+.sdm-f{padding:14px 6px}.sdm-v button{margin:0 1px;padding:6px 1px;font-size:.72rem}.sdm-v button b{font-size:.86rem}
+.sdm-k{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.sdm-k button{padding:6px 8px;font-size:.8rem}
+.lg .sdm-a ul{inset:26px 8px 0 84px;gap:4px}.sdm-tl b{font-size:.76rem;width:74px;bottom:4px}
+.sdm-n>*{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:8px}.sdm-n span{grid-column:1/-1;grid-row:2;gap:3px}.sdm-n i{height:20px}
+.sdm-j{gap:8px}.lg .sdm-j p{padding:9px 8px;font-size:.8rem;line-height:1.8}.sdm-j strong{padding:9px 10px;font-size:.82rem}
+.lg .sdm-ck{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.sdm *,.sdm *::after{animation:none!important;transition:none!important}}
+</style>
+<div class="l-note"><p>هر حرفی تو این مقاله برچسب داره. <span class="l-ev l-ev-doc">سند</span> یعنی از مستندات گوگل، پتنت ها، اسناد دادگاه یا اسناد لو رفته اومده. <span class="l-ev l-ev-field">تجربه من</span> یعنی خودم دیدمش. <span class="l-ev l-ev-inf">برداشت من</span> هم یعنی نتیجه ای که خودم گرفتم و سند مستقیمی براش وجود نداره.</p></div>
+<section class="l-chapter" data-short="اگه وقت نداری" id="tldr">
+<div class="l-ch-head"><div class="l-ch-num">خلاصه</div><h2>اگه وقت نداری همین رو بخون</h2></div>
+<ul class="l-checks">
+<li><span>خیلی از رتبه هایی که قدیم تو وب فارسی میگرفتیم، به خاطر خالی بودن بازار بود، نه روشی که استفاده میکردیم. کپی، بازنویسی، ترجمه و هوش مصنوعی، ابزارهای مختلفی بودن که با یه باور غلط سراغشون رفتیم.</span></li>
+<li><span>گوگل از سال 2007 پتنتی داره که موضوعات پرطرفدار با جواب های ضعیف رو شناسایی میکنه. من به این وضعیت میگم فقر محتوا. هنوز هم تو وب فارسی زیاد میبینیمش.</span></li>
+<li><span>«یونیک» یعنی متنت کپی نیست. معنیش این نیست که ارزش داره.</span></li>
+<li><span>تعداد کلمات و تکرار کلمه کلیدی کمکی به رتبه گرفتن نمیکنه. تجربه و تخصص هم یه عامل جداگانه تو رتبه بندی نیست که با نوشتن یه بیوگرافی فعال بشه.</span></li>
+<li><span>گوگل با هوش مصنوعی مشکلی نداره. مشکلش با صفحه هاییه که به صورت انبوه تولید میشن و چیزی به کاربر اضافه نمیکنن، چه محتوای اونها رو آدم نوشته باشه، چه ماشین.</span></li>
+<li><span>از سوالی شروع کن که مشتری هر روز ازت میپرسه و تو جوابت چیزی بذار که فقط خودت داری.</span></li>
+</ul>
+</section>
+
+<section class="l-chapter" data-short="1000 تا برچسب" id="ch1">
+<div class="l-ch-head"><div class="l-ch-num">فصل 01</div><h2>1000 تا برچسب میزدم و رتبه میگرفتم</h2></div>
+<div class="l-prose">
+<p><span class="l-ev l-ev-field">تجربه من</span> حدود 20 سال پیش برای یه پست نزدیک 1000 تا برچسب مینوشتم و رتبه میگرفتم. کپی هم میکردیم و باز رتبه میگرفتیم. وب فارسی انقدر خالی بود که هر چی میذاشتیم بالا میومد.</p>
+<p>ایراد از رتبه گرفتنمون نبود، از نتیجه ای بود که ازش گرفتیم. گفتیم پس راهش همینه. کسی نپرسید اگه 10 تا سایت خوب هم کنارمون بودن، باز هم بالا میموندیم یا نه.</p>
+<p><span class="l-ev l-ev-doc">سند</span> امروز گوگل تکرار بیش از حد کلمات رو، حتی به شکل های مختلف، خلاف سیاست های اسپم خودش میدونه. ولی اون سوال هنوز سر جاشه. رتبه ای که الان داری به خاطر خوب بودن محتواته یا نبود رقیب؟</p>
+</div>
+</section>
+
+<section class="l-chapter" data-short="فقر محتوا" id="ch2">
+<div class="l-ch-head"><div class="l-ch-num">فصل 02</div><h2>فقر محتوا یعنی چی و گوگل چطور تشخیصش میده؟</h2></div>
+<div class="l-prose">
+<p>فقر محتوا یعنی مردم یه موضوع رو زیاد سرچ میکنن، ولی جواب خوب براش کم پیدا میشه. این اسم رو خودم روش گذاشتم، ولی گوگل سال 2007 برای همین موضوع درخواست ثبت یه پتنت به اسم <bdi>Identifying Inadequate Search Content</bdi> رو داده که معنیش میشه شناسایی محتوای ناکافی. مت کاتس که اون سال ها تو گوگل با اسپم مبارزه میکرد، یکی از مخترع های این پتنته.</p>
+<h3>تقاضا زیاد، جواب خوب کم</h3>
+<p><span class="l-ev l-ev-doc">سند</span> تو این پتنت دو نوع کمبود مطرح شده. یکی زمانی که برای یه سوال هیچ جواب مرتبطی وجود نداره. یکی هم وقتی که جواب هست، ولی تعداد یا کیفیت جواب ها متناسب با میزان تقاضا نیست.</p>
+<p>برای تشخیص این کمبود، کیفیت نتایج یه موضوع رو با موضوعاتی مقایسه میکنن که به همون اندازه طرفدار دارن. اگه کیفیت نتایج پایین تر از حد انتظار باشه، اون موضوع علامت گذاری میشه. کیفیت رو هم میشه از میزان ارتباط صفحه ها با موضوع، اعتبار لینک هاشون و رفتار کاربر تشخیص داد. مثلا اینکه کاربر روی نتیجه کلیک کرده و چقدر تو صفحه مونده، یا به نتایج برگشته و سوالش رو یه جور دیگه پرسیده.</p>
+<p>حواست باشه که این پتنت برای پیشنهاد موضوع به ناشرهاست، نه برای رتبه دادن. هیچ جاش هم نگفته تو حوزه ای که فقر محتوا وجود داره، راحت تر رتبه میگیری. این حرف رو من بر اساس تجربه خودم میزنم. وجود این پتنت هم ثابت نمیکنه گوگل الان ازش استفاده میکنه.</p>
+</div>
+<figure class="sdm" id="sdm-poverty">
+<div class="sdm-h"><p class="sdm-t">کدوم موضوع ها هنوز جواب خوب ندارن؟</p><button class="sdm-b" type="button">توقف حرکت</button></div>
+<p class="sdm-sub">روی هر قسمت نقشه بزن تا توضیحش زیر نقشه بیاد.</p>
+<div class="sdm-m">
+<div class="sdm-y" aria-hidden="true"><span>کم</span><b>تقاضای کاربرها</b><span>زیاد</span></div>
+<div class="sdm-p">
+<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="on" data-k="0" style="--c:var(--ro)" d="M0 0H69L0 70Z"/><path data-k="1" style="--c:var(--nu)" d="M69 0H100V32L32 100H0V70Z"/><path data-k="2" style="--c:var(--bl)" d="M100 32V100H32Z"/></svg>
+<div class="sdm-w" data-k="4" aria-hidden="true"><i></i></div>
+<button type="button" class="sdm-l on" data-k="0" aria-pressed="true" style="--x:22%;--y:13%"><b>فقر محتوا</b>جواب خوب کمه</button>
+<button type="button" class="sdm-l" data-k="1" aria-pressed="false" style="--x:77%;--y:20%"><b>تعادل</b>جواب خوب کافیه</button>
+<button type="button" class="sdm-l" data-k="2" aria-pressed="false" style="--x:78%;--y:80%"><b>اشباع</b>جواب خوب زیاده</button>
+<button type="button" class="sdm-l ex r" data-k="3" aria-pressed="false" style="--x:32%;--y:32%"><span class="sdm-d"></span>سئوی فارسی</button>
+<button type="button" class="sdm-l ex r" data-k="4" aria-pressed="false" style="--x:21%;--y:46%"><span class="sdm-d"></span>فارسی</button>
+<button type="button" class="sdm-l ex e" data-k="4" aria-pressed="false" style="--x:56%;--y:46%"><span class="sdm-d"></span>انگلیسی</button>
+</div>
+<div class="sdm-x" aria-hidden="true"><span>کم</span><b>کیفیت جواب های موجود</b><span>زیاد</span></div>
+</div>
+<ol class="sdm-c">
+<li class="on" data-k="0" style="--c:var(--ro)"><span class="sdm-g"></span><b class="n">فقر محتوا: خیلی ها میپرسن، جواب خوب کمه</b><p><span class="l-ev l-ev-doc">سند</span> طبق پتنت، یا سوال هیچ جواب مرتبطی نداره یا تعداد یا کیفیت جواب ها به تقاضاش نمیرسه.</p><p><strong>چیکار کنی:</strong> رتبه فعلیت رو مدرک خوب بودن محتوات حساب نکن. قبل از رسیدن رقیب بهتر، صفحه رو کامل کن.</p><div class="sdm-q" aria-hidden="true"><span>تقاضا</span><i class="w" style="--v:90%"></i><span>جواب خوب</span><i style="--v:22%"></i></div></li>
+<li data-k="1" style="--c:var(--nu)"><span class="sdm-g"></span><b class="n">تعادل: کاربر جوابش رو میگیره</b><p><span class="l-ev l-ev-inf">برداشت من</span> کیفیت جواب ها به اندازه تقاضاست و کاربر بعد از نتیجه اول لازم نیست دوباره سرچ کنه.</p><p><strong>چیکار کنی:</strong> یه مقاله شبیه بقیه کمکی نمیکنه. تجربه یا مدرکی بیار که بقیه ندارن.</p><div class="sdm-q" aria-hidden="true"><span>تقاضا</span><i class="w" style="--v:62%"></i><span>جواب خوب</span><i style="--v:62%"></i></div></li>
+<li data-k="2" style="--c:var(--bl)"><span class="sdm-g"></span><b class="n">اشباع: جواب خوب از تقاضا بیشتره</b><p><span class="l-ev l-ev-doc">سند</span> پتنت میگه بعضی موضوع ها محتوای خوبشون از تقاضاشون بیشتره و بهتره ناشر سراغشون نره.</p><p><strong>چیکار کنی:</strong> از خودت بپرس چی داری که 49 تا مقاله قبلی ندارن. جوابی نداری، پولش رو جای دیگه خرج کن.</p><div class="sdm-q" aria-hidden="true"><span>تقاضا</span><i class="w" style="--v:28%"></i><span>جواب خوب</span><i style="--v:90%"></i></div></li>
+<li data-k="3" style="--c:var(--am)"><span class="sdm-g"></span><b class="n">سئوی فارسی: مقاله زیاده، حرف تازه کمه</b><p><span class="l-ev l-ev-field">تجربه من</span> ده تا سایت رو باز کنی، همون سه تا جمله درباره پنگوئن، پاندا و مرغ مگس خوار رو با ده تا لحن مختلف میخونی.</p><p><strong>چیکار کنی:</strong> زیاد بودن مقاله رو با اشباع اشتباه نگیر. حرف های تکراری رو خط بزن و ببین چند تا حرف متفاوت میمونه.</p><div class="sdm-q" aria-hidden="true"><span>تعداد مقاله</span><i class="w" style="--v:92%"></i><span>جواب خوب</span><i style="--v:20%"></i></div></li>
+<li data-k="4" style="--c:var(--am)"><span class="sdm-g"></span><b class="n">یه موضوع، دو تا زبان، دو تا وضعیت</b><p><span class="l-ev l-ev-doc">سند</span> پتنت میگه محتوای یه موضوع ممکنه تو یه زبان ضعیف باشه و تو زبان های دیگه خوب.</p><p><strong>چیکار کنی:</strong> ترجمه خالی این فاصله رو پر نمیکنه. قیمت، قانون، برند و شرایط کاربر ایرانی رو هم بیار.</p><div class="sdm-q" aria-hidden="true"><span>جواب خوب انگلیسی</span><i class="w" style="--v:66%"></i><span>جواب خوب فارسی</span><i style="--v:18%"></i></div></li>
+</ol>
+<figcaption>این نمودار مفهومیه و عدد واقعی نداره. مرزها و جای نقطه ها رو خودم از روی منطق پتنت Identifying Inadequate Search Content کشیدم.</figcaption>
+</figure>
+<div class="l-prose">
+<h3>یه نمونه نزدیک، خود سئوی فارسی</h3>
+<p><span class="l-ev l-ev-field">تجربه من</span> لازم نیست راه دور بریم. همین سئوی فارسی فقر محتوا داره. تو بیشتر مقاله ها چند تا اسم مدام تکرار میشه. پنگوئن برای لینکه، پاندا برای محتواست، مرغ مگس خوار هم برای درک سوال کاربره. ده تا سایت رو باز کنی، همین سه تا جمله رو با ده تا لحن مختلف میخونی.</p>
+<p>کمتر کسی رفته سراغ اینکه پاندا از کجا اومد و قرار بود چه مشکلی رو حل کنه. ریشه ماجرا رو میتونی تو اسناد دادگاه گوگل پیدا کنی. تو یادداشت تماس با <bdi>HJ Kim</bdi>، مهندس گوگل، اومده که تیم کیفیت صفحه حدود سال 2008، همزمان با شروع مشکلات مربوط به مزرعه های محتوا، شکل گرفت. سایت هایی که به دانشجوها بابت هر مقاله 50 سنت میدادن و درباره هر موضوع هزاران مقاله مینوشتن. پاندا چند سال بعد، یعنی سال 2011، سراغ همین سایت ها رفت.</p>
+<p>فرق این دو تا مقاله رو ببین:</p>
+</div>
+<div class="l-pair"><div class="l-lo"><b>مقاله تکراری</b>پاندا الگوریتمیه که سایت های بی کیفیت رو جریمه میکنه</div><div class="l-hi"><b>مقاله تخصصی</b>پاندا برای چه سایت هایی ساخته شد و مهندس گوگل درباره مزرعه های محتوا چی گفته؟</div></div>
+<div class="l-pair"><div class="l-lo"><b>مقاله تکراری</b>پس محتوای باکیفیت بنویس</div><div class="l-hi"><b>مقاله تخصصی</b>کجای سایتت شبیه همون مزرعه های محتواست و از کدوم صفحه باید شروع کنی؟</div></div>
+<div class="l-prose">
+<p>محتوای ستون دوم رو نمیشه با خوندن ده تا نتیجه اول گوگل نوشت. باید سند خوند، تجربه داشت و وقت گذاشت. دلیل اینکه از این مدل محتوا کم میبینی هم همینه. کسی هم که چنین محتوایی بنویسه، شانس بیشتری برای رشد داره.</p>
+<p>این موضوع فقط مختص سئو نیست. تو حوزه خودت هم بگرد ببین همه دارن کدوم سه تا جمله رو تکرار میکنن.</p>
+<h3>وقتی یه موضوع تو فارسی کمه ولی تو انگلیسی نه</h3>
+<p><span class="l-ev l-ev-doc">سند</span> تو همین پتنت اومده که ممکنه کیفیت محتوای یه موضوع تو یه زبان پایین باشه و تو زبان های دیگه بالا. تو این شرایط میشه به تولیدکننده های محتوا پیشنهاد داد که به همون زبان محتوا تولید کنن. گوگل سال 2018 هم ابزاری به اسم <bdi>Question Hub</bdi> راه انداخت که سوال های بی جواب مردم رو در اختیار ناشرها میذاشت. اول هم سراغ مناطقی رفت که محتوای کافی نداشتن. این ابزار ژانویه 2023 تعطیل شد.</p>
+<p><span class="l-ev l-ev-inf">برداشت من</span> این تفاوت برای یه سایت فارسی فرصته، ولی با ترجمه صرف نمیشه این کمبود رو جبران کرد. کاربر ایرانی دنبال قیمت ها، قوانین، برندها و شرایط مربوط به خودشه و این اطلاعات تو متن انگلیسی وجود نداره.</p>
+<h3>حوزه اشباع شده، جایی که دیگه نیازی به یه مقاله جدید نیست</h3>
+<p><span class="l-ev l-ev-doc">سند</span> تو این پتنت به حالت برعکسش هم اشاره شده. تو بعضی موضوعات، حجم محتوای خوب بیشتر از میزان تقاضاست و بهتره ناشر از این موضوع اطلاع داشته باشه تا سراغشون نره.</p>
+<p><span class="l-ev l-ev-inf">برداشت من</span> قبل از اینکه پنجاهمین مقاله درباره یه موضوع رو سفارش بدی، از خودت بپرس چی داری که اون 49 تا ندارن. اگه جوابی نداری، پولش رو جای دیگه خرج کن.</p>
+<p>البته زیاد بودن تعداد مقاله ها همیشه به معنی اشباع شدن یه حوزه نیست. همین سئوی فارسی پر از مقاله است، ولی بیشترشون دارن یه حرف رو میزنن. جایی که مقاله زیاده و جواب کمه، هنوز فقر محتوا وجود داره.</p>
+<h3>چرا فقر محتوا باعث میشه تو تحلیل اشتباه کنیم؟</h3>
+<p><span class="l-ev l-ev-inf">برداشت من</span> فرض کن 10 نتیجه اول گوگل رو باز میکنی و میبینی همه 2000 کلمه ای هستن. نتیجه میگیری گوگل محتوای طولانی دوست داره. ولی شاید این 10 تا صرفا به این دلیل رتبه گرفتن که جواب بهتری وجود نداره. اگه از روی همین ها الگوبرداری کنی، ضعف بازار رو کپی کردی و اسمش رو گذاشتی استراتژی.</p>
+<p>این اشتباه معمولا به سه شکل اتفاق میفته:</p>
+<ul>
+<li><b>الگوبرداری از رقیب ضعیف:</b> هر چی سایت رتبه اول داره رو تو سایت خودت هم پیاده میکنی، غافل از اینکه خودش هم اتفاقی به اون جایگاه رسیده.</li>
+<li><b>تعمیم دادن تجربه یه حوزه به همه حوزه ها:</b> روشی که تو یه حوزه کم رقابت جواب داده رو تو حوزه پزشکی یا مالی پیاده میکنی و نتیجه نمیگیری.</li>
+<li><b>مغرور شدن به رتبه:</b> سه سال رتبه اول بودی و دست به صفحه نزدی. بعد یکی اومد که جواب کامل تری داشت.</li>
+</ul>
+<p><span class="l-ev l-ev-doc">سند</span> خود گوگل تو راهنمای محتوای مفید میپرسه آیا بدون اینکه تخصص واقعی تو یه حوزه داشته باشی، صرفا به خاطر اینکه فکر میکردی میتونی ازش ورودی بگیری، وارد اون حوزه شدی؟ گوگل جواب مثبت به این سوال رو یه علامت هشدار میدونه.</p>
+<h3>از کجا بفهمی تو حوزه کاری خودت فقر محتوا وجود داره؟</h3>
+<p><span class="l-ev l-ev-field">روش من</span> </p>
+</div>
+<ol class="l-steps">
+<li>سوال اصلی مشتری رو سرچ کن و 10 نتیجه اول رو باز کن. چند تاشون واقعا به سوالش جواب دادن؟</li>
+<li>حرف های تکراری رو خط بزن. چند تا حرف متفاوت باقی موند؟</li>
+<li>همون سوال رو به انگلیسی سرچ کن. اگه جواب ها خیلی بهترن، جای چنین محتوایی تو وب فارسی خالیه.</li>
+<li>یه موضوع دیگه با همون حجم جستجو پیدا کن و نتایج این دو تا رو کنار هم بذار.</li>
+<li>خودت رو جای کاربر بذار. بعد از خوندن نتیجه اول، باز هم لازمه سرچ کنی؟</li>
+</ol>
+<div class="l-prose">
+<p>اگه جواب این سوال ها نشون داد تو حوزه کاری خودت فقر محتوا وجود داره، رتبه فعلیت رو دلیل خوب بودن محتوات ندون. این فرصتیه که قبل از اومدن یه رقیب بهتر، محتوات رو اصلاح کنی.</p>
+</div>
+</section>
+
+<section class="l-chapter" data-short="از کپی تا هوش مصنوعی" id="ch3">
+<div class="l-ch-head"><div class="l-ch-num">فصل 03</div><h2>از کپی تا هوش مصنوعی، ابزار عوض شد ولی باورمون نه</h2></div>
+<div class="l-prose">
+<p><span class="l-ev l-ev-field">تجربه من</span> وقتی تعداد سایت ها بیشتر شد، دیگه صرفا با کپی کردن نتیجه نمیگرفتیم. گفتیم متن رو با لحن خودمون بازنویسی میکنیم. باز رتبه گرفتیم و باز گفتیم راهش همینه.</p>
+<p>بعد کار به جایی رسید که محتوای بازنویسی شده هم فقط به زور لینک بالا میومد. رفتیم سراغ ترجمه. محتوای خارجی رو میدادیم به مترجم ماشینی، یه کم متنش رو روون میکردیم و میذاشتیم تو سایت. جواب داد، چون بین اون همه محتوای تکراری، این یکی تازه بود. اسمش رو هم گذاشتیم محتوای یونیک.</p>
+<p>کار به جایی رسیده بود که میگفتن متن انگلیسی رو به هندی ترجمه کن، از هندی به تاجیکی و از تاجیکی به فارسی، اینطوری یونیک تر میشه. یه عده هم پول محتوای یونیک میگرفتن و همون ترجمه ماشینی رو با یه سری تغییرات جزئی تحویل میدادن.</p>
+</div>
+<figure class="sdm" id="sdm-time" data-s="0">
+<div class="sdm-h"><p class="sdm-t">ابزارمون عوض شد، باورمون نه</p><button class="sdm-b" type="button">توقف حرکت</button></div>
+<p class="sdm-sub">روی هر مرحله بزن تا ببینی ما چیکار میکردیم و گوگل چیکار.</p>
+<div class="sdm-f sdm-v">
+<span class="sdm-z">ابزار ما</span>
+<button type="button" class="on" style="--c:var(--am)" data-k="0" aria-pressed="true"><b>کپی</b>و 1000 تا برچسب</button><button type="button" style="--c:var(--am)" data-k="1" aria-pressed="false"><b>بازنویسی</b>با لحن خودمون</button><button type="button" style="--c:var(--am)" data-k="2" aria-pressed="false"><b>ترجمه</b>با اسم یونیک</button><button type="button" style="--c:var(--am)" data-k="3" aria-pressed="false"><b>ChatGPT</b>متن انبوه</button>
+<div class="sdm-r" aria-hidden="true"><span></span><i style="right:12.5%"></i><i style="right:37.5%"></i><i style="right:62.5%"></i><i style="right:87.5%"></i><em></em></div>
+<span class="sdm-z">کار گوگل</span>
+<button type="button" class="on" style="--c:var(--bl)" data-k="0" aria-pressed="true"><b>2001</b>پتنت متن تکراری</button><button type="button" style="--c:var(--bl)" data-k="1" aria-pressed="false"><b>2007</b>پتنت محتوای ناکافی</button><button type="button" style="--c:var(--bl)" data-k="2" aria-pressed="false"><b>2018 و 2019</b>افت پزشکی ها و BERT</button><button type="button" style="--c:var(--bl)" data-k="3" aria-pressed="false"><b>2022 تا 2024</b>محتوای مفید و هسته</button>
+<div class="sdm-u"><b>باوری که تو هر 4 مرحله ثابت موند:</b> رتبه گرفتم، پس روشم درسته.</div>
+</div>
+<ol class="sdm-c">
+<li class="on" data-k="0" style="--c:var(--am)"><span class="sdm-g"></span><b class="n">کپی: هر چی میذاشتیم بالا میومد</b><p><span class="l-ev l-ev-field">تجربه من</span> حدود 20 سال پیش کپی میکردیم و برای یه پست نزدیک 1000 تا برچسب مینوشتیم. رقیبی نبود و رتبه میگرفتیم.</p><p><span class="l-ev l-ev-doc">سند</span> گوگل از سال 2001 درخواست پتنت تشخیص متن تکراری رو داده بود.</p></li>
+<li data-k="1" style="--c:var(--am)"><span class="sdm-g"></span><b class="n">بازنویسی: همون حرف، کلمه های تازه</b><p><span class="l-ev l-ev-field">تجربه من</span> سایت ها زیاد شدن و کپی دیگه جواب نمیداد. متن رو با لحن خودمون بازنویسی کردیم و باز رتبه گرفتیم.</p><p><span class="l-ev l-ev-doc">سند</span> سال 2007 گوگل برای شناسایی محتوای ناکافی درخواست پتنت داد.</p></li>
+<li data-k="2" style="--c:var(--am)"><span class="sdm-g"></span><b class="n">ترجمه: اسمش رو گذاشتیم یونیک</b><p><span class="l-ev l-ev-field">تجربه من</span> محتوای خارجی رو میدادیم به مترجم ماشینی. بین اون همه متن تکراری، این یکی تازه بود.</p><p><span class="l-ev l-ev-doc">سند</span> سال 2018 خیلی از سایت های پزشکی افت کردن و سال 2019 هم BERT برای فارسی فعال شد.</p></li>
+<li data-k="3" style="--c:var(--am)"><span class="sdm-g"></span><b class="n">ChatGPT: همون باور، با سرعت بیشتر</b><p><span class="l-ev l-ev-field">تجربه من</span> سئوکار و نویسنده فکر کردن 10 برابر کار میکنن و کارفرما فکر کرد با یه اکانت 20 دلاری همه چی جمع میشه.</p><p><span class="l-ev l-ev-doc">سند</span> سیستم Helpful Content دسامبر 2022 برای همه زبان ها فعال شد و مارس 2024 رفت داخل هسته.</p></li>
+</ol>
+<figcaption>ردیف «ابزار ما» تجربه شخصی منه و تاریخ دقیق نداره، برای همین با سال های ردیف پایین دقیقا هم زمان نیست. ردیف «کار گوگل» از پتنت ها و اعلام های رسمیه.</figcaption>
+</figure>
+<div class="l-prose">
+<h3>اثر انگشت محتوا، گوگل چطور متن تکراری رو تشخیص میده؟</h3>
+<p>چرا بازنویسی یه مدت جواب میداد؟ دو تا پتنت گوگل کمک میکنن بهتر متوجه ماجرا بشیم.</p>
+<p><span class="l-ev l-ev-doc">سند</span> درخواست ثبت پتنت اول سال 2001 داده شده. تو این روش از روی کلمات هر صفحه چند تا اثر انگشت ساخته میشه. دو تا صفحه ای که اثر انگشت مشترک داشته باشن، تقریبا تکراری در نظر گرفته میشن. تو پتنت دوم همین کار موقع خزش صفحه ها انجام میشه. اگه اختلاف بین دو تا اثر انگشت از یه حدی کمتر باشه، صفحه جدید نسخه تکراری اون یکی محسوب میشه.</p>
+<p>ویلیام پیو، یکی از مخترع های پتنت اول، تو صفحه خودش نوشته که نمیدونه گوگل از این روش استفاده میکنه یا نه. ولی گوگل تو مستنداتش از سیستمی برای کنار گذاشتن نتایج خیلی شبیه به هم اسم برده. یعنی اصل ماجرا که تشخیص متن تکراریه وجود داره، فقط جزئیاتش مشخص نیست.</p>
+<p><span class="l-ev l-ev-inf">برداشت من</span> متنی که عینا کپی شده، تقریبا همون اثر انگشت رو داره و تشخیصش راحته. تو بازنویسی و ترجمه، کلمات تغییر میکنن و متن میتونه از این فیلتر رد بشه. اشتباه ما این بود که رد شدن از فیلتر محتوای تکراری رو به حساب ارزشمند بودن محتوا گذاشتیم. ابزارهای بررسی یونیک بودن متن هم معمولا همین اشتباه رو تکرار میکنن. بهت میگن متنت کپی نیست، ولی نمیگن به درد کسی میخوره یا نه.</p>
+</div>
+<figure class="sdm" id="sdm-fp" data-s="0">
+<div class="sdm-h"><p class="sdm-t">چرا کپی گیر میفته ولی بازنویسی نه؟</p><button class="sdm-b" type="button">توقف حرکت</button></div>
+<p class="sdm-sub">هر خونه، سه کلمه پشت سر هم از متن اصلیه. خونه رنگی یعنی همون سه کلمه تو متن دوم هم هست.</p>
+<div class="sdm-f">
+<p class="sdm-o"><small>متن اصلی</small>«پاندا الگوریتمیه که سایت های بی کیفیت رو جریمه میکنه پس محتوای باکیفیت بنویس»</p>
+<div class="sdm-n">
+<div class="or"><b>متن اصلی</b><span aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i><i style="--n:11"></i></span><em>12 خونه</em></div>
+<button type="button" class="on" data-k="0" aria-pressed="true"><b>کپی عینی</b><span aria-hidden="true"><i style="--n:0" class="y"></i><i style="--n:1" class="y"></i><i style="--n:2" class="y"></i><i style="--n:3" class="y"></i><i style="--n:4" class="y"></i><i style="--n:5" class="y"></i><i style="--n:6" class="y"></i><i style="--n:7" class="y"></i><i style="--n:8" class="y"></i><i style="--n:9" class="y"></i><i style="--n:10" class="y"></i><i style="--n:11" class="y"></i></span><em>12 از 12</em></button>
+<button type="button" data-k="1" aria-pressed="false"><b>کپی با یه تغییر</b><span aria-hidden="true"><i style="--n:0" class="y"></i><i style="--n:1" class="y"></i><i style="--n:2" class="y"></i><i style="--n:3" class="y"></i><i style="--n:4" class="y"></i><i style="--n:5" class="y"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9" class="y"></i><i style="--n:10" class="y"></i><i style="--n:11" class="y"></i></span><em>9 از 12</em></button>
+<button type="button" data-k="2" aria-pressed="false"><b>بازنویسی</b><span aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i><i style="--n:11"></i></span><em>0 از 12</em></button>
+<button type="button" data-k="3" aria-pressed="false"><b>ترجمه</b><span aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i><i style="--n:11"></i></span><em>0 از 12</em></button>
+</div>
+</div>
+<ol class="sdm-c">
+<li class="on" data-k="0" style="--c:var(--am)"><span class="sdm-g"></span><b class="n">کپی: هر 12 خونه یکیه</b><p class="sdm-s">«پاندا الگوریتمیه که سایت های بی کیفیت رو جریمه میکنه پس محتوای باکیفیت بنویس»</p><p><span class="l-ev l-ev-inf">برداشت من</span> متنی که عینا کپی شده، تقریبا همون اثر انگشت رو داره و تشخیصش راحته.</p></li>
+<li data-k="1" style="--c:var(--am)"><span class="sdm-g"></span><b class="n">یه کلمه عوض شد، 9 خونه هنوز یکیه</b><p class="sdm-s">«پاندا الگوریتمیه که سایت های بی کیفیت رو <mark>تنبیه</mark> میکنه پس محتوای باکیفیت بنویس»</p><p><span class="l-ev l-ev-doc">سند</span> تو پتنت، دو تا صفحه ای که اثر انگشت مشترک دارن تقریبا تکراری حساب میشن. پس عوض کردن چند تا کلمه معمولا کافی نیست.</p></li>
+<li data-k="2" style="--c:var(--am)"><span class="sdm-g"></span><b class="n">بازنویسی: هیچ خونه ای یکی نیست</b><p class="sdm-s">«کار الگوریتم پاندا اینه که به صفحه های ضعیف ضربه بزنه، برای همین باید متن خوب بنویسی»</p><p><span class="l-ev l-ev-inf">برداشت من</span> کلمه ها عوض شدن و متن میتونه از این فیلتر رد بشه. ولی حرفش همون حرفه و چیزی به کاربر اضافه نشده.</p></li>
+<li data-k="3" style="--c:var(--am)"><span class="sdm-g"></span><b class="n">ترجمه: رد میشه، ولی حرف تازه نداره</b><p class="sdm-s">«پاندا به وب سایت های کم ارزش آسیب میزنه، بنابراین مطلب مفید منتشر کن»</p><p><span class="l-ev l-ev-inf">برداشت من</span> رد شدن از فیلتر تکراری یعنی کپی نیستی. معنیش این نیست که متنت ارزش داره.</p></li>
+</ol>
+<figcaption>این یه مثال ساده است و شمارش خونه ها روی همین جمله ها انجام شده. روش پتنت پیچیده تره و گوگل نگفته الان دقیقا از چه روشی استفاده میکنه.</figcaption>
+</figure>
+<div class="l-prose">
+<h3>گوگل از 2018 تا 2024 چه تغییراتی ایجاد کرد؟</h3>
+<p><b>آگوست 2018:</b> بعد از یه آپدیت هسته، تعداد زیادی از سایت های پزشکی و تخصصی افت کردن و همه جا صحبت از <bdi>E-A-T</bdi> بود. سایت های عمومی فکر میکردن این موضوع ربطی به اونها نداره.</p>
+<p><b>دسامبر 2019:</b> مدل <bdi>BERT</bdi> برای بیشتر از 70 زبان فعال شد و فارسی هم جزو اون زبان ها بود. گوگل ارتباط بین کلمات و منظور کاربر رو بهتر درک کرد.</p>
+<p><b>دسامبر 2022:</b> سیستم <bdi>Helpful Content</bdi> که تا اون زمان فقط برای زبان انگلیسی فعال بود، برای همه زبان ها فعال شد. این سیستم فقط یه صفحه رو بررسی نمیکرد. اگه سهم محتوای کم فایده تو یه سایت زیاد بود، بقیه صفحه ها هم ممکن بود آسیب ببینن. چند روز قبلش هم <bdi>ChatGPT</bdi> منتشر شده بود.</p>
+<p><b>مارس 2024:</b> گوگل سیستم <bdi>Helpful Content</bdi> رو با سیستم های اصلی رتبه بندی ادغام کرد. همون موقع سیاست جدیدی هم برای تولید انبوه محتوا در نظر گرفت.</p>
+<p>پس الان دیگه آپدیت جداگانه ای به اسم آپدیت محتوای مفید نداریم که منتظرش بمونی. ارزیابی مفید بودن محتوا تو هسته انجام میشه و همیشه فعاله.</p>
+<h3>هوش مصنوعی و تکرار همون اشتباه</h3>
+<p><span class="l-ev l-ev-field">تجربه من</span> با اومدن <bdi>ChatGPT</bdi> همه خوشحال شدن. سئوکار خوشحال بود که میتونه 10 برابر پروژه بگیره، نویسنده محتوا خوشحال بود که میتونه 10 برابر بنویسه و کارفرما از همه خوشحال تر بود، چون فکر میکرد با یه اکانت 20 دلاری کل کار جمع میشه.</p>
+<p>الان کارم به جای مشاوره شده ریکاوری رتبه سایت هایی که افت کردن. نمیگم همه، ولی تو خیلی از این سایت ها ردپای همون باور 20 سال پیش رو میبینم.</p>
+<p><span class="l-ev l-ev-doc">سند</span> جالبه که گوگل تمام این مراحل رو تو یه بند از سیاست های اسپمش کنار هم آورده. تولید انبوه صفحه با هوش مصنوعی، کپی کردن محتوای بقیه، جایگزین کردن کلمات با مترادف هاشون، ترجمه و چسبوندن تیکه هایی از محتوای چند تا سایت به هم. شرطش هم اینه که محتوا چیزی به کاربر اضافه نکنه. تو همین بند نوشته که فرقی نمیکنه محتوا با چه روشی تولید شده باشه.</p>
+<p>یعنی کل این مسیری که ما تو 20 سال طی کردیم، از نظر گوگل یه اسم داره، تولید انبوه محتوای بی ارزش.</p>
+</div>
+</section>
+
+<section class="l-chapter" data-short="محتوای خوب" id="ch4">
+<div class="l-ch-head"><div class="l-ch-num">فصل 04</div><h2>محتوای خوب از نظر گوگل چه ویژگی هایی داره؟</h2></div>
+<div class="l-prose">
+<h3>تلاش، اصالت، مهارت و دقت</h3>
+<p><span class="l-ev l-ev-doc">سند</span> گوگل پاییز 2026 مستند محتوای مفیدش رو کامل تر کرد و چهار تا معیاری رو توضیح داد که ارزیاب های انسانی گوگل بر اساس اونها محتوا رو بررسی میکنن:</p>
+</div>
+<figure class="sdm" id="sdm-qual" data-s="0">
+<div class="sdm-h"><p class="sdm-t">یه موضوع، دو تا صفحه، چهار تا معیار</p><button class="sdm-b" type="button">توقف حرکت</button></div>
+<p class="sdm-sub">روی هر معیار بزن تا ببینی کجای این دو تا صفحه فرق داره.</p>
+<div class="sdm-k"><button type="button" class="on" data-k="0" aria-pressed="true">تلاش</button><button type="button" data-k="1" aria-pressed="false">اصالت</button><button type="button" data-k="2" aria-pressed="false">مهارت</button><button type="button" data-k="3" aria-pressed="false">دقت</button></div>
+<div class="sdm-j"><div style="--q:var(--ro)"><strong>صفحه ضعیف</strong><p data-k="0" class="on">پکیج یکی از پرکاربردترین وسایل گرمایشی است.</p><p data-k="1">به گفته سایت های معتبر، رسوب و سنسور علت های رایج هستند.</p><p data-k="2">در صورت بروز مشکل به متخصص مراجعه کنید.</p><p data-k="3">هزینه تعمیر طبق نرخ پارسال محاسبه شده است.</p></div><div style="--q:var(--bl)"><strong>صفحه قوی</strong><p data-k="0" class="on">یه جدول تشخیص ساختم که با سه تا سوال میگه کدوم قطعه خرابه.</p><p data-k="1">این عکس مبدلیه که دیروز خودمون باز کردیم. رسوبش رو ببین.</p><p data-k="2">شیر آب گرم رو باز کن و ببین مشعل روشن میشه یا نه.</p><p data-k="3">قیمت ها مال همین ماهه و فقط برای تهرانه.</p></div></div>
+<ol class="sdm-c">
+<li class="on" data-k="0" style="--c:var(--am)"><span class="sdm-g"></span><b class="n">معیار اول: تلاش</b><p><span class="l-ev l-ev-doc">سند</span> چقدر برای تولیدش زحمت کشیده شده؟</p><p><strong>نمونه ضعیف:</strong> تولید انبوه متن با هوش مصنوعی بدون بازبینی</p><p><strong>نمونه قوی:</strong> تحلیل خودت یا ابزاری که خودت ساختی</p></li>
+<li data-k="1" style="--c:var(--am)"><span class="sdm-g"></span><b class="n">معیار دوم: اصالت</b><p><span class="l-ev l-ev-doc">سند</span> چیزی داره که جای دیگه پیدا نمیشه؟</p><p><strong>نمونه ضعیف:</strong> خلاصه کردن حرف بقیه</p><p><strong>نمونه قوی:</strong> داده، تجربه یا زاویه دید تازه</p></li>
+<li data-k="2" style="--c:var(--am)"><span class="sdm-g"></span><b class="n">معیار سوم: مهارت</b><p><span class="l-ev l-ev-doc">سند</span> کسی که این محتوا رو تولید کرده، کارش رو بلده؟</p><p><strong>نمونه ضعیف:</strong> متن نامفهوم، ابزاری که کار نمیکنه</p><p><strong>نمونه قوی:</strong> توضیح روشن، ویدیوی واضح، ابزاری که درست کار میکنه</p></li>
+<li data-k="3" style="--c:var(--am)"><span class="sdm-g"></span><b class="n">معیار چهارم: دقت</b><p><span class="l-ev l-ev-doc">سند</span> اطلاعاتش درسته؟</p><p><strong>نمونه ضعیف:</strong> عدد مربوط به پارسال، قانون لغو شده</p><p><strong>نمونه قوی:</strong> اطلاعاتی که با نظر متخصص های اون حوزه همخوانی داره</p></li>
+</ol>
+<figcaption>این دو تا صفحه نمونه فرضی هستن، با موضوع «چرا پکیج آب گرم نمیده». خود معیارها از مستند محتوای مفید گوگل اومدن.</figcaption>
+</figure>
+<div class="l-note"><p>هر کدوم از این چهار معیار رو با نمونه های فارسی تو مقاله <a href="/articles/google-helpful-content-ai-guidelines-update">تغییرات راهنمای محتوای مفید گوگل</a> باز کردم.</p></div>
+<div class="l-prose">
+<p>دو تا جمله تو این سند هست که خیلی به درد وب فارسی میخوره.</p>
+<p>یکی اینکه منبع دادن جای زحمتی که باید برای تولید محتوا بکشی رو نمیگیره. اینکه پایین یه متن بازنویسی شده ده تا لینک بذاری، اون محتوا رو تبدیل به کار خودت نمیکنه.</p>
+<p>مورد دوم اینکه گوگل ترجمه دستی یه شعر رو به عنوان نمونه ای از محتوایی آورده که برای تولیدش زحمت زیادی کشیده شده. پس مشکل با خود ترجمه نیست. ترجمه ای که مترجم براش وقت گذاشته و زحمت کشیده، با متنی که از مترجم ماشینی گرفتی یکی نیست.</p>
+<p>ارزیاب ها مستقیما به سایتت امتیازی نمیدن که رتبه ات رو تعیین کنه. گوگل نظر ارزیاب ها رو به فرم نظرسنجی رستوران تشبیه میکنه. از این نظرات استفاده میکنه تا ببینه سیستم هاش درست کار میکنن یا نه.</p>
+<h3>اسم نویسنده کافی نیست</h3>
+<p>بعضی ها فکر میکنن همین که اسم یه دکتر رو پای مقاله بذارن، محتوا تخصصی میشه.</p>
+<p><span class="l-ev l-ev-doc">سند</span> گوگل معرفی نویسنده رو توصیه کرده. ولی تو همون سند نوشته که ساختن یه نویسنده قلابی با اسم ساختگی، عکس تولید شده با هوش مصنوعی یا مدرک دروغ، مصداق فریبه و نشونه پایین بودن کیفیت صفحه است.</p>
+<p>یه پتنت هم داریم به اسم <bdi>Author Vectors</bdi> که زنده یاد بیل اسلاوسکی سال 2020 درباره اش نوشت. سیستمی که تو این پتنت توضیح داده شده، از روی سبک نوشتن هر نویسنده یه نمایه عددی میسازه. حتی اگه اسم نویسنده هم پای متن نباشه، میتونه این کار رو انجام بده. خود اسلاوسکی گفته معلوم نیست گوگل کجا از این روش استفاده میکنه یا اصلا ازش استفاده میکنه یا نه.</p>
+<p><span class="l-ev l-ev-inf">برداشت من</span> پس اگه 200 تا مقاله با یه لحن ماشینی داری و پای هر کدوم اسم یه متخصص متفاوت رو گذاشتی، حداقل بدون که راه تشخیصش رو بلدن. راه درستش خیلی ساده تره. نیم ساعت با متخصص اون حوزه بشین، سوال هات رو بپرس و حرف های خودش رو بنویس.</p>
+<h3>کیفیت محتوا تو دادگاه و اسناد لو رفته</h3>
+<p><span class="l-ev l-ev-doc">سند</span> تو همون یادداشت تماس، <bdi>Kim</bdi> گفته مردم هنوز بیشتر از هر چیزی از کیفیت صفحه ها شکایت دارن و هوش مصنوعی هم اوضاع رو بدتر میکنه. همون تیمی که برای مقابله با مزرعه های محتوا تشکیل شده بود، امروز با نسخه خودکار همون مزرعه ها سر و کار داره.</p>
+<p>تو اسناد لو رفته گوگل هم چند تا فیلد وجود داره که مستقیما به محتوا مربوط میشن:</p>
+<ul>
+<li><b>میزان تلاش برای تولید محتوا <span style="white-space:nowrap">(<code class="l-fld" dir="ltr">contentEffort</code>):</span></b> با کمک یه مدل زبانی تخمین میزنه که برای تولید محتوای صفحه های مقاله چقدر زحمت کشیده شده.</li>
+<li><b>اصالت محتوا <span style="white-space:nowrap">(<code class="l-fld" dir="ltr">OriginalContentScore</code>):</span></b> طبق توضیح خود این فیلد، مربوط به صفحه هاییه که محتوای کمی دارن. خیلی ها به اشتباه میگن این فیلد امتیاز اصالت محتوای همه صفحه هاست.</li>
+<li><b>تمرکز موضوعی سایت (<code class="l-fld" dir="ltr">siteFocusScore</code> و <span style="white-space:nowrap"><code class="l-fld" dir="ltr">siteRadius</code>):</span></b> سایت چقدر روی یه موضوع متمرکزه و هر صفحه چقدر از اون موضوع فاصله داره.</li>
+<li><b>یکدستی کیفیت <span style="white-space:nowrap">(<code class="l-fld" dir="ltr">siteQualityStddev</code>):</span></b> کیفیت صفحه های یه سایت چقدر با هم فرق داره.</li>
+</ul>
+<p>وجود این فیلدها فقط نشون میده که گوگل چنین داده هایی رو ثبت کرده. وزنشون منتشر نشده و معلوم نیست الان هم ازشون استفاده میکنه یا نه. فیلد اول هم ابزار تشخیص محتوای تولید شده با هوش مصنوعی نیست. موضوعش میزان زحمتیه که برای تولید محتوا کشیده شده، نه اینکه چه کسی اون رو نوشته.</p>
+<p><span class="l-ev l-ev-inf">برداشت من</span> نکته ای که از دو مورد آخر میشه برداشت کرد اینه که 50 تا مقاله خوب در کنار 5000 تا صفحه بی خاصیت، از سایتت یه سایت خوب نمیسازه. اگه میخوای بیشتر در مورد این موضوع بدونی، تو <a href="/articles/google-q-star-signal">مقاله سیگنال کیفیت گوگل</a> کامل توضیحش دادم.</p>
+</div>
+</section>
+
+<section class="l-chapter" data-short="باورهای غلط" id="ch5">
+<div class="l-ch-head"><div class="l-ch-num">فصل 05</div><h2>باورهای غلط در تولید محتوا</h2></div>
+<div class="l-prose">
+<h3>متن طولانی تر رتبه بهتری میگیره</h3>
+<p><span class="l-ev l-ev-doc">سند</span> گوگل تو راهنمای شروع سئو صراحتا نوشته که طول متن به تنهایی تاثیری روی رتبه نداره و هیچ عدد جادویی هم برای حداقل یا حداکثر تعداد کلمات وجود نداره. تو مستند محتوای مفید هم میپرسه آیا صرفا به این دلیل که شنیدی گوگل تعداد کلمات خاصی رو ترجیح میده، موقع نوشتن سعی میکنی به اون تعداد برسی؟ خودش هم جواب داده که نه، گوگل چنین ترجیحی نداره.</p>
+<p>متن باید جایی تموم بشه که کاربر جواب سوالش رو گرفته. وقتی سفارش «مقاله 2000 کلمه ای» میدی، عملا به نویسنده گفتی هر طور شده این تعداد کلمه رو پر کن.</p>
+<h3>کلمه کلیدی رو باید مدام تکرار کرد</h3>
+<p><span class="l-ev l-ev-doc">سند</span> چگالی کلمه کلیدی همون 1000 تا برچسبه که این بار اومده داخل متن. گوگل تکرار غیرطبیعی کلمات رو اسپم میدونه. از طرفی میگه لازم نیست نگران استفاده از تمام شکل های مختلف یه عبارت باشی، چون حتی اگه عین اون عبارت تو متن نباشه، میتونه ارتباط صفحه با سوال کاربر رو تشخیص بده.</p>
+<p>کلمه کلیدی اصلی رو تو عنوان و هر جایی از متن که استفاده ازش طبیعیه بیار، بعدش به فکر جواب دادن به سوال کاربر باش.</p>
+<h3>محتوای یونیک یعنی محتوای باارزش</h3>
+<p>یونیک بودن حداقل کاریه که باید انجام بدی. متنی که هیچ جای دیگه پیدا نمیشه، ولی هیچ حرف تازه ای هم برای گفتن نداره، یونیکه و در عین حال بی فایده.</p>
+<p><span class="l-ev l-ev-doc">سند</span> گوگل نوشته از دانسته های خودت درباره موضوع بنویس و حرف بقیه رو تکرار نکن. سوالی که باید از خودت بپرسی اینه که اگه این صفحه از وب حذف بشه، چی از وب کم میشه؟</p>
+<h3>تجربه و تخصص یه عامل رتبه بندیه</h3>
+<p><span class="l-ev l-ev-doc">سند</span> گوگل تو راهنمای سئو این مورد رو جزو مواردی آورده که نباید وقتت رو صرفشون کنی و جوابش هم یه کلمه است، نه. تو مستند محتوای مفید توضیح داده که <bdi>E-E-A-T</bdi> به خودی خود یه عامل رتبه بندی نیست، ولی سیستم های گوگل با ترکیب چند تا نشونه، محتوایی رو که این ویژگی ها رو داره شناسایی میکنن. تو موضوعات پزشکی، مالی و ایمنی هم وزن بیشتری به این ویژگی ها میدن.</p>
+<p>پس دنبال افزونه یا اسکیمایی نباش که امتیازش رو بالا ببره. کاری کن که خواننده بهت اعتماد کنه.</p>
+<h3>هر چی حجم مطلب بیشتر باشه، امتیاز <bdi>Information Gain</bdi> بالاتره</h3>
+<p><span class="l-ev l-ev-doc">سند</span> چنین پتنتی وجود داره، ولی معمولا اشتباه توضیحش میدن. این امتیاز نشون میده یه صفحه نسبت به محتوایی که همون کاربر قبلا دیده، چه اطلاعات تازه ای در اختیارش میذاره. این امتیاز برای نتایج بعدی محاسبه میشه و یه نمره ثابت برای هر مقاله نیست.</p>
+<p><span class="l-ev l-ev-inf">برداشت من</span> با استناد به این پتنت نمیشه طولانی کردن متن رو توجیه کرد. نکته ای که میشه ازش یاد گرفت اینه که فرض کن کاربر سه تا نتیجه قبل از تو رو خونده. تو چه حرفی برای گفتن داری که اون سه تا نزدن؟</p>
+<h3>چند تا لینک به عنوان منبع، کیفیت محتوا رو بالا میبره</h3>
+<p><span class="l-ev l-ev-doc">سند</span> ذکر منبع خوبه و باعث جلب اعتماد خواننده میشه، ولی گوگل نوشته که جای زحمت خودت رو نمیگیره. منبع باید پشتوانه حرفت باشه، نه اینکه جای حرف خودت رو بگیره.</p>
+<h3>گوگل با هر متنی که هوش مصنوعی نوشته باشه مشکل داره</h3>
+<p><span class="l-ev l-ev-doc">سند</span> گوگل نوشته که این ابزارها میتونن تو تحقیق و سر و سامون دادن به محتوای اصیل خیلی بهت کمک کنن. مشکل از جایی شروع میشه که با کمک اونها تعداد زیادی صفحه تولید کنی، بدون اینکه چیزی به کاربر اضافه کنی.</p>
+<p>یه هشدار مهم هم داده. این مدل ها دنبال واقعیت نمیگردن، حدس میزنن کلمه بعدی چیه. به همین دلیل گفته قبل از انتشار، همه چیز رو به صورت دستی بررسی کن، حتی عنوان، توضیحات متا، اسکیما و متن جایگزین عکس ها.</p>
+</div>
+</section>
+
+<section class="l-chapter" data-short="تازگی محتوا" id="ch6">
+<div class="l-ch-head"><div class="l-ch-num">فصل 06</div><h2>تازگی محتوا کجا اهمیت داره و کجا نه؟</h2></div>
+<div class="l-prose">
+<p><span class="l-ev l-ev-doc">سند</span> گوگل سیستم هایی داره که اگه سوال کاربر نیاز به جواب تازه داشته باشه، نتایج جدیدتر رو بالاتر نشون میدن. مثالی که خود گوگل زده زلزله است. تو روزهای عادی راهنمای آمادگی در برابر زلزله رو تو نتایج میبینی، ولی بعد از وقوع زلزله، اخبار مربوط به اون رو میبینی. در مورد نقد فیلمی که تازه اکران شده هم همینطوره.</p>
+<p>پس اهمیت تازگی محتوا به سوال کاربر بستگی داره:</p>
+<ul>
+<li><b>زود قدیمی میشه:</b> قیمت، قانون، نرخ مالیات، بهترین گوشی امسال، خبر</li>
+<li><b>دیر قدیمی میشه:</b> طرز تهیه یه غذا، مفهوم یه اصطلاح، روش حل یه مشکل فنی قدیمی</li>
+</ul>
+<p>مقاله های گروه دوم رو فقط وقتی به روز کن که چیزی برای اضافه کردن داشته باشی.</p>
+<h3>عوض کردن تاریخ به معنی به روز کردن محتوا نیست</h3>
+<p><span class="l-ev l-ev-doc">سند</span> گوگل تو مستند محتوای مفید، دو تا کار رو نشونه هشدار میدونه. یکی اینکه تاریخ صفحه رو عوض کنی، در حالی که تغییر چندانی تو محتواش ندادی. یکی هم اینکه صرفا برای تازه نشون دادن سایت، تعداد زیادی مطلب بهش اضافه کنی یا ازش حذف کنی. خود گوگل هم نوشته که این کار کمکی نمیکنه. تو راهنمای ارزیاب ها هم صفحه ای که با تاریخ ساختگی سعی داره محتواش رو تازه نشون بده، کم کیفیت در نظر گرفته میشه.</p>
+<p>تو اسناد لو رفته فیلدی به اسم <code class="l-fld" dir="ltr">lastSignificantUpdate</code> وجود داره که مربوط به آخرین تغییر مهم صفحه است و بر اساس چند تا نشونه محاسبه میشه. وجود این فیلد نشون میده که از نظر گوگل، تاریخی که تو صفحه نوشتی میتونه با تاریخ واقعی تغییر محتوا متفاوت باشه.</p>
+<p>گوگل موقع پیش اعلام آپدیت هسته ژانویه 2027 هم گفته یکی از اهداف این آپدیت، ارزیابی دقیق تر تازگی محتواست. اگه 300 تا مقاله داری که هر ماه فقط تاریخشون رو عوض میکنی، الان وقت خوبیه که این عادت رو کنار بذاری.</p>
+</div>
+</section>
+
+<section class="l-chapter" data-short="قدم به قدم" id="ch7">
+<div class="l-ch-head"><div class="l-ch-num">فصل 07</div><h2>تولید محتوای اصولی، قدم به قدم</h2></div>
+<div class="l-prose">
+<p>بریم سراغ اصل کار. یه مثال رو از اول تا آخر با هم پیش میبریم. فرض کن یه شرکت تعمیر پکیج داری و میخوای درباره «چرا پکیج آب گرم نمیده» بنویسی.</p>
+<h3>قدم اول: از سوال واقعی مشتری شروع کن</h3>
+<p>ابزار تحقیق کلمات کلیدی آخرین جاییه که باید بری سراغش، نه اولین جا. اول این موارد رو بررسی کن:</p>
+<ul>
+<li>تماس ها و پیام های یه ماه اخیر</li>
+<li>سوالی که پشتیبانی از جواب دادنش خسته شده</li>
+<li>گزارش عبارت های جستجو شده تو سرچ کنسول، مخصوصا سوال های طولانی</li>
+<li>نظرات کاربران تو سایت خودت و سایت رقبات</li>
+</ul>
+<p>تو مثالی که زدم، مشتری زنگ نمیزنه بپرسه «علت گرم نشدن آب پکیج». زنگ میزنه میگه شوفاژ گرمه، ولی آب حموم یخه. همین یه جمله بهتر از ده تا کلمه کلیدی بهت میگه تو مقاله باید به چه سوالی جواب بدی.</p>
+<h3>قدم دوم: نتایج فعلی رو ببین، ولی ازشون کپی نکن</h3>
+<p>10 نتیجه اول رو باز کن و یه جدول با سه تا ستون درست کن. چیزهایی که همه گفتن، چیزهایی که یکی دو نفر بهش اشاره کردن و چیزهایی که هیچ کس نگفته.</p>
+<p>مطالب ستون اول رو مختصر توضیح بده. کاربر باید بدونه که تو هم به این موضوعات مسلطی، ولی لازم نیست براش 1000 کلمه بنویسی. اصل مقاله تو همون ستون سومه.</p>
+<p>احتمالا همه نوشتن که مبدل رسوب گرفته یا سنسور خرابه. کمتر کسی توضیح داده چطور بدون باز کردن دستگاه تشخیص بدی مشکل از کدومه، هزینه تعمیر هر کدوم چقدره و چه زمانی اصلا نیازی نیست به تعمیرکار زنگ بزنی.</p>
+<h3>قدم سوم: چیزی اضافه کن که فقط خودت داری</h3>
+<p>این مهم ترین قدمه و بیشتر سایت ها ازش میگذرن. هر کسب و کاری حداقل یکی از این موارد رو داره:</p>
+<ul>
+<li><b>آمار خودت:</b> فاکتورهای 3 ماه اخیر رو بشمار. تو چند مورد مشکل از رسوب بوده و تو چند مورد از سنسور؟</li>
+<li><b>عکس واقعی:</b> عکس همون مبدلی که دیروز خودت باز کردی، نه یه عکس آماده</li>
+<li><b>قیمت و زمان واقعی:</b> با ذکر تاریخ و اسم شهر</li>
+<li><b>اشتباه خودت:</b> اون دفعه ای که اشتباه تشخیص دادی و چیزی که ازش یاد گرفتی</li>
+<li><b>حرف متخصص:</b> نیم ساعت از صحبت های تعمیرکارت رو ضبط کن</li>
+</ul>
+<p>اگه هیچ کدوم رو نداری، هنوز وقت نوشتن نیست. اول برو سراغ تهیه این اطلاعات.</p>
+<h3>قدم چهارم: اول جواب رو بده</h3>
+<p>کاربر تو حموم وایساده و آب سرده. دنبال تاریخچه پکیج نیست. تو پاراگراف اول جواب سوالش رو بده، بعد برو سراغ توضیحات.</p>
+<p>این دو تا شروع رو ببین.</p>
+</div>
+<div class="l-pair"><div class="l-lo"><b>معمولی</b>پکیج یکی از پرکاربردترین وسایل گرمایشی در منازل امروزی است. در این مقاله قصد داریم به بررسی علل گرم نشدن آب پکیج بپردازیم.</div><div class="l-hi"><b>بهتر</b>اگه شوفاژت گرمه ولی آب گرم نداری، پکیج روشنه و مشکل معمولا از مسیر آب مصرفیه. شیر آب گرم رو باز کن و ببین مشعل روشن میشه یا نه. جواب همین یه سوال بهت میگه باید سراغ کدوم قطعه بری.</div></div>
+<div class="l-prose">
+<p>متن دوم رو کسی نوشته که خودش پای دستگاه وایساده. در مورد عنوان هم همینطوره. کاربر باید با خوندن عنوان متوجه بشه تو صفحه قراره چی بخونه، بدون اینکه تو عنوان اغراق کرده باشی.</p>
+<h3>قدم پنجم: از هوش مصنوعی برای کمک به تحقیق استفاده کن، نه نوشتن متن نهایی</h3>
+<p>این کارها رو به هوش مصنوعی بسپار:</p>
+</div>
+<ul class="l-checks">
+<li><span>به صحبت های ضبط شده تعمیرکار سر و سامون بده</span></li>
+<li><span>از متنت ایراد بگیره و بگه کجاش گنگه</span></li>
+<li><span>سوال هایی که جا انداختی رو پیدا کنه</span></li>
+<li><span>چند تا ساختار برای مطالبی که خودت تهیه کردی پیشنهاد بده</span></li>
+</ul>
+<div class="l-prose">
+<p>این کارها رو بهش نسپار:</p>
+</div>
+<ul class="l-checks">
+<li class="l-no"><span>برات تجربه ای بسازه که خودت نداشتی</span></li>
+<li class="l-no"><span>قیمت، آمار، شماره قانون یا مقدار مصرف دارو رو بهت بده و تو هم بدون بررسی منتشرش کنی</span></li>
+<li class="l-no"><span>صرفا با یه عنوان، یه مقاله کامل برات بنویسه</span></li>
+</ul>
+<div class="l-prose">
+<p>این دستور رو امتحان کن. این بار به جای اینکه از هوش مصنوعی بخوای برات بنویسه، ازش میخوای متنت رو نقد کنه:</p>
+</div>
+<div class="l-note"><p>این متن رو مثل یه مشتری بی حوصله بخون. متن رو بازنویسی نکن.<br>1. کدوم جمله ها رو تو هر سایت دیگه ای هم میشه پیدا کرد؟<br>2. کجا ادعایی مطرح کردم ولی عدد، عکس یا مثالی براش نیاوردم؟<br>3. بعد از خوندن متن، چه سوالی هنوز بی جواب مونده؟</p></div>
+<div class="l-prose">
+<h3>قدم ششم: متنت رو بده یه نفر خارج از تیمت بخونه</h3>
+<p><span class="l-ev l-ev-doc">سند</span> خود گوگل پیشنهاد داده از کسی که بهش اعتماد داری، ولی ارتباطی با سایتت نداره، بخوای صادقانه نظرش رو بگه. نویسنده و مدیر سایت ایراد کار خودشون رو نمیبینن. فقط یه سوال ازش بپرس. بعد از خوندن این مطلب، باز هم نیاز داشتی سرچ کنی؟</p>
+<h3>قبل از انتشار این موارد رو بررسی کن</h3>
+</div>
+<div class="sdm" id="sdm-check">
+<div class="sdm-pg"><b>9 مورد</b><span><i></i></span></div>
+<ul class="sdm-ck">
+<li><label><input type="checkbox"><span>جواب سوال کاربر تو پاراگراف اول اومده</span></label></li>
+<li><label><input type="checkbox"><span>حداقل یه مورد تو متن هست که تو هیچ کدوم از 10 نتیجه اول وجود نداشت</span></label></li>
+<li><label><input type="checkbox"><span>همه عددها، قیمت ها و قوانین به صورت دستی بررسی شدن</span></label></li>
+<li><label><input type="checkbox"><span>نویسنده یه آدم واقعیه و واقعا به موضوع تسلط داره</span></label></li>
+<li><label><input type="checkbox"><span>چیزی که تو عنوان به کاربر وعده دادی، تو متن وجود داره</span></label></li>
+<li><label><input type="checkbox"><span>هیچ جمله ای صرفا برای بالا بردن تعداد کلمات نوشته نشده</span></label></li>
+<li><label><input type="checkbox"><span>عنوان، توضیحات متا، اسکیما و متن جایگزین عکس ها هم بررسی شدن</span></label></li>
+<li><label><input type="checkbox"><span>یه نفر خارج از تیم متن رو خونده</span></label></li>
+<li><label><input type="checkbox"><span>موضوع محتوا به حوزه اصلی فعالیت سایت ربط داره</span></label></li>
+</ul>
+</div>
+<div class="l-note"><p>اگه تیم محتوا داری، فرم کامل کنترل کیفیت و تقسیم کار نویسنده و سئوکار تو <a href="/articles/content-quality-control-guide">راهنمای جامع تولید و کنترل کیفیت محتوا</a> هست.</p></div>
+</section>
+
+<section class="l-chapter" data-short="رقیب بهتر" id="ch8">
+<div class="l-ch-head"><div class="l-ch-num">فصل 08</div><h2>وقتی یه رقیب بهتر از راه میرسه</h2></div>
+<div class="l-prose">
+<p>فرض کن به خاطر نبود رقیب رتبه گرفتی و سه سال هم دست به صفحه نزدی. بعد یه روز میبینی رتبه ات رو از دست دادی یا صفحه از ایندکس خارج شده. نه جریمه شدی، نه چیزی رو خراب کردی. فقط بقیه بهتر شدن.</p>
+<p><span class="l-ev l-ev-doc">سند</span> تو یکی از پتنت های گوگل به اسم <bdi>Managing URLs</bdi> اومده که ایندکس ظرفیت محدودی داره و اهمیت صفحه ها باید از یه حدی بیشتر باشه تا وارد ایندکس بشن. وقتی صفحه های مهم تری اضافه میشن، این آستانه بالاتر میره و صفحه هایی که اهمیتشون از اون حد کمتره، از ایندکس خارج میشن. یعنی ممکنه هیچ تغییری تو صفحه ات ایجاد نشده باشه و باز هم از ایندکس خارج بشه.</p>
+<p>موضوع این پتنت اهمیت صفحه است و مثالی که براش زده، <bdi>PageRank</bdi> بوده. ولی صحبت های کارمندهای گوگل در مورد کیفیت هم به موضوع مشابهی اشاره داره. گری ایلیس، تحلیلگر تیم جستجوی گوگل، تو یه مصاحبه تو سال 2024 گفت تعداد زیادی از آدرس های بعضی سایت ها رو از ایندکس خارج کردن، چون نظرشون در مورد اون سایت ها تغییر کرده. مارتین اسپلیت هم گفته وقتی گوگل تو یه سایت با الگویی از صفحه های کم کیفیت و کم محتوا مواجه بشه، ممکنه اون صفحه ها رو از ایندکس خارج کنه.</p>
+</div>
+<figure class="sdm" id="sdm-thr" data-s="0">
+<div class="sdm-h"><p class="sdm-t">به صفحه دست نزدی، ولی خط رفت بالا</p><button class="sdm-b" type="button">توقف حرکت</button></div>
+<p class="sdm-sub">روی هر مرحله بزن و فقط به ستون صفحه تو نگاه کن.</p>
+<div class="sdm-k"><button type="button" class="on" data-k="0" aria-pressed="true">رقیب کم</button><button type="button" data-k="1" aria-pressed="false">رقیب بهتر اومد</button><button type="button" data-k="2" aria-pressed="false">خط از تو رد شد</button><button type="button" data-k="3" aria-pressed="false">صفحه رو بهتر کردی</button></div>
+<div class="sdm-a" role="img" aria-label="ستون صفحه تو ثابت میمونه و با اضافه شدن صفحه های بهتر، خط آستانه ایندکس از روش رد میشه"><ul><li style="--h0:28;--h1:28;--h2:28;--h3:28;--o0:1;--o1:0.32;--o2:0.32;--o3:0.32"><i></i></li><li style="--h0:0;--h1:70;--h2:70;--h3:70;--o0:0.32;--o1:1;--o2:1;--o3:1"><i></i></li><li style="--h0:24;--h1:24;--h2:24;--h3:24;--o0:1;--o1:0.32;--o2:0.32;--o3:0.32"><i></i></li><li class="me" style="--h0:46;--h1:46;--h2:46;--h3:76;--o0:1;--o1:1;--o2:0.32;--o3:1"><i></i><b>صفحه تو</b></li><li style="--h0:0;--h1:0;--h2:82;--h3:82;--o0:0.32;--o1:0.32;--o2:1;--o3:1"><i></i></li><li style="--h0:40;--h1:40;--h2:40;--h3:40;--o0:1;--o1:1;--o2:0.32;--o3:0.32"><i></i></li><li style="--h0:0;--h1:66;--h2:66;--h3:66;--o0:0.32;--o1:1;--o2:1;--o3:1"><i></i></li><li style="--h0:0;--h1:0;--h2:72;--h3:72;--o0:0.32;--o1:0.32;--o2:1;--o3:1"><i></i></li></ul><div class="sdm-tl"><b>آستانه ایندکس</b></div></div>
+<div class="sdm-e" aria-hidden="true"><span style="--q:var(--am)">صفحه تو</span><span style="--q:var(--nu)">صفحه های بقیه</span><span style="--q:var(--nu);--w:.32">زیر آستانه</span></div>
+<ol class="sdm-c">
+<li class="on" data-k="0" style="--c:var(--am)"><span class="sdm-g"></span><b class="n">رقیب کمه، صفحه معمولی هم میمونه</b><p><span class="l-ev l-ev-doc">سند</span> طبق پتنت Managing URLs ایندکس ظرفیت محدودی داره و اهمیت صفحه باید از یه حدی بیشتر باشه.</p><p>اینجا اون حد هنوز پایینه و صفحه تو راحت بالای خطه.</p></li>
+<li data-k="1" style="--c:var(--am)"><span class="sdm-g"></span><b class="n">صفحه های بهتر اومدن، خط رفت بالا</b><p><span class="l-ev l-ev-doc">سند</span> وقتی صفحه های مهم تری اضافه میشن، آستانه هم بالاتر میره.</p><p>تو به صفحه دست نزدی، ولی فاصله ات با خط کم شد. از بیرون هنوز هیچ مشکلی دیده نمیشه.</p></li>
+<li data-k="2" style="--c:var(--am)"><span class="sdm-g"></span><b class="n">حالا صفحه تو زیر خطه</b><p><span class="l-ev l-ev-doc">سند</span> صفحه ای که اهمیتش از آستانه کمتر باشه، ممکنه از ایندکس خارج بشه.</p><p>نه جریمه شدی، نه چیزی رو خراب کردی. فقط بقیه بهتر شدن.</p></li>
+<li data-k="3" style="--c:var(--am)"><span class="sdm-g"></span><b class="n">صفحه رو بهتر کن، نه تاریخش رو</b><p><span class="l-ev l-ev-inf">برداشت من</span> پتنت از اهمیت صفحه حرف میزنه، نه فقط از متن. ولی چیزی که دست خودته همین صفحه است.</p><p><strong>چیکار کنی:</strong> جوابی اضافه کن که رقیب ها ندارن. برگشتن رتبه تضمینی نیست، ولی دست نزدن به صفحه هم چیزی رو درست نمیکنه.</p></li>
+</ol>
+<figcaption>این نمودار مفهومیه و از منطق پتنت <bdi>Managing URLs</bdi> کشیده شده. پتنت از «اهمیت» صفحه حرف میزنه و عدد واقعی این آستانه منتشر نشده.</figcaption>
+</figure>
+<div class="l-prose">
+<p>جان مولر تو دسامبر 2026 به صاحب یه سایت تازه تاسیس تو یه حوزه پررقابت، جوابی داد که خلاصه همین فصله. گفت حدسش اینه که سایت باید به مرور خودش رو از بقیه متمایز کنه و نشون بده حتی بعد از تموم شدن فعالیت های بازاریابی محتوا هم همچنان برای وب ارزش داره. زمان مشخصی هم براش تعیین نکرد.</p>
+<p><span class="l-ev l-ev-inf">برداشت من</span> یه سوال از خودت بپرس. اگه از فردا تولید محتوا رو متوقف کنی، چیزی تو سایتت هست که سال دیگه هم کسی به خاطرش برگرده؟</p>
+<p>اگه سایتت الان دچار افت شده، قبل از اینکه دست به محتوا بزنی، باید تشخیص بدی با چه نوع افتی مواجهی. تو <a href="/articles/google-update-drop-recovery">سئو سایت بعد از آپدیت گوگل</a> قدم به قدم توضیح دادم.</p>
+</div>
+</section>
+
+<section class="l-chapter" data-short="سایت خودت" id="ch9">
+<div class="l-ch-head"><div class="l-ch-num">فصل 09</div><h2>سایت خودت کجای این داستانه؟</h2></div>
+<div class="l-prose">
+<p>کپی شد بازنویسی، بازنویسی شد ترجمه، ترجمه شد هوش مصنوعی. ما به خاطر روشمون رتبه نمیگرفتیم، به خاطر خالی بودن بازار رتبه میگرفتیم. ابزار هر بار عوض شد، باورمون نه.</p>
+<p><span class="l-ev l-ev-field">روش من</span> برای اینکه بفهمی خودت کجای این ماجرایی، عنوان یکی از مقاله هات رو به هوش مصنوعی بده و ازش بخواه درباره اش بنویسه. بعد دو تا متن رو کنار هم بذار.</p>
+<ul>
+<li>اگه تقریبا همون مقاله خودت رو تحویلت داد، یعنی اون صفحه حرفی از خودش برای گفتن نداره.</li>
+<li>اگه تو مقاله ات چیزی بود که هوش مصنوعی نمیتونست بدونه، همون قسمت رو پررنگ تر کن. ارزش صفحه ات به همونه.</li>
+</ul>
+<p>این تست رو گوگل پیشنهاد نداده، روشی هست که خودم ازش استفاده میکنم. از 10 تا صفحه پربازدید سایتت شروع کن. برای هر صفحه ای که تو این تست رد شد، برو سراغ سوالی که مشتری هر روز ازت میپرسه و جوابش رو بر اساس تجربه خودت میدونی.</p>
+</div>
+</section>
+
+<section class="l-chapter" data-short="سوالات پرتکرار" id="faq">
+<div class="l-ch-head"><div class="l-ch-num">پرسش</div><h2>سوالات پرتکرار</h2></div>
+<div class="l-prose">
+<h3>مقاله چند کلمه باشه خوبه؟</h3>
+<p>عدد مشخصی وجود نداره. خود گوگل هم گفته حداقل و حداکثری برای تعداد کلمات در نظر نگرفته. وقتی کاربر جواب سوالش رو گرفت، مقاله تمومه.</p>
+<h3>هر چند وقت یه بار باید مقاله رو به روز کنم؟</h3>
+<p>هر وقت اطلاعاتش تغییر کرد. مقاله ای درباره قیمت رو شاید لازم باشه هر هفته به روز کنی و یه مقاله آموزشی رو سالی یه بار. اگه چیزی تغییر نکرده، تاریخش رو هم عوض نکن.</p>
+<h3>مقاله های قدیمی رو پاک کنم؟</h3>
+<p>اگه مقاله ای دیگه به درد کسی نمیخوره، خود گوگل هم گفته میتونی به روزش کنی یا حذفش کنی. ولی حذف انبوه مطالب به امید اینکه سایت تازه به نظر برسه، فایده ای نداره. اول ببین کدوم صفحه ها بازدید یا لینک دارن. شاید ادغام اونها انتخاب بهتری باشه.</p>
+<h3>ترجمه مقاله خارجی اشکال داره؟</h3>
+<p>ترجمه خوب و بازبینی شده اشکالی نداره. گوگل تو سیاست های اسپمش به ترجمه ماشینی و انبوهی که چیزی به کاربر اضافه نمیکنه اشاره کرده. حداقل مثال ها، قیمت ها و قوانین رو متناسب با شرایط ایران بنویس.</p>
+<h3>ترتیب تیترها روی رتبه تاثیر داره؟</h3>
+<p>نه. گوگل گفته نیازی به رعایت ترتیب خاصی نیست و تعداد ایده آلی هم برای تیترها وجود نداره. از تیترها طوری استفاده کن که کاربر راحت تر بتونه متن رو بخونه.</p>
+<h3>سیستم نقد و بررسی گوگل روی سایت های فارسی تاثیر داره؟</h3>
+<p>تو مستند گوگل اسم 11 زبان برای این سیستم اومده که فارسی جزوشون نیست. پس افت سایت فارسی رو گردن این سیستم ننداز. ولی توصیه هاش، مثل آزمایش واقعی محصول و استفاده از عکس هایی که خودت گرفتی، برای محتوای فارسی هم کاربرد داره.</p>
+<h3>اگه با هوش مصنوعی محتوا بنویسم جریمه میشم؟</h3>
+<p>به خاطر استفاده از خود ابزار نه، ولی به خاطر تولید انبوه صفحه هایی که چیزی به کاربر اضافه نمیکنن، چرا. هر چیزی هم که هوش مصنوعی مینویسه، قبل از انتشار خودت بررسی کن.</p>
+</div>
+</section>
+<script>(function(){
+var still=matchMedia("(prefers-reduced-motion:reduce)").matches,A=[].slice;
+A.call(document.querySelectorAll("figure.sdm")).forEach(function(f){
+if(!("IntersectionObserver" in window))return;
+var L=f.querySelector(".sdm-c"),B=f.querySelector(".sdm-b"),C=A.call(L.children),all=A.call(f.querySelectorAll("[data-k]")),pad=0,k=0,t;
+function big(){return C[0].offsetWidth>L.clientWidth*.6}
+function go(i,scroll){k=i;f.dataset.s=i;f.style.setProperty("--s",i);all.forEach(function(e){var on=+e.dataset.k===i;e.classList.toggle("on",on);if(e.hasAttribute("aria-pressed"))e.setAttribute("aria-pressed",on)});
+if(scroll){pad=pad||parseFloat(getComputedStyle(L).paddingRight);var d=C[i].getBoundingClientRect().right-L.getBoundingClientRect().right+pad;L.scrollTo({left:L.scrollLeft+d,behavior:still?"auto":"smooth"})}}
+function play(on){f.classList.toggle("go",on);B.textContent=on?"توقف حرکت":"ادامه حرکت"}
+f.addEventListener("click",function(e){if(e.target===B)return play(!f.classList.contains("go"));var x=e.target.closest("[data-k]");if(x){play(false);go(+x.dataset.k,true)}});
+f.addEventListener("animationend",function(e){if(e.target.classList.contains("sdm-g"))go((k+1)%C.length,true)});
+L.addEventListener("touchstart",function(){play(false)},{passive:true});
+L.addEventListener("scroll",function(){if(f.classList.contains("go"))return;clearTimeout(t);t=setTimeout(function(){if(!big())return;pad=pad||parseFloat(getComputedStyle(L).paddingRight);var r=L.getBoundingClientRect().right,b=0,m=1e9;C.forEach(function(c,i){var d=Math.abs(c.getBoundingClientRect().right-r+pad);if(d<m){m=d;b=i}});if(b!==k)go(b)},140)},{passive:true});
+if(still)return;
+f.classList.add("js","off");play(true);
+new IntersectionObserver(function(e){f.classList.toggle("off",!e[e.length-1].isIntersecting)},{threshold:.35}).observe(f)});
+var q=document.getElementById("sdm-check");if(q){var I=A.call(q.querySelectorAll("input")),n=q.querySelector("b"),K="sd-seo-content-check",v=[];
+try{v=JSON.parse(localStorage.getItem(K))||[]}catch(e){}
+var up=function(){var d=I.filter(function(x){return x.checked}).length;n.textContent=d===I.length?"آماده انتشاره":d+" از "+I.length;q.style.setProperty("--d",d/I.length)};
+I.forEach(function(x,i){x.checked=!!v[i];x.addEventListener("change",function(){up();try{localStorage.setItem(K,JSON.stringify(I.map(function(y){return y.checked?1:0})))}catch(e){}})});up()}
+})()</script>
+</div>{% endraw %}
