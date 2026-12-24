@@ -1,428 +1,512 @@
 ---
 slug: google-ai-overview-source-selection
 title: "چرا در AI Overview و AI Mode منبع نمیشوی؟ | query fan-out"
-description: "گوگل برای AI Overview از همون ده تای اول استفاده نمیکنه. مسیر یه سوال از شکستن تا انتخاب منبع، بر پایه پرونده دادگاه و پتنت ها"
+description: "چرا گوگل تو AI Overview و AI Mode به سایتت لینک نمیده؟ مسیر یه سوال از query fan-out تا انتخاب منبع، با سند دادگاه، پتنت و آمار"
 h1: "چرا در AI Overview و AI Mode منبع نمیشوی؟"
-lead: "قبلش یه چیزو بگم. اینجا هیچی از خودم درنیاوردم. هرچی میخونی یه سند پشتشه، کنار هرکدوم نوشتم اون سند چقدر قابل اتکاست، و لینک همه شونم آخر همین صفحه هست. جایی که زدم «پتنت» یعنی گوگل ثبتش کرده، نه اینکه حتما داره ازش استفاده میکنه. این فرقو جدی بگیر."
+lead: "رتبه ات سر جاشه، ولی کلیک هات کم شده. بالای همون نتایج، گوگل خودش جواب کاربر رو داده و به چند تا سایت دیگه لینک داده. تو این مقاله میبینیم اون سایت ها چطور انتخاب شدن و چرا اسم تو بینشون نیست."
 topic: ai-search
 date: 2026-07-20
+updated: 2026-12-24
 ogImage: /assets/og/google-ai-overview-source-selection.png
 toc:
-  - { id: "s1", label: "اگه وقت نداری، فقط همینا رو بخون" }
-  - { id: "s1", label: "این اتفاق حتما واسه تو هم افتاده" }
-  - { id: "s2", label: "AI Overview و AI Mode دقیقا چین و چه فرقی دارن" }
-  - { id: "s3", label: "گوگل خودش تو دادگاه چی گفت" }
-  - { id: "s4", label: "متن AI Overview رو کی مینویسه؟" }
-  - { id: "s5", label: "سوالت شکسته میشه، حتی خبرم نداری" }
-  - { id: "s6", label: "از بین ده تا سند چرا یکی منبع میشه؟" }
-  - { id: "s7", label: "یه تله که خیلیا توش افتادن" }
-  - { id: "s8", label: "چقدر از ترافیکت رفته و چطوری اندازه بگیری" }
-  - { id: "s9", label: "از فردا چیکار کنی" }
-  - { id: "s10", label: "یه چیزو روشن کنم" }
-  - { id: "s11", label: "منابع" }
+  - { id: "tldr", label: "اگه وقت نداری" }
+  - { id: "ch1", label: "کلیک ها کجا رفتن؟" }
+  - { id: "ch2", label: "فرق این دو تا" }
+  - { id: "ch3", label: "منبع ها از کجا میان؟" }
+  - { id: "ch4", label: "مدل نویسنده جواب" }
+  - { id: "ch5", label: "شکستن سوال" }
+  - { id: "ch6", label: "چرا یکی لینک میگیره؟" }
+  - { id: "ch7", label: "شرط های اولیه" }
+  - { id: "ch8", label: "کارهای بی فایده" }
+  - { id: "ch9", label: "گزارش سرچ کنسول" }
+  - { id: "ch10", label: "از فردا چیکار کنی؟" }
+  - { id: "trust", label: "اعتبار هر سند" }
+  - { id: "end", label: "حرف آخر" }
+sources:
+  - type: court
+    title: "U.S. v. Google LLC · Memorandum Opinion, Remedies"
+    desc: "رای مرحله جریمه ها، بند 44 درباره FastSearch و صفحه 155 و 156 درباره MAGIT"
+    url: "https://caselaw.findlaw.com/court/us-dis-crt-dis-col/117668348.html"
+  - type: court
+    title: "Plaintiffs Remedies Proposed Findings of Fact"
+    desc: "ادعای وزارت دادگستری درباره آموزش MAGIT با داده های Search"
+    url: "https://www.justice.gov/atr/media/1402141/dl"
+  - type: doc
+    title: "AI features and your website"
+    desc: "تعریف query fan-out و شرط های لینک گرفتن"
+    url: "https://developers.google.com/search/docs/appearance/ai-features"
+  - type: doc
+    title: "Optimizing for generative AI features"
+    desc: "محتوای دست اول، تیکه تیکه کردن متن، llms.txt و صفحه های انبوه"
+    url: "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+  - type: doc
+    title: "Introducing Search Generative AI performance reports"
+    desc: "شروع گزارش هوش مصنوعی سرچ کنسول و باز شدنش برای همه"
+    url: "https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports"
+  - type: doc
+    title: "Search generative AI insights"
+    desc: "اضافه شدن کلیک، نرخ کلیک و گروه سوال ها، دسامبر 2026"
+    url: "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights"
+  - type: doc
+    title: "AI Overviews availability"
+    desc: "فهرست کشورها و زبان های AI Overview"
+    url: "https://support.google.com/websearch/answer/14901683?hl=en"
+  - type: doc
+    title: "AI Mode availability"
+    desc: "فهرست کشورها و زبان های AI Mode"
+    url: "https://support.google.com/websearch/answer/16011537?hl=en"
+  - type: pat
+    title: "Generating query variants using a trained generative model"
+    desc: "ساختن نسخه های مختلف یه سوال با مدل مولد"
+    url: "https://patents.google.com/patent/US11663201B2/en"
+  - type: pat
+    title: "Search with stateful chat"
+    desc: "جستجو تو یه گفتگوی ادامه دار"
+    url: "https://patents.google.com/patent/US20240289407A1/en"
+  - type: pat
+    title: "Thematic search"
+    desc: "دسته بندی نتایج بر اساس موضوع"
+    url: "https://patents.google.com/patent/US12158907B1/en"
+  - type: pat
+    title: "Contextual estimation of link information gain"
+    desc: "پتنت معروف به Information Gain"
+    url: "https://patents.google.com/patent/US11354342B2/en"
+  - type: leak
+    title: "QualityNsrPQData · Content Warehouse 0.4.0"
+    desc: "فیلدهای contentEffort و deltaSubchunkAdjustment"
+    url: "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityNsrPQData.html"
+  - type: expert
+    title: "Google AI Overviews and Publisher Traffic · Agarwal, Sen"
+    desc: "آزمایش تصادفی اثر AI Overview روی کلیک"
+    url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6513059"
+  - type: expert
+    title: "38% of AI Overview citations pull from the top 10 · Ahrefs"
+    desc: "بررسی 4 میلیون لینک AI Overview، مارس 2026"
+    url: "https://ahrefs.com/blog/ai-overview-citations-top-10/"
+  - type: expert
+    title: "Google FastSearch · Search Engine Land"
+    desc: "تحلیل نقش FastSearch تو جواب های هوش مصنوعی"
+    url: "https://searchengineland.com/google-fastsearch-464557"
 ---
-{% raw %}<div class="lg" data-svgdir="ltr">
-<div class="l-tldr l-rv">
-<h2 id="s1">اگه وقت نداری، فقط همینا رو بخون</h2>
-<ul>
-<li>گوگل واسه ساختن AI Overview و جوابای AI Mode، سندا رو از یه سیستم جدا به اسم FastSearch برمیداره، نه از نتایج کامل رتبه بندی شده Search.</li>
-<li>خود گوگل تو دادگاه قبول کرده کیفیت FastSearch از نتایج کامل Search پایینتره، چون سند خیلی کمتری برمیداره.</li>
-<li>متن AI Overview رو یه مدل جدا مینویسه به اسم MAGIT که نسخه دستکاری شده Gemini ه.</li>
-<li>سوال کاربر دست نخورده به این سیستم نمیرسه. اول شکسته میشه به چندتا سوال کوچیکتر که کاربر هیچکدومشو تایپ نکرده.</li>
-<li>اینکه کدوم سایت به عنوان منبع انتخاب بشه، بیشتر از رتبه به این بستگی داره که متنت حرف تازه داره یا حرف بقیه رو تکرار کرده.</li>
-<li>هجدهم فوریه 2026 فارسی هم به زبانای AI Mode اضافه شد، پس این بحث دیگه واسه سایتای فارسی تئوری نیست.</li>
+{% raw %}<div class="lg">
+<style>
+.sdm{--ro:var(--sd-rose,#fb7185);--bl:var(--sd-sky,#38bdf8);--gr:var(--sd-emerald,#34d399);--nu:var(--sd-ink-3,#8b95a9);--am:var(--sd-amber,#fbbf24);--i:var(--sd-ink,#e8ecf3);--i2:var(--sd-ink-2,#b3bccb);--ln:var(--sd-line,#222d42);--l2:var(--sd-line-2,#314060);--s1:var(--sd-surface,#111722);--s2:var(--sd-surface-2,#172030);direction:rtl;background:var(--s1);border:1px solid var(--ln);border-radius:18px;padding:18px;margin:28px 0;color:var(--i)}
+.sdm *{box-sizing:border-box}
+.sdm-h{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.lg .sdm-t{margin:0;font-weight:800;font-size:1.08rem;line-height:1.8}
+.lg .sdm-sub{margin:2px 0 14px;font-size:.88rem;line-height:1.8;color:var(--i2)}
+.sdm-b{flex:none;visibility:hidden;min-width:104px;min-height:44px;padding:0 14px;border:1px solid var(--l2);border-radius:12px;background:transparent;color:var(--i);font-weight:700;font-size:.84rem;line-height:1;font-family:inherit;cursor:pointer}
+.sdm.js .sdm-b{visibility:visible}
+.sdm button:focus-visible{outline:2px solid var(--am);outline-offset:2px}
+/* توضیح ها همه روی یه خونه، بدون اسکرول */
+.lg .sdm-c{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
+.lg .sdm-c>li{margin:0;position:relative;overflow:hidden;background:var(--s2);border:1px solid var(--am);border-radius:14px;padding:18px 16px 16px;display:grid;gap:6px 24px;align-content:start}
+.lg .sdm-c>li::before{content:none}
+.js .sdm-c>li{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .35s,visibility .35s}
+.js .sdm-c>li.on{visibility:visible;opacity:1}
+.sdm-g{position:absolute;inset:0 0 auto;height:4px;background:var(--am);transform:scaleX(0);transform-origin:right}
+.on>.sdm-g{transform:none}.go .on>.sdm-g{animation:sdmg 6.5s linear both}
+@keyframes sdmg{from{transform:scaleX(0)}to{transform:none}}
+.sdm.off *,.sdm.off *::after{animation-play-state:paused!important}
+.lg .sdm-c b.n{font-weight:800;font-size:1.02rem;line-height:1.7}
+.lg .sdm-c p{margin:0;font-size:.94rem;line-height:2;color:var(--i2)}
+.lg .sdm-c p strong{color:var(--i);font-weight:800}
+.lg .sdm-c p.x{border-top:1px dashed var(--l2);padding-top:8px;color:var(--i)}
+.lg .sdm figcaption{margin-top:14px;font-size:.84rem;line-height:1.95;color:var(--i2)}
+@media (min-width:44.01rem){.lg .sdm-c>li.two{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.lg .sdm-c>li.two b.n{grid-column:1/-1}.lg .sdm-c>li.two p.x{border-top:0;padding-top:0;border-inline-start:1px dashed var(--l2);padding-inline-start:20px}}
+@media (max-width:44rem){.sdm{padding:14px}}
+/* جدول ها بدون اسکرول */
+.lg table.sdt{display:table;width:100%;min-width:0;table-layout:fixed;border-collapse:separate;border-spacing:0;margin:22px 0;border:1px solid var(--sd-line);border-radius:16px;overflow:hidden;background:var(--sd-surface);font-size:.95rem}
+.lg table.sdt :is(th,td){padding:14px 16px;text-align:start;vertical-align:top;line-height:1.9;white-space:normal;overflow-wrap:anywhere;border:0;border-bottom:1px solid var(--sd-line);background:transparent;color:var(--sd-ink-2);position:static}
+.lg table.sdt thead th{background:var(--sd-surface-2);color:var(--sd-ink);font-weight:800;font-size:.9rem}
+.lg table.sdt tbody th{color:var(--sd-ink);font-weight:800}
+.lg table.sdt tr:last-child>*{border-bottom:0}
+.lg table.sdt td.k{position:relative;padding-inline-start:44px!important}
+.sdt .k::before{content:""!important;display:block!important;position:absolute;inset-inline-start:15px;top:18px;width:18px;height:18px;border-radius:50%;background:var(--q);-webkit-mask:var(--m) center/18px no-repeat;mask:var(--m) center/18px no-repeat}
+.sdt .ok{--q:var(--sd-emerald);--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath fill-rule='evenodd' d='M9 0a9 9 0 100 18A9 9 0 009 0zM7.8 12.9L4.2 9.3l1.3-1.3 2.3 2.3 4.8-4.8 1.3 1.3z'/%3E%3C/svg%3E")}
+.sdt .no{--q:var(--sd-rose);--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath fill-rule='evenodd' d='M9 0a9 9 0 100 18A9 9 0 009 0zm3.9 11.6l-1.3 1.3L9 10.3l-2.6 2.6-1.3-1.3L7.7 9 5.1 6.4l1.3-1.3L9 7.7l2.6-2.6 1.3 1.3L10.3 9z'/%3E%3C/svg%3E")}
+@media (max-width:44rem){
+.lg table.sdt,.lg table.sdt tbody{display:grid;gap:12px;border:0;background:transparent;border-radius:0;overflow:visible}
+.lg table.sdt thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.lg table.sdt tr{display:block;border:1px solid var(--sd-line);border-radius:16px;background:var(--sd-surface);overflow:hidden}
+.lg table.sdt tbody th{display:block;background:var(--sd-surface-2);padding:11px 16px;font-size:1rem}
+.lg table.sdt td{display:block;border-bottom:0;padding:11px 16px}
+.lg table.sdt td+td{border-top:1px dashed var(--sd-line)}
+.lg table.sdt td small{display:block;font-size:.8rem;font-weight:700;color:var(--sd-ink-3);line-height:1.7}}
+@media (min-width:44.01rem){.sdt td small{display:none}}
+/* دکمه های بالای نمودار */
+.sdm-k{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.sdm-k button{flex:1 1 auto;min-height:44px;padding:6px 14px;border:1px solid var(--ln);border-radius:12px;background:var(--s2);color:var(--i2);font-family:inherit;font-weight:700;font-size:.88rem;line-height:1.5;cursor:pointer;transition:border-color .35s,color .35s,background .35s}
+.sdm-k button.on{border-color:var(--am);color:var(--i);background:color-mix(in srgb,var(--am) 14%,var(--s2))}
+/* فرم های تیک دار */
+.sdm-pg{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-size:.92rem;font-weight:800}
+.sdm-pg b{min-width:5.2em}
+.sdm-pg span{flex:1;height:8px;border-radius:4px;background:var(--ln);overflow:hidden}
+.sdm-pg i{display:block;height:100%;border-radius:4px;background:var(--gr);transform:scaleX(var(--d,0));transform-origin:right;transition:transform .4s}
+.sdm-pg button{visibility:hidden;min-height:44px;padding:0 14px;border:1px solid var(--l2);border-radius:12px;background:transparent;color:var(--i);font-family:inherit;font-weight:700;font-size:.84rem;cursor:pointer}
+.js .sdm-pg button{visibility:visible}
+.lg .sdm-ck{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lg .sdm-ck li{margin:0;padding:0}.lg .sdm-ck li::before{content:none}
+.sdm-ck label{display:flex;gap:12px;align-items:flex-start;height:100%;padding:12px 14px;border:1px solid var(--ln);border-radius:12px;background:var(--s2);font-size:.94rem;line-height:1.85;color:var(--i);cursor:pointer;transition:border-color .3s}
+.sdm-ck input{flex:none;width:22px;height:22px;margin:3px 0 0;accent-color:var(--gr);cursor:pointer}
+.sdm-ck label:has(:checked){border-color:var(--gr);color:var(--i2)}
+.lg .sdm-gr{margin:18px 0 8px;font-size:.95rem;font-weight:800;color:var(--i)}.lg .sdm-pg+.sdm-gr{margin-top:0}
+.lg table.sdt.c2 :is(th,td):first-child{width:34%}
+/* برچسب ها */
+.lg span.l-ev.l-ev-court{--tone:var(--sd-indigo)}.lg span.l-ev.l-ev-doc{--tone:var(--sd-sky)}.lg span.l-ev.l-ev-pat{--tone:var(--sd-violet)}.lg span.l-ev.l-ev-leak{--tone:var(--sd-rose)}.lg span.l-ev.l-ev-expert{--tone:var(--sd-fuchsia)}.lg span.l-ev.l-ev-inf{--tone:var(--sd-ink-2)}
+/* 100 سرچ */
+.sdo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;padding:20px;border-radius:14px;background:var(--s2);align-items:center}
+.sdo-g{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;max-width:330px;width:100%;margin-inline:auto}
+.sdo-g i{aspect-ratio:1;border-radius:50%;background:var(--bl);transition:background .4s;transition-delay:calc(var(--n,0)*35ms)}
+.sdo-g i.z{background:var(--ro)}
+[data-s="1"] .sdo-g i.m,[data-s="2"] .sdo-g i.m,[data-s="3"] .sdo-g i.m{background:var(--ro)}
+.sdo-t{display:grid;gap:12px}
+.sdo-n{display:flex;align-items:baseline;gap:10px;font-size:.92rem;font-weight:700;color:var(--i2)}
+.sdo-n b{font-size:2.6rem;font-weight:900;line-height:1.2;color:var(--ro)}.sdo-n b+b{display:none}
+[data-s="1"] .sdo-n b,[data-s="2"] .sdo-n b,[data-s="3"] .sdo-n b{display:none}
+[data-s="1"] .sdo-n b+b,[data-s="2"] .sdo-n b+b,[data-s="3"] .sdo-n b+b{display:inline}
+.sdo-b{padding:10px 12px;border:1px solid var(--ln);border-radius:12px;font-size:.86rem;font-weight:700;color:var(--i2);cursor:pointer;transition:border-color .35s,color .35s}
+.sdo-b.on{border-color:var(--am);color:var(--i)}
+.sdo-b span{display:flex;justify-content:space-between;gap:8px}
+.sdo-b u{display:block;height:10px;margin-top:8px;border-radius:5px;background:color-mix(in srgb,var(--bl) 26%,var(--s2));text-decoration:none;overflow:hidden}
+.sdo-b u::after{content:"";display:block;height:100%;border-radius:5px;background:var(--bl);transform-origin:right;transform:scaleX(1);transition:transform .8s cubic-bezier(.3,.8,.3,1)}
+[data-s="1"] .sdo-b.d u::after,[data-s="2"] .sdo-b.d u::after,[data-s="3"] .sdo-b.d u::after{transform:scaleX(.602)}
+.sdo-l{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.8rem;color:var(--i2)}
+.sdo-l span::before,.sdf-l span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-inline-end:6px;vertical-align:-1px;background:var(--q)}
+/* جای منبع ها */
+.sds{display:grid;grid-template-columns:37.1fr 26.2fr 36.7fr;gap:4px}
+.sds button{min-width:0;height:150px;padding:10px 6px;border:2px solid transparent;border-radius:12px;background:color-mix(in srgb,var(--q) 24%,var(--s2));color:var(--i);font-family:inherit;display:grid;align-content:center;justify-items:center;gap:4px;cursor:pointer;transition:background .4s,border-color .4s}
+.sds button b{font-size:1.7rem;font-weight:900;line-height:1.3}.sds button small{font-size:.86rem;font-weight:700;line-height:1.5}
+.sds button.on{background:color-mix(in srgb,var(--q) 46%,var(--s2));border-color:var(--q)}
+/* سوال های پنهان */
+.sdn{display:grid;grid-template-columns:minmax(0,.9fr) 110px minmax(0,1.3fr);padding:18px;border-radius:14px;background:var(--s2);align-items:stretch}
+.sdn-q{align-self:center;padding:16px 14px;border-radius:14px;border:2px solid var(--bl);background:var(--s1);text-align:center;font-weight:800;font-size:.98rem;line-height:1.8;color:var(--i)}
+.sdn-q small{display:block;font-size:.78rem;font-weight:700;color:var(--i2)}
+.sdn svg{width:100%;height:100%;display:block}
+.sdn path{fill:none;stroke:var(--l2);stroke-width:2;vector-effect:non-scaling-stroke;transition:stroke .4s}
+.sdn path.on{stroke:var(--am);stroke-width:3;stroke-dasharray:7 6}
+.go .sdn path.on{animation:sdnf .8s linear infinite}
+@keyframes sdnf{to{stroke-dashoffset:-13}}
+.sdn-r{display:grid;grid-template-rows:repeat(5,minmax(0,1fr));gap:10px}
+.sdn-r button{min-height:52px;padding:8px 14px;border:1px solid var(--ln);border-radius:12px;background:var(--s1);color:var(--i2);font-family:inherit;font-size:.92rem;font-weight:700;line-height:1.6;text-align:right;cursor:pointer;transition:border-color .35s,color .35s,background .35s}
+.sdn-r button.on{border-color:var(--am);color:var(--i);background:color-mix(in srgb,var(--am) 14%,var(--s1))}
+/* حرف های تکراری */
+.sdf{display:grid;grid-template-columns:minmax(0,1.25fr) repeat(5,minmax(0,1fr));padding:12px;border-radius:14px;background:var(--s2);position:relative}
+.sdf>*{padding:7px 5px;min-width:0;display:grid;align-items:center}
+.sdf-h{border:0;background:transparent;color:var(--i2);font-family:inherit;font-size:.88rem;font-weight:800;min-height:46px;cursor:pointer;justify-items:center;border-radius:12px 12px 0 0}
+.sdf-n{font-size:.88rem;font-weight:700;color:var(--i2);line-height:1.5}
+.sdf u{display:block;height:30px;width:100%;border-radius:7px;border:1px dashed var(--l2);text-decoration:none}
+.sdf u.r{border:0;background:color-mix(in srgb,var(--nu) 42%,var(--s2))}.sdf u.f{border:0;background:var(--bl)}.sdf u.w{border:0;background:var(--am)}
+.sdf .c{cursor:pointer}.sdf>.on{background:color-mix(in srgb,var(--am) 13%,var(--s2));color:var(--i)}
+.sdf .t{justify-items:center;font-size:1.05rem;font-weight:900;color:var(--i);border-radius:0 0 12px 12px}
+.sdf-l{display:flex;flex-wrap:wrap;gap:4px 16px;margin:10px 0 0;font-size:.8rem;color:var(--i2)}.sdf-l span::before{border-radius:3px}
+/* میبینی و نمیبینی */
+.lg .sdb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}
+.sdb>div{border:1px solid var(--sd-line);border-top:3px solid var(--q);border-radius:16px;background:var(--sd-surface);padding:14px 16px}
+.lg .sdb p{margin:0 0 8px;font-weight:800;color:var(--sd-ink)}
+.lg .sdb ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lg .sdb li{margin:0;padding:0;font-size:.95rem;line-height:1.9;color:var(--sd-ink-2)}.lg .sdb li::before{content:none}
+.lg table.sdt.pt :is(th,td):first-child{width:48%}.sdt.pt th small{display:block!important;font-size:.82rem;font-weight:700;color:var(--sd-ink-3)}
+@media (max-width:44rem){
+.sdo{grid-template-columns:minmax(0,1fr);padding:14px;gap:16px}.sdo-g{max-width:none;gap:4px;grid-template-columns:repeat(20,minmax(0,1fr))}.sdo-n b{font-size:2.1rem}.sdo-t{gap:9px}.sdo-b{padding:8px 12px}
+.sds button{height:128px;padding:8px 3px}.sds button b{font-size:1.25rem}.sds button small{font-size:.76rem}
+.sdn{grid-template-columns:minmax(0,1fr);gap:12px;padding:14px}.sdn svg{display:none}
+.sdn-r{gap:8px;grid-template-rows:none;margin-inline-start:12px;padding-inline-start:18px;border-inline-start:2px solid var(--l2)}
+.sdn-r button{position:relative;min-height:46px;font-size:.88rem}.sdn-r button::before{content:"";position:absolute;right:-20px;top:50%;width:18px;height:2px;background:var(--l2)}.sdn-r button.on::before{background:var(--am)}
+.sdf{padding:8px 4px;grid-template-columns:minmax(0,1.5fr) repeat(5,minmax(0,1fr))}.sdf>*{padding:6px 3px}.sdf-n{font-size:.76rem}.sdf-h{font-size:.72rem;white-space:nowrap}.sdf u{height:26px}
+.lg .sdb{grid-template-columns:minmax(0,1fr)}.lg table.sdt.pt :is(th,td):first-child{width:auto}.lg table.sdt.pt td small{display:none}
+}
+@media (prefers-reduced-motion:reduce){.sdm *,.sdm *::after{animation:none!important;transition:none!important}}
+</style>
+<div class="l-note"><p>هر ادعا تو این مقاله برچسب داره. <span class="l-ev l-ev-court">دادگاه</span> یعنی از رای یا اسناد پرونده ضدانحصار گوگل اومده. <span class="l-ev l-ev-doc">گوگل</span> یعنی مستندات رسمی. <span class="l-ev l-ev-pat">پتنت</span> یعنی گوگل ایده رو ثبت کرده، نه اینکه حتما ازش استفاده میکنه. <span class="l-ev l-ev-leak">لو رفته</span> یعنی فایل های داخلی که گوگل هیچ وقت جزئیاتشون رو تایید نکرده. <span class="l-ev l-ev-expert">مطالعه</span> یعنی آمار پژوهشگران خارج از گوگل. <span class="l-ev l-ev-inf">برداشت من</span> هم نتیجه ایه که خودم گرفتم.</p></div>
+<section class="l-chapter" data-short="اگه وقت نداری" id="tldr">
+<div class="l-ch-head"><div class="l-ch-num">خلاصه</div><h2>اگه وقت نداری همین رو بخون</h2></div>
+<ul class="l-checks">
+<li><span>رتبه خوب دیگه تضمینی برای منبع شدن نیست. طبق بررسی <bdi>Ahrefs</bdi> فقط حدود 38 درصد صفحه هایی که <bdi>AI Overview</bdi> بهشون لینک داده، جزو ده نتیجه اول همون جستجو بودن.</span></li>
+<li><span>گوگل سوال کاربر رو به چند سوال کوچیک تر تقسیم میکنه و هر کدوم رو جداگانه سرچ میکنه. به این روش <bdi>query fan-out</bdi> میگن.</span></li>
+<li><span>با نمایش <bdi>AI Overview</bdi>، کلیک روی نتایج عادی حدود 40 درصد کمتر میشه.</span></li>
+<li><span>اگه تو متنت حرف بقیه رو تکرار کردی، گوگل دلیلی نداره بهت لینک بده.</span></li>
+<li><span>اول مطمئن شو صفحه ات ایندکس شده، اجازه نمایش خلاصه داره و سایتت تو سرچ کنسول از قابلیت های هوش مصنوعی حذف نشده.</span></li>
+<li><span>لازم نیست متنت رو تیکه تیکه کنی یا فایل <bdi>llms.txt</bdi> بسازی. خود گوگل گفته این کارها کمکی نمیکنه.</span></li>
 </ul>
-</div>
-<section class="l-sec" id="s1">
-<div class="l-sec-head l-rv"><div class="l-rule"><i></i></div><h2>این اتفاق حتما واسه تو هم افتاده</h2></div>
-<p class="l-rv">یه صحنه تکراری این چند ماه. کلاینت پیام میده ترافیک افتاده. سرچ کنسولو باز میکنی، رتبه ها سرجاشونن، impression حتی بالاترم رفته، ولی کلیک آب رفته. دنبال پنالتی میگردی، نیست. دنبال مشکل فنی میگردی، اونم نیست. لاگ سرورو نگاه میکنی، همه چی عادیه.</p>
-<p class="l-rv">بعد یه فرض غلط شکل میگیره: «پس حتما محتوا ضعیف شده.» و از فردا تیم محتوا میفته به بازنویسی چیزایی که اصلا مشکلی نداشتن.</p>
-<p class="l-rv">ببین، مشکل یه جای دیگه ست. تو همون کوئری، بالاتر از 10 تا سایتی که تو سرپ لیست شدن، گوگل یه AI Overview نشون میده که خودش جواب کاربرو داده و سه چهارتا سایتو هم به عنوان منبع لینک کرده. اسم تو تو اون لیست نیست. کاربر جوابشو گرفته، اسکرول نکرده، رفته.</p>
-<p class="l-rv">حالا سوال اصلی اینه: گوگل اون سه چهارتا منبعو از کجا انتخاب کرده؟ اگه فکر میکنی از بین همون ده تای اول برداشته، این مقاله رو تا آخر بخون. چون این تصور غلطه و خود گوگل تو دادگاه خلافشو گفته.</p>
 </section>
-<div class="l-divider"><span></span></div>
-<section class="l-sec" id="s2">
-<div class="l-sec-head l-rv"><div class="l-rule"><i></i></div><h2>AI Overview و AI Mode دقیقا چین و چه فرقی دارن</h2></div>
-<p class="l-rv">قبل اینکه بریم سراغ اصل ماجرا اینا رو از هم جدا کنیم، چون خیلیا قاطیشون میکنن و بعد نتیجه گیری غلط ازش درمیارن.</p>
-<div class="l-two l-rv">
-<div class="l-card">
-<h4 aria-level="3">AI Overview</h4>
-<span class="l-kicker" dir="ltr">AIO · in the normal SERP</span>
-<p>همون جعبه خلاصه ست که بالای سرپ ظاهر میشه. سرچتو میزنی، سرپ همیشگی میاد، ولی بالاتر از 10 تا لینک، یه متن تولید شده میبینی که چندتا لینک منبع کنارش هست. یه محصول جدا نیست، یه بلوک تو همون سرپه.</p>
+
+<section class="l-chapter" data-short="کلیک ها کجا رفتن؟" id="ch1">
+<div class="l-ch-head"><div class="l-ch-num">فصل 01</div><h2>رتبه ات سر جاشه، پس کلیک ها کجا رفتن؟</h2></div>
+<div class="l-prose">
+<p>این روزها زیاد پیش میاد. مشتری پیام میده که ترافیک سایت افت کرده. سرچ کنسول رو باز میکنی، رتبه ها سر جاشونن، ایمپرشن حتی بیشتر شده، ولی کلیک ها کم شدن. نه خبری از پنالتیه، نه مشکل فنی.</p>
+<p>بعد به این نتیجه اشتباه میرسی که «حتما محتوا ضعیف شده.» از فردا تیم محتوا میفته به جون صفحه هایی که هیچ مشکلی نداشتن.</p>
+<p><span class="l-ev l-ev-expert">مطالعه</span> دو پژوهشگر از <bdi>Indian School</bdi> of <bdi>Business</bdi> و <bdi>Carnegie Mellon</bdi> این موضوع رو آزمایش کردن. 1065 کاربر آمریکایی رو به صورت تصادفی گروه بندی کردن و برای یه گروه، <bdi>AI Overview</bdi> رو با افزونه کروم از نتایج حذف کردن. به خاطر تصادفی بودن گروه بندی، میشه گفت این تفاوت ناشی از خود <bdi>AI Overview</bdi> بوده.</p>
 </div>
-<div class="l-card">
-<h4 aria-level="3">AI Mode</h4>
-<span class="l-kicker" dir="ltr">a separate tab · conversational</span>
-<p>یه تب جداست کنار Images و News. وقتی میری توش دیگه سرپ نمیبینی، یه جواب کامل میبینی با لینکای پشتیبان، و میتونی سوال بعدیتو بپرسی و گفتگو ادامه پیدا کنه. واسه سوالای پیچیده تر و مقایسه ای ساخته شده.</p>
+<figure class="sdm" id="sda-click" data-s="0">
+<div class="sdm-h"><p class="sdm-t">از هر 100 سرچ، چند تاش بدون کلیک تموم میشه؟</p><button class="sdm-b" type="button">توقف حرکت</button></div>
+<p class="sdm-sub">روی هر دکمه بزن تا ببینی با اومدن <bdi>AI Overview</bdi> چی عوض شده.</p>
+<div class="sdm-k"><button type="button" class="on" data-k="0" aria-pressed="true">بدون <bdi>AI Overview</bdi></button><button type="button" data-k="1" aria-pressed="false">با <bdi>AI Overview</bdi></button><button type="button" data-k="2" aria-pressed="false">کلیک روی نتایج عادی</button><button type="button" data-k="3" aria-pressed="false">رضایت کاربر</button></div>
+<div class="sdo">
+<div class="sdo-g" role="img" aria-label="از هر 100 سرچ بدون AI Overview 54 تا و با AI Overview 73 تا بدون کلیک تموم شده"><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="m" style="--n:0"></i><i class="m" style="--n:1"></i><i class="m" style="--n:2"></i><i class="m" style="--n:3"></i><i class="m" style="--n:4"></i><i class="m" style="--n:5"></i><i class="m" style="--n:6"></i><i class="m" style="--n:7"></i><i class="m" style="--n:8"></i><i class="m" style="--n:9"></i><i class="m" style="--n:10"></i><i class="m" style="--n:11"></i><i class="m" style="--n:12"></i><i class="m" style="--n:13"></i><i class="m" style="--n:14"></i><i class="m" style="--n:15"></i><i class="m" style="--n:16"></i><i class="m" style="--n:17"></i><i class="m" style="--n:18"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="sdo-t"><div class="sdo-n"><b>54</b><b>73</b>سرچ از هر 100 تا بدون کلیک</div>
+<div class="sdo-l"><span style="--q:var(--ro)">بدون کلیک</span><span style="--q:var(--bl)">رسیده به یه سایت</span></div>
+<div class="sdo-b d" data-k="2"><span>کلیک نتایج عادی<em style="font-style:normal">39.8% کمتر</em></span><u></u></div>
+<div class="sdo-b" data-k="2"><span>کلیک تبلیغات<em style="font-style:normal">بدون تغییر</em></span><u></u></div>
+<div class="sdo-b" data-k="3"><span>رضایت کاربر<em style="font-style:normal">بدون تغییر</em></span><u></u></div></div>
 </div>
-</div>
-<p class="l-rv">یه نکته که مستقیم به ما ربط داره: هجدهم فوریه 2026 گوگل AI Mode رو به 53 زبان جدید برد و فارسی هم تو همون لیست بود. یعنی این دیگه یه بحث «آینده» نیست که بگیم بعدا بهش میرسیم.</p>
-<h3 class="l-rv">یه کلمه که تو کل این بحث تکرار میشه: grounding</h3>
-<p class="l-rv">مدل زبانی خودش از خودش متن درمیاره و ممکنه چرت بگه. واسه اینکه جلوشو بگیرن، قبل از اینکه بذارن جواب بده، چندتا سند واقعی از وب جلوش میذارن و بهش میگن جوابتو فقط از رو اینا بساز. به این کار میگن grounding، یعنی وصل کردن جواب مدل به منابع واقعی. لینکایی که زیر AI Overview میبینی، همون سندان.</p>
-<p class="l-rv">پس کل سوال این مقاله میشه: گوگل اون سندا رو از کجا برمیداره؟ جواب این سوال دقیقا همون جاییه که تصور اکثر ما غلط بوده.</p>
-</section>
-<div class="l-divider"><span></span></div>
-<section class="l-sec" id="s3">
-<div class="l-sec-head l-rv"><div class="l-rule"><i></i></div><h2>گوگل خودش تو دادگاه چی گفت</h2></div>
-<p class="l-rv">این حرف مال من نیست. تو پرونده ضدانحصار وزارت دادگستری آمریکا علیه گوگل، پرونده شماره <span dir="ltr">1:20-cv-03010-APM</span>، صفحه 35، بند 44 و 45. کسی هم که این حرفو زده Liz Reid ه، رئیس Search گوگل.</p>
-<div class="l-doc l-rv">
-<div class="l-doc-top">
-<span class="l-tier l-t-court">سند دادگاه</span>
-<p class="l-doc-fa">گوگل واسه grounding مدلای Gemini یه سیستم مخصوص داره به اسم FastSearch. این سیستم رو سیگنالای RankEmbed سواره و یه لیست کوتاه از نتایج وب درمیاره که مدل جوابشو روش بسازه. سریعتر از Search ه چون سند خیلی کمتری برمیداره، ولی خود گوگل قبول کرده کیفیت خروجیش از نتایج کامل رتبه بندی شده Search پایینتره.</p>
-</div>
-<div class="l-doc-en" dir="ltr">
-<q>the resulting quality is lower than Search's fully ranked web results</q>
-<span class="l-doc-cite" dir="ltr">U.S. v. Google LLC, No. 1:20-cv-03010-APM (D.D.C.) — Memorandum Opinion, Remedies, § 45, at 35. Testimony: Liz Reid.</span>
-</div>
-</div>
-<p class="l-rv">بذار تیکه تیکه بازش کنم، چون هر کلمه ش مهمه.</p>
-<p class="l-rv"><b>سیستم RankEmbed چیه؟</b> تو همین پرونده توضیح داده شده که یه مدل یادگیری عمیقه. کارش اینه که کوئری و صفحه رو تبدیل میکنه به بردار و بر اساس نزدیکی معنایی تصمیم میگیره. یعنی ملاکش شباهت معناییه، نه چیزایی مثل بک لینک و اعتبار دامنه. این خودش کلی چیزو توضیح میده.</p>
-<p class="l-rv"><b>«سند کمتری برمیداره» یعنی چی؟</b> یعنی سبد خیلی کوچیکتره. تو Search کامل ممکنه هزارتا صفحه کاندید بشن و بعد با صدها سیگنال مرتب بشن. ولی سیستم FastSearch یه لیست کوتاه درمیاره. اگه اسم تو تو اون لیست کوتاه نباشه، حتی وارد رقابت هم نشدی.</p>
-<p class="l-rv"><b>«کیفیتش پایینتره» رو خودشون گفتن.</b> یعنی سیگنالای اسپم و کیفیتی که تو Search کامل حساب میشن، احتمالا اینجا کامل حساب نمیشن. این توضیح میده چرا بعضی وقتا تو AI Overview یه منبع بی کیفیت میبینی که تو نتایج عادی هیچوقت رتبه نمیگیره.</p>
-<div class="l-fig l-rv">
-<div class="l-fig-body">
-<svg aria-label="مقایسه مسیر کامل رتبه بندی با مسیر بازیابی سریع" direction="ltr" role="img" viewBox="0 0 560 292">
-<defs>
-<linearGradient id="g1" x1="1" x2="0" y1="0" y2="0"><stop offset="0%" style="stop-color:var(--ch-sky)"></stop><stop offset="100%" style="stop-color:var(--ch-violet)"></stop></linearGradient>
-<linearGradient id="g2" x1="1" x2="0" y1="0" y2="0"><stop offset="0%" style="stop-color:var(--ch-violet)"></stop><stop offset="100%" style="stop-color:var(--ch-sky)"></stop></linearGradient>
-</defs>
-<text class="lt" fill="currentColor" font-family="Vazirmatn, system-ui, sans-serif" font-size="13" opacity=".55" text-anchor="end" x="544" y="28">FULL SEARCH RANKING → organic SERP</text>
-<rect fill="currentColor" height="32" opacity=".07" rx="8" width="520" x="24" y="42"></rect>
-<rect class="l-bar-fill" fill="url(#g1)" height="32" opacity=".88" rx="8" width="520" x="24" y="42"></rect>
-<text class="lt" font-family="Vazirmatn, system-ui, sans-serif" font-size="12.5" font-weight="700" style="fill:var(--ch-on)" text-anchor="end" x="528" y="63">100s of signals</text>
-<text class="lt" fill="currentColor" font-family="Vazirmatn, system-ui, sans-serif" font-size="13" opacity=".55" text-anchor="end" x="544" y="120">FASTSEARCH → AI Overview / AI Mode</text>
-<rect fill="currentColor" height="32" opacity=".07" rx="8" width="520" x="24" y="134"></rect>
-<rect class="l-bar-fill" fill="url(#g2)" height="32" opacity=".88" rx="8" width="224" x="320" y="134"></rect>
-<text class="lt" font-family="Vazirmatn, system-ui, sans-serif" font-size="12.5" font-weight="700" style="fill:var(--ch-on)" text-anchor="end" x="528" y="155">RankEmbed · fewer docs</text>
-<line stroke="currentColor" stroke-opacity=".16" x1="24" x2="544" y1="202" y2="202"></line>
-<circle class="l-spark" cx="536" cy="234" r="5" style="fill:var(--ch-sky)"></circle>
-<text class="lt" fill="currentColor" font-family="Vazirmatn, system-ui, sans-serif" font-size="12.5" opacity=".7" text-anchor="end" x="516" y="239">what you optimise for today</text>
-<circle class="l-spark" cx="536" cy="268" r="5" style="fill:var(--ch-violet);animation-delay:1.2s"></circle>
-<text class="lt" fill="currentColor" font-family="Vazirmatn, system-ui, sans-serif" font-size="12.5" opacity=".7" text-anchor="end" x="516" y="273">what decides your AI citation</text>
-</svg>
-</div>
-<div class="l-fig-cap" dir="ltr"><b dir="ltr">FIG. 1</b> — Two retrieval paths. Source: U.S. v. Google LLC, Memorandum Opinion, Remedies, at 35.</div>
-</div>
-<h3 class="l-rv">یه تناقض ظاهری که باید ببینیش</h3>
-<p class="l-rv">گوگل تو مستندات عمومیش میگه AI Overview و AI Mode رو همون سیستمای اصلی رتبه بندی و کیفیت Search سوارن. سند دادگاه میگه واسه grounding یه لایه سبکتر با سیگنالای کمتر کار میکنه. هردوش مستنده و من هیچکدومو رد نمیکنم.</p>
-<p class="l-rv">به نظرم دارن راجع به دو لایه مختلف از یه سیستم حرف میزنن. ایندکس و کیفیت پایه از همون دنیای Search میاد، ولی انتخاب سریع سندا واسه مدل با ملاکای کمتری انجام میشه. هرکی یکیشو برداره و اون یکیو دور بندازه، داره نصف ماجرا رو تعریف میکنه.</p>
-<div class="l-warn l-rv">
-<h4>اینو یه جایی بنویس که هر روز ببینیش</h4>
-<p>رتبه یک بودن تو نتایج عادی هیچ تضمینی نیست که تو AI Overview هم منبع بشی. برعکسشم درسته: یه صفحه که رتبه هشته میتونه منبع AI Overview بشه، چون سبدی که ازش انتخاب میشه اصلا فرق داره.</p>
+<ol class="sdm-c">
+<li class="on two" data-k="0"><span class="sdm-g"></span><b class="n">بدون <bdi>AI Overview</bdi></b><p>از هر 100 سرچ، 54 تا بدون کلیک روی هیچ سایتی تموم شده.</p><p class="x">یعنی قبلا هم نصف سرچ ها به هیچ سایتی نمیرسیده.</p></li>
+<li class="two" data-k="1"><span class="sdm-g"></span><b class="n">با <bdi>AI Overview</bdi></b><p>این عدد به 73 رسیده.</p><p class="x">یعنی از هر 100 سرچ، 19 مورد دیگه هم بدون کلیک تموم شده.</p></li>
+<li class="two" data-k="2"><span class="sdm-g"></span><b class="n">کلیک روی نتایج عادی</b><p>با نمایش <bdi>AI Overview</bdi>، کلیک روی نتایج عادی 39.8 درصد کمتر شده.</p><p class="x">کلیک تبلیغات تغییری نکرده. افت کلیک فقط مربوط به نتایج عادیه.</p></li>
+<li class="two" data-k="3"><span class="sdm-g"></span><b class="n">رضایت کاربر</b><p>کاربرها نگفتن کیفیت نتایج بهتر شده یا راحت تر به جواب رسیدن.</p><p class="x">یعنی کلیک کمتر شده، بدون اینکه کاربر چیزی بیشتر به دست آورده باشه.</p></li>
+</ol>
+<figcaption>منبع: <bdi>Agarwal</bdi> و <bdi>Sen</bdi>، آزمایش تصادفی با 1065 کاربر دسکتاپ آمریکا، سال 2026. عدد 54 و 73 مربوط به سرچ هاییه که <bdi>AI Overview</bdi> براشون فعال میشده.</figcaption>
+</figure>
+<div class="l-prose">
+<p>این آزمایش محدودیت هایی هم داره. فقط روی کاربران دسکتاپ آمریکا انجام شده و مقاله هنوز در مرحله پیش از انتشاره. پس این اعداد رو مستقیما به سایت های فارسی تعمیم نده، ولی روند مشخصه.</p>
 </div>
 </section>
-<div class="l-divider"><span></span></div>
-<section class="l-sec" id="s4">
-<div class="l-sec-head l-rv"><div class="l-rule"><i></i></div><h2>متن AI Overview رو کی مینویسه؟</h2></div>
-<p class="l-rv">اون متنی که بالای نتایج میبینی رو Search ننوشته. یه مدل جداگونه نوشته. تو یکی از اسناد وزارت دادگستری، سند شماره 1370 که 29 مه 2025 ثبت شده، اسمشم اومده: MAGIT. یه نسخه دستکاری شده از Gemini که با داده های Search آموزش دیده.</p>
-<div class="l-doc l-rv">
-<div class="l-doc-top">
-<span class="l-tier l-t-court">سند دادگاه</span>
-<p class="l-doc-fa">داده ای که MAGIT باهاش آموزش دیده، داده Search حساب میشه.</p>
-</div>
-<div class="l-doc-en" dir="ltr">
-<q>The data MAGIT is trained on is considered to be Search data.</q>
-<span class="l-doc-cite" dir="ltr">DOJ Proposed Findings of Fact — Case 1:20-cv-03010-APM, Doc. 1370, filed 05/29/25.</span>
-</div>
-</div>
-<p class="l-rv">پس زنجیره کامل اینجوریه: اول FastSearch سندا رو جمع میکنه، MAGIT از روشون متن AI Overview رو مینویسه، و آخرش چندتا از همون سندا به عنوان لینک منبع زیر متن نشون داده میشن.</p>
-<p class="l-rv">یعنی دوتا فیلتر پشت سر هم داری. اول باید FastSearch صفحه تو برداره. بعد باید MAGIT از بین اونایی که برداشته، تو رو انتخاب کنه. اگه فیلتر اولو رد نکنی، فیلتر دوم اصلا صفحه تو نمیبینه، هرچقدرم متنت خوب باشه.</p>
-</section>
-<div class="l-divider"><span></span></div>
-<section class="l-sec" id="s5">
-<div class="l-sec-head l-rv"><div class="l-rule"><i></i></div><h2>سوالت شکسته میشه، حتی خبرم نداری</h2></div>
-<p class="l-rv">حالا یه قدم بریم عقبتر. کاربر یه سوال میپرسه. اون سوال همونجوری که هست به FastSearch نمیرسه.</p>
-<h3 class="l-rv">شکستن سوال یعنی چی</h3>
-<p class="l-rv">اسم فنیش query fan-out ه. کاری که میکنه اینه: مدل سوال کاربرو برمیداره و ازش چندتا سوال کوچیکتر درمیاره، هرکدوم راجع به یه زاویه از موضوع. بعد همه شونو همزمان سرچ میکنه، جوابا رو کنار هم میچینه و ازش یه متن یکپارچه درمیاره.</p>
-<p class="l-rv">مثال بزنم که جا بیفته. کاربر تو AI Mode میپرسه «هزینه کاشت مو چقدره». مدل ممکنه از توش این پنج تا رو دربیاره: فرق قیمت روشا چیه، چند جلسه لازمه، عوارضش چیه، تو ترکیه چقدر درمیاد، اقساطی هم هست یا نه. کاربر هیچکدوم از این پنج تا رو تایپ نکرده. مدل خودش ساخته و واسه هرکدوم جدا رفته سند جمع کرده.</p>
-<p class="l-rv">یعنی صفحه تو ممکنه واسه کوئری اصلی رتبه یک باشه، ولی واسه هیچکدوم از این پنج تا سوال کوچیک جواب مستقلی نداشته باشه. اونوقت تو متن نهایی اسمی ازت نمیاد.</p>
-<div class="l-doc l-rv">
-<div class="l-doc-top">
-<span class="l-tier l-t-official">گفته رسمی</span>
-<p class="l-doc-fa">هم AI Overviews و هم AI Mode ممکنه از تکنیک query fan-out استفاده کنن، یعنی چندتا سرچ مرتبط رو روی زیرموضوعا و منابع داده مختلف اجرا کنن تا جواب ساخته شه.</p>
-</div>
-<div class="l-doc-en" dir="ltr">
-<q>issuing multiple related searches across subtopics and data sources</q>
-<span class="l-doc-cite" dir="ltr">Google Search Central — AI Features and Your Website.</span>
-</div>
-</div>
-<p class="l-rv">این تکنیک از هوا هم نیومده. سه تا پتنت مستقیم بهش ربط دارن:</p>
-<div class="l-pat l-rv">
-<span class="l-tier l-t-patent">پتنت</span>
-<span class="l-pat-no" dir="ltr">US11663201B2</span>
-<span class="l-pat-en" dir="ltr">Generating query variants using a trained generative model</span>
-<p class="l-pat-fa"><b>ساختن نسخه های مختلف یه کوئری با یه مدل مولد</b>یه مدل از کوئری اصلی چندتا نسخه مختلف میسازه، همه شون همزمان اجرا میشن و آخرش نتیجه ها با هم ترکیب میشن تا یه جواب دربیاد. تو خود پتنت اسمش query variant generation ه، نه fan-out.</p>
-<div class="l-pat-meta"><span class="l-chip" dir="ltr">filed 2018</span><span class="l-chip" dir="ltr">granted 2023</span><span class="l-chip" dir="ltr">Google LLC</span></div>
-</div>
-<div class="l-pat l-rv">
-<span class="l-tier l-t-patent">پتنت</span>
-<span class="l-pat-no" dir="ltr">US20240289407A1</span>
-<span class="l-pat-en" dir="ltr">Search with Stateful Chat</span>
-<p class="l-pat-fa"><b>سرچ توی یه گفتگوی ادامه دار</b>مدل از سوال کاربر چندتا کوئری جایگزین میسازه و تو یه گفتگو یادش میمونه قبلا چی پرسیده. این دقیقا همون رفتاریه که تو AI Mode میبینی وقتی سوال دوم و سومو میپرسی.</p>
-<div class="l-pat-meta"><span class="l-chip" dir="ltr">pub. 2024-08-29</span><span class="l-chip" dir="ltr">M. Rofouei</span><span class="l-chip" dir="ltr">A. Shukla</span><span class="l-chip" dir="ltr">Q. Liang</span></div>
-</div>
-<div class="l-pat l-rv">
-<span class="l-tier l-t-patent">پتنت</span>
-<span class="l-pat-no" dir="ltr">US12158907B1</span>
-<span class="l-pat-en" dir="ltr">Thematic Search</span>
-<p class="l-pat-fa"><b>سرچ موضوعی</b>نتیجه ها رو دسته بندی میکنه به چندتا «تم» و واسه هر تم یه خلاصه میسازه. تو این سیستم یه کوئری میتونه بر اساس زیرموضوعا به چندتا کوئری دیگه بشکنه.</p>
-<div class="l-pat-meta"><span class="l-chip" dir="ltr">filed 2024-12</span><span class="l-chip" dir="ltr">Google LLC</span></div>
-</div>
-<div class="l-fig l-rv">
-<div class="l-fig-body">
-<svg aria-label="شکسته شدن یک سوال به چند سوال کوچکتر" direction="ltr" role="img" viewBox="0 0 560 300">
-<rect fill="none" height="54" rx="12" stroke-width="1.7" style="stroke:var(--ch-sky)" width="170" x="382" y="130"></rect>
-<text class="lt" fill="currentColor" font-family="Vazirmatn, system-ui, sans-serif" font-size="13" opacity=".9" text-anchor="middle" x="467" y="162">user query</text>
-<g fill="none" stroke-opacity=".7" stroke-width="1.5" style="stroke:var(--ch-violet)">
-<path class="l-wire" d="M382 157 C348 157 342 43 312 43"></path>
-<path class="l-wire" d="M382 157 C348 157 342 99 312 99"></path>
-<path class="l-wire" d="M382 157 C348 157 342 155 312 155"></path>
-<path class="l-wire" d="M382 157 C348 157 342 211 312 211"></path>
-<path class="l-wire" d="M382 157 C348 157 342 267 312 267"></path>
-</g>
-<g fill="currentColor" font-family="Vazirmatn, system-ui, sans-serif" font-size="11.5" opacity=".75">
-<rect fill="currentColor" height="34" opacity=".055" rx="9" width="296" x="16" y="26"></rect>
-<text class="lt" text-anchor="end" x="296" y="48">sub-query · pricing</text>
-<rect fill="currentColor" height="34" opacity=".055" rx="9" width="296" x="16" y="82"></rect>
-<text class="lt" text-anchor="end" x="296" y="104">sub-query · sessions</text>
-<rect fill="currentColor" height="34" opacity=".055" rx="9" width="296" x="16" y="138"></rect>
-<text class="lt" text-anchor="end" x="296" y="160">sub-query · side effects</text>
-<rect fill="currentColor" height="34" opacity=".055" rx="9" width="296" x="16" y="194"></rect>
-<text class="lt" text-anchor="end" x="296" y="216">sub-query · abroad pricing</text>
-<rect fill="currentColor" height="34" opacity=".055" rx="9" width="296" x="16" y="250"></rect>
-<text class="lt" text-anchor="end" x="296" y="272">sub-query · payment plans</text>
-</g>
-<circle class="l-spark" cx="312" cy="43" r="3.6" style="fill:var(--ch-sky)"></circle>
-<circle class="l-spark" cx="312" cy="99" r="3.6" style="fill:var(--ch-sky);animation-delay:.4s"></circle>
-<circle class="l-spark" cx="312" cy="155" r="3.6" style="fill:var(--ch-sky);animation-delay:.8s"></circle>
-<circle class="l-spark" cx="312" cy="211" r="3.6" style="fill:var(--ch-sky);animation-delay:1.2s"></circle>
-<circle class="l-spark" cx="312" cy="267" r="3.6" style="fill:var(--ch-sky);animation-delay:1.6s"></circle>
-</svg>
-</div>
-<div class="l-fig-cap" dir="ltr"><b dir="ltr">FIG. 2</b> — Query fan-out. Sources: US11663201B2, US20240289407A1, US12158907B1.</div>
-</div>
-<p class="l-rv">یعنی چی واسه تو؟ یعنی دیگه واسه یه کیورد نمیجنگی. واسه یه بسته از سوالای کوچیک میجنگی که هیچکدومشون تو Keyword Planner نیستن، چون اصلا هیچکس سرچشون نکرده. اینا رو باید حدس بزنی و واسه هرکدوم یه جواب مستقل تو سایتت داشته باشی.</p>
-</section>
-<div class="l-divider"><span></span></div>
-<section class="l-sec" id="s6">
-<div class="l-sec-head l-rv"><div class="l-rule"><i></i></div><h2>از بین ده تا سند چرا یکی منبع میشه؟</h2></div>
-<p class="l-rv">فرض کن FastSearch صفحه تو برداشته و تو سبد هستی. حالا MAGIT باید از بین ده تا سند تصمیم بگیره کدومو تو متن AI Overview بیاره و لینک بده. با چه ملاکی؟ گوگل واسه دقیقا همین یه پتنت ثبت کرده.</p>
-<div class="l-pat l-rv">
-<span class="l-tier l-t-patent">پتنت</span>
-<span class="l-pat-no" dir="ltr">US11354342B2</span>
-<span class="l-pat-en" dir="ltr">Contextual estimation of link information gain</span>
-<p class="l-pat-fa"><b>تخمین اینکه یه لینک چقدر اطلاعات تازه داره</b>واسه هر سند یه امتیاز حساب میشه: این سند چقدر حرف تازه داره نسبت به سندایی که قبلا به کاربر نشون داده شده. حسابش با یه مدل یادگیری ماشین انجام میشه.</p>
-<div class="l-pat-meta"><span class="l-chip" dir="ltr">filed 2018-10-18</span><span class="l-chip" dir="ltr">granted 2022-06</span><span class="l-chip" dir="ltr">V. Carbune</span><span class="l-chip" dir="ltr">P. Gonnet Anders</span></div>
-</div>
-<div class="l-doc l-rv">
-<div class="l-doc-top">
-<span class="l-tier l-t-patent">پتنت</span>
-<p class="l-doc-fa">این امتیاز نشون میده تو یه سند چه اطلاعاتی هست که تو سندای دیگه ای که قبلا به کاربر نشون داده شده، نبوده.</p>
-</div>
-<div class="l-doc-en" dir="ltr">
-<q>beyond information contained in other documents that were already presented</q>
-<span class="l-doc-cite" dir="ltr">US11354342B2 — Contextual estimation of link information gain, Google LLC.</span>
-</div>
-</div>
-<p class="l-rv">ایده ش ساده ست و بیرحم. قرار نیست AI Overview بیشتر از یه متن کوتاه بسازه و سه چهارتا لینک بده. اگه پنج تا سایت دقیقا یه حرفو بزنن، مدل چه دلیلی داره هر پنج تا رو لینک کنه؟ فقط اونی رو برمیداره که یه چیزی داره که بقیه ندارن. اگه متنت همون حرفای ده تای اولو با کلمات دیگه گفته باشه، امتیازت نزدیک صفره.</p>
-<p class="l-rv">این دقیقا همون جاییه که بازنویسی محتوای رقیب، که سالها تو بازار ما جواب میداد، دیگه جواب نمیده. اون روش واسه دنیایی ساخته شده بود که تو سرپ 10 تا سایت لیست میشد و هرکدوم یه شانسی داشتن. تو AI Overview فقط سه چهارتا جا هست.</p>
-<h3 class="l-rv">حالا بریم سراغ فایلای لو رفته</h3>
-<p class="l-rv">تو فایلای لو رفته Content Warehouse، تو ماژول <span class="l-fld" dir="ltr">QualityNsrPQData</span> یه فیلد هست به اسم <span class="l-fld" dir="ltr">contentEffort</span>. توضیحش اینه: تخمین میزان زحمتی که واسه صفحات مقاله ای کشیده شده، با یه مدل زبانی.</p>
-<div class="l-doc l-rv">
-<div class="l-doc-top">
-<span class="l-tier l-t-leak">فایل لو رفته</span>
-<p class="l-doc-fa">یعنی یه مدل زبانی داره حدس میزنه واسه ساختن این صفحه چقدر کار واقعی انجام شده. نه تعداد کلمه، نه چگالی کیورد. میزان زحمت.</p>
-</div>
-<div class="l-doc-en" dir="ltr">
-<q>LLM-based effort estimation for article pages</q>
-<span class="l-doc-cite" dir="ltr">Content Warehouse API — module QualityNsrPQData, field contentEffort.</span>
-</div>
-</div>
-<p class="l-rv">تو همون ماژول یه فیلد دیگه هم هست به اسم <span class="l-fld" dir="ltr">deltaSubchunkAdjustment</span> که میگه یه تنظیم رو کل صفحه اعمال میشه که از روی تیکه های همون صفحه حساب شده. یعنی کیفیتو تو سطح تیکه ها هم میسنجن و نتیجه شو برمیگردونن رو کل صفحه.</p>
-<div class="l-warn l-rv">
-<h4>اینجا باید رو راست باشم</h4>
-<p>فایلای لو رفته رو گوگل هیچوقت تایید نکرد. اصالتشونو جامعه فنی قبول داره، ولی هیچجا نگفتن این فیلدا الان فعالن یا وزنشون چقدره، و هیچ سندی هم نداریم که مستقیم بگه AI Overview از <span class="l-fld" dir="ltr">contentEffort</span> استفاده میکنه. من فقط دارم میگم چی مستند شده. تفسیرش با خودت.</p>
-</div>
-</section>
-<div class="l-divider"><span></span></div>
-<section class="l-sec" id="s7">
-<div class="l-sec-head l-rv"><div class="l-rule"><i></i></div><h2>یه تله که خیلیا توش افتادن</h2></div>
-<p class="l-rv">از وقتی بحث chunking بالا گرفت یه توصیه پخش شد: متنو تیکه تیکه کن که مدل راحتتر واسه AI Overview برداره. این توصیه غلطه و خود گوگل ردش کرده.</p>
-<p class="l-rv">تو رویداد <span dir="ltr">Search Central Live</span> میلان، هجدهم ژوئن 2026، گفتن تیکه تیکه کردن اجباری پاراگرافا واسه هوش مصنوعی فایده ای نداره و محتوا رو باید بر اساس اینکه آدم راحت بخونه بچینی. Danny Sullivan هم قبلترش تو پادکست <span dir="ltr">Search Off the Record</span> راجع به همین توصیه صاف گفته بود همچین چیزی ازتون نمیخوان.</p>
-<div class="l-warn l-rv">
-<h4 aria-level="3">یه نکته راجع به همین دوتا</h4>
-<p>این دوتا رو من از پوشش خبری رویداد و پادکست برداشتم، نه از یه متن رسمی رو سایت گوگل. یعنی یه پله از سند دادگاه و مستندات رسمی پایینترن. گفتم بدونی.</p>
-</div>
-<p class="l-rv">حرفم با چیزی که بالاتر گفتم تناقض نداره. تیکه تیکه کردن تو سیستم داخلی گوگل هست، ولی این کار اوناست نه کار تو. کار تو اینه که هر تیکه ای که برمیدارن، تنهایی و بدون خوندن بقیه صفحه یه چیز مشخصو برسونه. اینا دوتا حرف کاملا جداست و قاطی کردنشون باعث شده کلی سایت الکی ساختار محتواشونو خراب کنن.</p>
-</section>
-<div class="l-divider"><span></span></div>
-<section class="l-sec" id="s8">
-<div class="l-sec-head l-rv"><div class="l-rule"><i></i></div><h2>چقدر از ترافیکت رفته و چطوری اندازه بگیری</h2></div>
-<p class="l-rv">اول ببینیم اندازه ضرر چقدره، بعد بریم سراغ ابزار.</p>
-<h3 class="l-rv">عددی که ارزش دونستن داره</h3>
-<p class="l-rv">کار Saharsh Agarwal و Ananya Sen از <span dir="ltr">Indian School of Business</span> و <span dir="ltr">Carnegie Mellon</span>، منتشر شده تو SSRN سوم آوریل 2026 و بازبینی شده هفدهم ژوئن 2026. اولین آزمایش میدانی تصادفی رو این موضوع. یه افزونه کروم ساختن و 1065 کاربرو تصادفی تقسیم کردن: واسه یه گروه AI Overview رو زنده حذف میکردن، واسه گروه کنترل نه.</p>
-<div class="l-fig l-rv">
-<div class="l-fig-body">
-<svg aria-label="افت کلیک ارگانیک و بالا رفتن جستجوی بدون کلیک وقتی AI Overview نشان داده میشود" direction="ltr" role="img" viewBox="0 0 560 244">
-<text class="lt" fill="currentColor" font-family="Vazirmatn, system-ui, sans-serif" font-size="12.5" opacity=".55" text-anchor="end" x="544" y="26">OUTBOUND ORGANIC CLICKS</text>
-<rect fill="currentColor" height="28" opacity=".07" rx="7" width="520" x="24" y="40"></rect>
-<rect class="l-bar-fill" height="28" opacity=".82" rx="7" style="fill:var(--ch-rose)" width="207" x="337" y="40"></rect>
-<text font-family="Vazirmatn, system-ui, sans-serif" font-size="16" font-weight="700" style="fill:var(--ch-rose)" text-anchor="end" x="322" y="61">-39.8%</text>
-<text class="lt" fill="currentColor" font-family="Vazirmatn, system-ui, sans-serif" font-size="12.5" opacity=".55" text-anchor="end" x="544" y="112">ZERO-CLICK RATE</text>
-<rect fill="currentColor" height="28" opacity=".07" rx="7" width="520" x="24" y="126"></rect>
-<rect class="l-bar-fill" height="28" opacity=".34" rx="7" style="fill:var(--ch-sky)" width="374" x="170" y="126"></rect>
-<rect class="l-bar-fill" height="28" opacity=".85" rx="7" style="fill:var(--ch-sky)" width="280" x="264" y="126"></rect>
-<text font-family="Vazirmatn, system-ui, sans-serif" font-size="15" font-weight="700" style="fill:var(--ch-sky)" text-anchor="end" x="156" y="147">54 → 72</text>
-<line stroke="currentColor" stroke-opacity=".16" x1="24" x2="544" y1="182" y2="182"></line>
-<text class="lt" fill="currentColor" font-family="Vazirmatn, system-ui, sans-serif" font-size="12.5" opacity=".62" text-anchor="end" x="544" y="208">sponsored clicks: unchanged</text>
-<text class="lt" fill="currentColor" font-family="Vazirmatn, system-ui, sans-serif" font-size="12.5" opacity=".62" text-anchor="end" x="544" y="232">user satisfaction: no improvement</text>
-</svg>
-</div>
-<div class="l-fig-cap" dir="ltr"><b dir="ltr">FIG. 3</b> — Agarwal &amp; Sen, SSRN 6513059, Apr 2026, rev. Jun 2026. n=1,065.</div>
-</div>
-<p class="l-rv">نتیجه: وقتی AI Overview نشون داده میشد، کلیک ارگانیکی که از گوگل بیرون میومد 39.8 درصد کمتر بود و سرچای بدون کلیک از 54 رفت به 72 درصد. کلیک رو تبلیغات هیچ تغییری نکرد، یعنی ضرر فقط سمت ارگانیکه. و رضایت کاربرم بهتر نشده بود.</p>
-<p class="l-rv">اون عدد 39.8 یه عدد همبستگی نیست، یه عدد علیه. فرقش اینه که دیگه نمیشه گفت شاید یه چیز دیگه ای باعثش شده. محدودیتم داره: فقط کاربرای دسکتاپ آمریکا، و هنوز داوری همتا نشده.</p>
-<h3 class="l-rv">حالا ابزار اندازه گیری</h3>
-<p class="l-rv">سوم ژوئن 2026 گوگل تو سرچ کنسول یه گزارش جدید راه انداخت که impression هایی رو نشون میده که از AI Overviews و AI Mode و قابلیتای مولد Discover میاد.</p>
-<div class="l-doc l-rv">
-<div class="l-doc-top">
-<span class="l-tier l-t-official">گفته رسمی</span>
-<p class="l-doc-fa">گزارشای جدید سرچ کنسول یه نمای جداگونه از impression های سایتت تو قابلیتای مولد Search میدن، از جمله AI Overviews و AI Mode، به علاوه قابلیتای مولد Discover.</p>
-</div>
-<div class="l-doc-en" dir="ltr">
-<q>dedicated views of your impressions within generative AI features on Search</q>
-<span class="l-doc-cite" dir="ltr">Google Search Central Blog — Search Generative AI performance reports, June 3, 2026.</span>
-</div>
-</div>
-<p class="l-rv">محدودیتاشم بدونی بهتره. فعلا فقط impression داره، خبری از click و CTR و query نیست، پس میفهمی که دیده شدی ولی نمیفهمی چقدر ارزش داشته. هر سه تا سطح AI Overviews و AI Mode و Discover تو یه نما با هم قاطین و نمیشه جداشون کرد. اولشم فقط واسه یه بخشی از سایتای بریتانیا باز شد، پس ممکنه هنوز به property تو نرسیده باشه.</p>
-</section>
-<div class="l-divider"><span></span></div>
-<section class="l-sec" id="s9">
-<div class="l-sec-head l-rv"><div class="l-rule"><i></i></div><h2>از فردا چیکار کنی</h2></div>
-<p class="l-rv">تا اینجا تشخیص بود، اینم نسخه. یه جدول ساده که همین امروز تو گوگل شیت میسازیش. پرش کردم که ببینی منظورم چیه. سطر عنوانو کپی کن و بقیه شو با داده خودت پر کن.</p>
-<p class="l-tbl-title l-rv"><span>کوئری پولساز:</span><b>هزینه کاشت مو</b></p>
-<div class="l-tablewrap l-rv">
-<table data-stack="">
-<thead>
-<tr>
-<th>سوال کوچیکی که ممکنه ساخته بشه</th>
-<th>جواب مستقل داریم؟</th>
-<th>چیزی که فقط ما داریم</th>
-<th>کار بعدی</th>
-</tr>
-</thead>
+
+<section class="l-chapter" data-short="فرق این دو تا" id="ch2">
+<div class="l-ch-head"><div class="l-ch-num">فصل 02</div><h2>تفاوت <bdi>AI Overview</bdi> و <bdi>AI Mode</bdi> چیه؟</h2></div>
+<table class="sdt">
+<thead><tr><th scope="col">مورد</th><th scope="col"><bdi>AI Overview</bdi></th><th scope="col"><bdi>AI Mode</bdi></th></tr></thead>
 <tbody>
-<tr>
-<td data-l="سوال کوچیک" data-label="سوال کوچیکی که ممکنه ساخته بشه">فرق قیمت روشا چیه</td>
-<td data-l="جواب مستقل داریم؟" data-label="جواب مستقل داریم؟">آره — صفحه خدمات، پاراگراف سوم</td>
-<td data-l="چیزی که فقط ما داریم" data-label="چیزی که فقط ما داریم">جدول قیمت سه تا روش با تاریخ بروزرسانی</td>
-<td data-l="کار بعدی" data-label="کار بعدی">کاری لازم نیست</td>
-</tr>
-<tr>
-<td data-l="سوال کوچیک" data-label="سوال کوچیکی که ممکنه ساخته بشه">چند جلسه لازمه</td>
-<td data-l="جواب مستقل داریم؟" data-label="جواب مستقل داریم؟">نه — جوابش لای یه متن هزار کلمه ای گم شده</td>
-<td data-l="چیزی که فقط ما داریم" data-label="چیزی که فقط ما داریم">نداریم</td>
-<td data-l="کار بعدی" data-label="کار بعدی">یه پاراگراف مستقل اضافه شه</td>
-</tr>
-<tr>
-<td data-l="سوال کوچیک" data-label="سوال کوچیکی که ممکنه ساخته بشه">عوارض و دوره نقاهت</td>
-<td data-l="جواب مستقل داریم؟" data-label="جواب مستقل داریم؟">نه — هیچ جای سایت نیست</td>
-<td data-l="چیزی که فقط ما داریم" data-label="چیزی که فقط ما داریم">داده پیگیری چهارصد تا بیمار خودمون</td>
-<td data-l="کار بعدی" data-label="کار بعدی">یه صفحه کامل واسش ساخته شه</td>
-</tr>
-<tr>
-<td data-l="سوال کوچیک" data-label="سوال کوچیکی که ممکنه ساخته بشه">با کلینیکای ترکیه چه فرقی داره</td>
-<td data-l="جواب مستقل داریم؟" data-label="جواب مستقل داریم؟">نه — هیچ جای سایت نیست</td>
-<td data-l="چیزی که فقط ما داریم" data-label="چیزی که فقط ما داریم">نداریم</td>
-<td data-l="کار بعدی" data-label="کار بعدی">فعلا هیچی، اول باید داده جمع شه</td>
-</tr>
+<tr><th scope="row">کجا میبینیش؟</th><td><small><bdi>AI Overview</bdi></small>بالای همون صفحه نتایج معمولی</td><td><small><bdi>AI Mode</bdi></small>یه تب جدا کنار تصاویر و اخبار</td></tr>
+<tr><th scope="row">چی نشون میده؟</th><td><small><bdi>AI Overview</bdi></small>یه خلاصه کوتاه با چند تا لینک</td><td><small><bdi>AI Mode</bdi></small>یه جواب کامل با لینک های بیشتر</td></tr>
+<tr><th scope="row">سوال بعدی</th><td><small><bdi>AI Overview</bdi></small>معمولا نیاز به جستجوی مجدد داره</td><td><small><bdi>AI Mode</bdi></small>تو همون گفتگو مطرح میشه</td></tr>
+<tr><th scope="row">مناسب چه سوال هاییه؟</th><td><small><bdi>AI Overview</bdi></small>سوال هایی با جواب کوتاه</td><td><small><bdi>AI Mode</bdi></small>سوال های چند قسمتی و مقایسه ای</td></tr>
 </tbody>
 </table>
+<div class="l-prose">
+<p>لینک های زیر جواب، منابعی هستن که مدل برای نوشتن جواب ازشون استفاده کرده. به این فرایند <bdi>grounding</bdi> میگن، یعنی ارتباط دادن جواب مدل با منابع واقعی تا از خودش چیزی درنیاره.</p>
+<h3>این موضوع چه ربطی به سایت فارسی داره؟</h3>
+<p><span class="l-ev l-ev-doc">گوگل</span> فارسی جزو زبان های <bdi>AI Overview</bdi> و <bdi>AI Mode</bdi> هست، ولی تا دسامبر 2026 ایران جزو کشورهای تحت پوشش نیست. ترکیه تو فهرست کشورهای <bdi>AI Mode</bdi> هست.</p>
+<p><span class="l-ev l-ev-inf">برداشت من</span> قبل از اینکه افت کلیک سایتت رو گردن <bdi>AI Overview</bdi> بندازی، ببین کاربرت از کجا سرچ میکنه. هر چقدر سهم فارسی زبان های خارج از ایران، یا کسایی که گوگل فکر میکنه تو یه کشور دیگه هستن بیشتر باشه، موضوع برات جدی تره.</p>
 </div>
-<ol class="l-steps l-rv">
-<li>پنج تا کوئری که بیشترین پول رو درمیارن بردار، نه پرترافیک تریناشو. اینا با هم فرق دارن.</li>
-<li>واسه هرکدوم هشت تا ده تا سوال کوچیک بنویس. همون کاری که مدل موقع fan-out میکنه: قیمت، مقایسه، شرایط، محدودیت، جایگزین، عوارض، زمان بندی، تجربه واقعی.</li>
-<li>بگرد ببین تو سایت خودت جوابی هست که تنهایی و بدون خوندن بقیه صفحه معنی بده. اگه جواب لای یه پاراگراف هزار کلمه ای دفن شده، از نظر AI Overview یعنی نداری.</li>
-<li>ستون «چیزی که فقط ما داریم» رو با صداقت پر کن. عدد، تجربه میدانی، تست، مورد واقعی. اگه خالی موند، اون صفحه از نظر حرف تازه چیزی واسه عرضه نداره و شانسی واسه لینک شدن تو AI Overview نداری.</li>
-<li>سطر چهارم جدول بالا رو ببین. وقتی چیز تازه ای نداری، جواب درست «فعلا هیچی» ه، نه اینکه یه صفحه توخالی بسازی.</li>
+<div class="l-note"><p>وضعیت این ابزارها برای کاربر ایرانی رو تو مقاله <a href="/articles/geo-generative-engine-optimization">سئو برای هوش مصنوعی</a> کامل توضیح دادم.</p></div>
+</section>
+
+<section class="l-chapter" data-short="منبع ها از کجا میان؟" id="ch3">
+<div class="l-ch-head"><div class="l-ch-num">فصل 03</div><h2>گوگل منابع رو از کجا انتخاب میکنه؟</h2></div>
+<div class="l-prose">
+<p>جواب کوتاهش اینه که کسی خارج از گوگل فرمول دقیقش رو نمیدونه. ولی سه تا سند داریم که هر کدوم یه تیکه از ماجرا رو نشون میدن. فقط نباید از هیچ کدوم بیشتر از چیزی که گفته نتیجه بگیریم.</p>
+<p><span class="l-ev l-ev-court">دادگاه</span> تو رای پرونده ضدانحصار گوگل اومده که گوگل برای اتصال مدل های <bdi>Gemini</bdi> به منابع، از سیستمی به اسم <bdi>FastSearch</bdi> استفاده میکنه. این سیستم بر اساس سیگنال های <bdi>RankEmbed</bdi> ساخته شده و فهرست کوتاهی از نتایج وب رو برمیگردونه. از <bdi>Search</bdi> سریع تره، چون اسناد کمتری بازیابی میکنه، ولی کیفیت نتایجش پایین تره.</p>
+</div>
+<table class="sdt">
+<thead><tr><th scope="col">سند</th><th scope="col">چی گفته؟</th><th scope="col">چی نگفته؟</th></tr></thead>
+<tbody>
+<tr><th scope="row">رای دادگاه، بند 44</th><td class="k ok"><small>چی گفته؟</small><bdi>FastSearch</bdi> مدل های <bdi>Gemini</bdi> رو به منابع وصل میکنه</td><td class="k no"><small>چی نگفته؟</small>مستقیما نگفته منابع <bdi>AI Overview</bdi> یا <bdi>AI Mode</bdi> از همین سیستم میان</td></tr>
+<tr><th scope="row">راهنمای رسمی گوگل</th><td class="k ok"><small>چی گفته؟</small>قابلیت های هوش مصنوعی از سیستم های اصلی رتبه بندی و ایندکس <bdi>Search</bdi> استفاده میکنن</td><td class="k no"><small>چی نگفته؟</small>وزن هر صفحه تو انتخاب منابع رو مشخص نکرده</td></tr>
+<tr><th scope="row">بررسی <bdi>Ahrefs</bdi></th><td class="k ok"><small>چی گفته؟</small>بیشتر لینک های <bdi>AI Overview</bdi> خارج از ده نتیجه اول بودن</td><td class="k no"><small>چی نگفته؟</small>دلیل قطعی مشخص نیست، احتمالش رو به <bdi>query fan-out</bdi> میده</td></tr>
+</tbody>
+</table>
+<div class="l-prose">
+<p><span class="l-ev l-ev-inf">برداشت من</span> این سه مورد تناقضی با هم ندارن. همه چیز از ایندکس گوگل شروع میشه، ولی فرایند انتخاب منبع برای جواب هوش مصنوعی با رتبه بندی ده لینک آبی متفاوته. برای همین ممکنه رتبه یک باشی، ولی جزو منابع جواب نباشی.</p>
+<h3>چند درصد منابع جزو ده نتیجه اول هستن؟</h3>
+<p><span class="l-ev l-ev-expert">مطالعه</span> تو مارس 2026، <bdi>Ahrefs</bdi> حدود 4 میلیون لینک <bdi>AI Overview</bdi> رو برای 863 هزار کلمه کلیدی بررسی کرد.</p>
+</div>
+<figure class="sdm" id="sda-pos" data-s="0">
+<div class="sdm-h"><p class="sdm-t">منابع <bdi>AI Overview</bdi> تو نتایج عادی چه رتبه ای داشتن؟</p><button class="sdm-b" type="button">توقف حرکت</button></div>
+<p class="sdm-sub">روی هر قسمت بزن تا ببینی یعنی چی. عرض هر قسمت به اندازه سهمشه.</p>
+<div class="sds"><button type="button" class="on" data-k="0" aria-pressed="true" style="--q:var(--bl)"><b>37.1%</b><small>ده نتیجه اول</small></button><button type="button" data-k="1" aria-pressed="false" style="--q:var(--nu)"><b>26.2%</b><small>رتبه 11 تا 100</small></button><button type="button" data-k="2" aria-pressed="false" style="--q:var(--am)"><b>36.7%</b><small>خارج از صد نتیجه اول</small></button></div>
+<ol class="sdm-c">
+<li class="on" data-k="0"><span class="sdm-g"></span><b class="n">ده نتیجه اول: 37.1 درصد</b><p>رتبه خوب هنوز کمک میکنه، ولی بیشتر منابع جزو این گروه نیستن.</p></li>
+<li data-k="1"><span class="sdm-g"></span><b class="n">رتبه 11 تا 100: 26.2 درصد</b><p>صفحه ای که تو نتایج عادی کسی نمیبینتش، تو جواب هوش مصنوعی لینک گرفته.</p></li>
+<li data-k="2"><span class="sdm-g"></span><b class="n">خارج از صد نتیجه اول: 36.7 درصد</b><p>این صفحه ها برای سوال اصلی رتبه ای ندارن. احتمالا برای یکی از سوال های کوچیک تر انتخاب شدن.</p></li>
 </ol>
-<div class="l-doc l-rv">
-<div class="l-doc-top">
-<span class="l-tier l-t-official">گفته رسمی</span>
-<p class="l-doc-fa">اینجا خیلی حواست باشه. خود گوگل تو راهنمای بهینه سازی واسه قابلیتای مولد نوشته که اگه واسه هر حالت ممکن از سوال کاربر، از جمله واسه همین کوئریای fan-out، یه صفحه جدا بسازی و هدفتم دستکاری رتبه یا جواب مدل باشه، نقض سیاست اسپم محتوای انبوهه.</p>
-</div>
-<div class="l-doc-en" dir="ltr">
-<q>violates Google's scaled content abuse spam policy</q>
-<span class="l-doc-cite" dir="ltr">Google Search Central — Optimizing your website for generative AI features on Google Search.</span>
-</div>
-</div>
-<p class="l-rv">پس «یه صفحه کامل واسش ساخته شه» یعنی وقتی یه سوال کوچیک انقدر بزرگه که واقعا یه صفحه میخواد، نه اینکه واسه ده تا سوال کوچیک، ده تا صفحه نازک بسازی. اولی استراتژی محتواست، دومی اسپمه و گوگل صاف گفته.</p>
-<div class="l-warn l-rv">
-<h4 aria-level="3">یه چیزی که اکثرا از دستش میدن</h4>
-<p>اگه بعد از پر کردن جدول دیدی ستون «چیزی که فقط ما داریم» واسه بیشتر سطرا خالی مونده، مشکلت تکنیکال نیست. مشکل تو تولید محتواست و با هیچ ابزار سئویی حل نمیشه. باید تصمیم بگیری چی تولید کنی که کس دیگه ای نداشته باشه.</p>
+<figcaption>منبع: <bdi>Ahrefs</bdi>، مارس 2026، فقط لینک های آبی معمولی. اگه بقیه قسمت های صفحه نتایج هم حساب بشن، سهم ده تای اول میشه 37.9 درصد.</figcaption>
+</figure>
+<div class="l-prose">
+<p>همین گروه یه سال قبل، سهم ده نتیجه اول رو 76 درصد گزارش کرده بود. البته بخشی از این اختلاف میتونه به خاطر بهتر شدن روش جمع آوری داده ها باشه.</p>
 </div>
 </section>
-<div class="l-divider"><span></span></div>
-<section class="l-sec" id="s10">
-<div class="l-sec-head l-rv"><div class="l-rule"><i></i></div><h2>یه چیزو روشن کنم</h2></div>
-<p class="l-rv">هرچی بالا خوندی یه درجه اطمینان متفاوت داره و من عمدا کنار هرکدوم نشونش دادم. این تفکیکو جدی بگیر:</p>
-<ul class="l-legend l-rv">
-<li><span class="l-tier l-t-court">سند دادگاه</span><span>حرفی که زیر قسم زدن و رای قاضی. بالاترین درجه اطمینانی که تو این حوزه داریم.</span></li>
-<li><span class="l-tier l-t-official">گفته رسمی</span><span>مستندات و اعلامای خود گوگل. قابل استناده، ولی همیشه ناقصه و گاهی مبهم.</span></li>
-<li><span class="l-tier l-t-patent">پتنت</span><span>ثبت شده، ولی ثبت شدن یعنی گوگل حق مالکیت اون ایده رو گرفته، نه اینکه حتما داره ازش استفاده میکنه. بیل اسلاوسکی همیشه رو همین تاکید میکرد.</span></li>
-<li><span class="l-tier l-t-leak">فایل لو رفته</span><span>فایلای داخلی که گوگل هیچوقت تاییدشون نکرد و وزن سیگنالام توشون نیست.</span></li>
-<li><span class="l-tier l-t-study">مطالعه مستقل</span><span>کار یه گروه بیرونی با محدودیتای خودش. جامعه آماری و بازار و بازه زمانیشو همیشه چک کن.</span></li>
-</ul>
-<p class="l-rv">هرکی این پنج تا رو با هم قاطی کنه و همه رو «گوگل گفته» جا بزنه، یا داره اشتباه میکنه یا داره یه چیزی میفروشه.</p>
-<h3 class="l-rv">حرف آخر</h3>
-<p class="l-rv">تا دیروز کارت این بود که تو سرپ بین 10 تا سایت اول بری بالا. الان کارت اینه که اول FastSearch صفحه اتو برداره، بعدش یه چیزی داشته باشی که MAGIT دلیلی داشته باشه از بین بقیه تو رو لینک کنه.</p>
-<p class="l-rv">اولی هنوزم مهمه ولی دیگه کافی نیست. دومیم چیزی نیست که با ابزار درست شه. با تصمیم راجع به اینکه چی تولید کنی درست میشه، و اینو هیچکس جز خودت نمیتونه بگیره.</p>
+
+<section class="l-chapter" data-short="مدل نویسنده جواب" id="ch4">
+<div class="l-ch-head"><div class="l-ch-num">فصل 04</div><h2>کدوم مدل جواب رو مینویسه؟</h2></div>
+<div class="l-prose">
+<p><span class="l-ev l-ev-court">دادگاه</span> تو صفحه 155 همون رای، به مدلی به اسم <bdi>MAGIT</bdi> اشاره شده که <bdi>Gemini</bdi> رو برای نوشتن متن <bdi>AI Overview</bdi> تنظیم میکنه. تو صفحه بعد هم اومده که گوگل این مدل رو با داده های <bdi>Search</bdi> آموزش میده، ولی نوع و حجم این داده ها مشخص نیست.</p>
+<p><span class="l-ev l-ev-inf">برداشت من</span> پس با دو مرحله روبرو هستیم. اول باید صفحه ات جزو اسنادی باشه که برای تهیه جواب جمع آوری شدن. بعد باید توش مطلبی باشه که به درد نوشتن جواب بخوره. اگه مرحله اول رو رد نکنی، کیفیت محتوات دیده نمیشه.</p>
+</div>
 </section>
-<div class="l-divider"><span></span></div>
-<section class="l-sec" id="s11">
-<div class="l-sec-head l-rv"><div class="l-rule"><i></i></div><h2>منابع</h2></div>
-<p class="l-rv">هرچی تو این مقاله گفتم از اینا دراومده. خودت برو ببین، به حرف من اکتفا نکن.</p>
-<div class="l-srcbox l-rv">
-<div class="l-srcgrp">
-<span class="l-tier l-t-court">سند دادگاه</span>
-<ul>
-<li><h4 aria-level="3" class="l-nm">رای دادگاه، مرحله تعیین راهکار — بندهای مربوط به FastSearch و RankEmbed</h4><a dir="ltr" href="https://caselaw.findlaw.com/court/us-dis-crt-dis-col/117668348.html" rel="nofollow noopener noreferrer" target="_blank">https://caselaw.findlaw.com/court/us-dis-crt-dis-col/117668348.html</a></li>
-<li><h4 aria-level="3" class="l-nm">سند Proposed Findings of Fact وزارت دادگستری — بخش مربوط به MAGIT</h4><a dir="ltr" href="https://www.courthousenews.com/wp-content/uploads/2025/05/doj-proposed-findings-of-fact-google-search-monopoly.pdf" rel="nofollow noopener noreferrer" target="_blank">https://www.courthousenews.com/wp-content/uploads/2025/05/doj-proposed-findings-of-fact-google-search-monopoly.pdf</a></li>
-</ul>
+
+<section class="l-chapter" data-short="شکستن سوال" id="ch5">
+<div class="l-ch-head"><div class="l-ch-num">فصل 05</div><h2>منظور از <bdi>query fan-out</bdi> چیه و سوال کاربر چطور تقسیم میشه؟</h2></div>
+<div class="l-prose">
+<p><span class="l-ev l-ev-doc">گوگل</span> طبق مستندات رسمی، مدل برای جواب دادن به سوال کاربر، چند سوال مرتبط میسازه و همزمان همه رو سرچ میکنه تا به نتایج بیشتری برسه.</p>
+<p>فرض کن کاربر پرسیده «هزینه کاشت مو چقدره». مدل ممکنه این سوال ها رو ازش استخراج کنه.</p>
 </div>
-<div class="l-srcgrp">
-<span class="l-tier l-t-official">گفته رسمی گوگل</span>
-<ul>
-<li><h4 aria-level="3" class="l-nm">قابلیتای هوش مصنوعی و سایت شما — تعریف query fan-out</h4><a dir="ltr" href="https://developers.google.com/search/docs/appearance/ai-features" rel="nofollow noopener noreferrer" target="_blank">https://developers.google.com/search/docs/appearance/ai-features</a></li>
-<li><h4 aria-level="3" class="l-nm">راهنمای بهینه سازی واسه قابلیتای مولد — هشدار اسپم محتوای انبوه</h4><a dir="ltr" href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" rel="nofollow noopener noreferrer" target="_blank">https://developers.google.com/search/docs/fundamentals/ai-optimization-guide</a></li>
-<li><h4 aria-level="3" class="l-nm">اعلام گزارش جدید سرچ کنسول، سوم ژوئن 2026</h4><a dir="ltr" href="https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports" rel="nofollow noopener noreferrer" target="_blank">https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports</a></li>
-</ul>
+<figure class="sdm" id="sda-fan" data-s="0">
+<div class="sdm-h"><p class="sdm-t">یه سوال، پنج تا جستجوی پنهان</p><button class="sdm-b" type="button">توقف حرکت</button></div>
+<p class="sdm-sub">روی هر سوال بزن تا ببینی صفحه ات چی کم داره.</p>
+<div class="sdn">
+<div class="sdn-q"><small>سوال کاربر</small>هزینه کاشت مو چقدره؟</div>
+<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path data-k="0" class="on" d="M100 50C50 50 50 10 0 10"/><path data-k="1" d="M100 50C50 50 50 30 0 30"/><path data-k="2" d="M100 50C50 50 50 50 0 50"/><path data-k="3" d="M100 50C50 50 50 70 0 70"/><path data-k="4" d="M100 50C50 50 50 90 0 90"/></svg>
+<div class="sdn-r"><button type="button" class="on" data-k="0" aria-pressed="true">اختلاف قیمت روش ها چقدره؟</button><button type="button" data-k="1" aria-pressed="false">چند جلسه لازمه؟</button><button type="button" data-k="2" aria-pressed="false">عوارضش چیه؟</button><button type="button" data-k="3" aria-pressed="false">تو ترکیه چقدر درمیاد؟</button><button type="button" data-k="4" aria-pressed="false">قسطی هم میشه؟</button></div>
 </div>
-<div class="l-srcgrp">
-<span class="l-tier l-t-patent">پتنت</span>
-<ul>
-<li><h4 aria-level="3" class="l-nm" dir="ltr">Generating query variants using a trained generative model</h4><a dir="ltr" href="https://patents.google.com/patent/US11663201B2/en" rel="nofollow noopener noreferrer" target="_blank">https://patents.google.com/patent/US11663201B2/en</a></li>
-<li><h4 aria-level="3" class="l-nm" dir="ltr">Search with Stateful Chat</h4><a dir="ltr" href="https://patents.google.com/patent/US20240289407A1/en" rel="nofollow noopener noreferrer" target="_blank">https://patents.google.com/patent/US20240289407A1/en</a></li>
-<li><h4 aria-level="3" class="l-nm" dir="ltr">Thematic Search</h4><a dir="ltr" href="https://patents.google.com/patent/US12158907B1/en" rel="nofollow noopener noreferrer" target="_blank">https://patents.google.com/patent/US12158907B1/en</a></li>
-<li><h4 aria-level="3" class="l-nm" dir="ltr">Contextual estimation of link information gain</h4><a dir="ltr" href="https://patents.google.com/patent/US11354342B2/en" rel="nofollow noopener noreferrer" target="_blank">https://patents.google.com/patent/US11354342B2/en</a></li>
-</ul>
+<ol class="sdm-c">
+<li class="on two" data-k="0"><span class="sdm-g"></span><b class="n">اختلاف قیمت روش ها چقدره؟</b><p>کاربر این رو نپرسیده، ولی بدون جوابش قیمت دادن معنی نداره.</p><p class="x">یه جدول قیمت با تاریخ لازم داری.</p></li>
+<li class="two" data-k="1"><span class="sdm-g"></span><b class="n">چند جلسه لازمه؟</b><p>جوابش معمولا وسط یه متن طولانی گم میشه.</p><p class="x">یه پاراگراف جدا بنویس که به تنهایی هم معنی بده.</p></li>
+<li class="two" data-k="2"><span class="sdm-g"></span><b class="n">عوارضش چیه؟</b><p>بیشتر سایت ها از این سوال میگذرن.</p><p class="x">با کمک پزشک کلینیک و تجربه بیمارهای خودت جواب بده.</p></li>
+<li class="two" data-k="3"><span class="sdm-g"></span><b class="n">تو ترکیه چقدر درمیاد؟</b><p>اینجا رقیبت یه کلینیک تو یه کشور دیگه است.</p><p class="x">اگه اطلاعاتی نداری، فعلا ننویس.</p></li>
+<li class="two" data-k="4"><span class="sdm-g"></span><b class="n">قسطی هم میشه؟</b><p>جوابش رو فقط خودت میدونی.</p><p class="x">شرایط واقعی پرداخت رو بنویس، نه یه جمله کلی.</p></li>
+</ol>
+<figcaption>این سوال ها نمونه هستن. گوگل فهرست سوال هایی که مدل میسازه رو نشون نمیده.</figcaption>
+</figure>
+<div class="l-prose">
+<p>ممکنه صفحه ات برای سوال اصلی رتبه یک باشه، ولی به هیچ کدوم از این پنج سوال جواب نداده باشی. اون وقت یه سایت دیگه با همون یه پاراگراف لینک میگیره.</p>
+<h3>این روش تو کدوم پتنت ها اومده؟</h3>
 </div>
-<div class="l-srcgrp">
-<span class="l-tier l-t-leak">فایل لو رفته</span>
-<ul>
-<li><h4 aria-level="3" class="l-nm">ماژول QualityNsrPQData — فیلدهای contentEffort و deltaSubchunkAdjustment</h4><a dir="ltr" href="https://hexdocs.pm/google_api_content_warehouse/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityNsrPQData.html" rel="nofollow noopener noreferrer" target="_blank">https://hexdocs.pm/google_api_content_warehouse/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityNsrPQData.html</a></li>
-</ul>
+<table class="sdt c2 pt">
+<thead><tr><th scope="col">پتنت</th><th scope="col">ایده اصلیش چیه؟</th></tr></thead>
+<tbody>
+<tr><th scope="row"><bdi dir="ltr">Generating query variants using a trained generative model</bdi><small><bdi dir="ltr">US11663201B2</bdi></small></th><td>یه مدل از روی سوال اصلی چند نسخه دیگه میسازه و جواب هاشون رو با هم ترکیب میکنه.</td></tr>
+<tr><th scope="row"><bdi dir="ltr">Search with stateful chat</bdi><small><bdi dir="ltr">US20240289407A1</bdi></small></th><td>سوال های قبلیت رو به خاطر میسپاره و سوال بعدیت رو بر اساس همون گفتگو میفهمه.</td></tr>
+<tr><th scope="row"><bdi dir="ltr">Thematic search</bdi><small><bdi dir="ltr">US12158907B1</bdi></small></th><td>نتایج رو بر اساس موضوع دسته بندی میکنه و برای هر موضوع یه خلاصه میسازه.</td></tr>
+</tbody>
+</table>
+<div class="l-prose">
+<p>تو هیچ کدوم از این پتنت ها اسم <bdi>query fan-out</bdi> نیومده. شباهتشون به نحوه عملکرد <bdi>AI Mode</bdi> زیاده، ولی گوگل نگفته دقیقا همین ها رو پیاده سازی کرده.</p>
 </div>
-<div class="l-srcgrp">
-<span class="l-tier l-t-study">مطالعه مستقل و پوشش خبری</span>
-<ul>
-<li><h4 aria-level="3" class="l-nm">مطالعه Agarwal و Sen درباره اثر AI Overviews رو ترافیک ناشرها</h4><a dir="ltr" href="https://ssrn.com/abstract=6513059" rel="nofollow noopener noreferrer" target="_blank">https://ssrn.com/abstract=6513059</a></li>
-<li><h4 aria-level="3" class="l-nm">گزارش Search Engine Land درباره FastSearch</h4><a dir="ltr" href="https://searchengineland.com/google-fastsearch-464557" rel="nofollow noopener noreferrer" target="_blank">https://searchengineland.com/google-fastsearch-464557</a></li>
-<li><h4 aria-level="3" class="l-nm">پوشش رویداد Search Central Live میلان، هجدهم ژوئن 2026</h4><a dir="ltr" href="https://www.seroundtable.com/google-search-central-live-milan-41533.html" rel="nofollow noopener noreferrer" target="_blank">https://www.seroundtable.com/google-search-central-live-milan-41533.html</a></li>
-<li><h4 aria-level="3" class="l-nm">اضافه شدن فارسی به زبانای AI Mode، هجدهم فوریه 2026</h4><a dir="ltr" href="https://www.seroundtable.com/google-expands-ai-mode-to-53-new-languages-40958.html" rel="nofollow noopener noreferrer" target="_blank">https://www.seroundtable.com/google-expands-ai-mode-to-53-new-languages-40958.html</a></li>
-</ul>
-</div>
-</div>
-<p class="l-foot">تحلیل بر پایه مستندات — <a href="https://www.linkedin.com/in/shahramrahbari" rel="nofollow noopener noreferrer" target="_blank">شهرام رهبری</a></p>
 </section>
+
+<section class="l-chapter" data-short="چرا یکی لینک میگیره؟" id="ch6">
+<div class="l-ch-head"><div class="l-ch-num">فصل 06</div><h2>چرا گوگل به یه سایت لینک میده و به یکی دیگه نه؟</h2></div>
+<div class="l-prose">
+<p><span class="l-ev l-ev-doc">گوگل</span> تو راهنمای بهینه سازی برای قابلیت های هوش مصنوعی، مهم ترین عامل در بلندمدت محتواییه که دیدگاه خودت، تجربه دست اول یا نظر متخصص توش باشه. نه چیزی که همه میدونن یا خود مدل هم میتونه بنویسه.</p>
+<p><span class="l-ev l-ev-pat">پتنت</span> گوگل یه پتنت هم داره که به <bdi>Information Gain</bdi> معروف شده و حساب میکنه یه سند نسبت به چیزهایی که کاربر قبلا دیده چقدر حرف تازه داره. این پتنت درباره انتخاب منبع <bdi>AI Overview</bdi> نیست، ولی منطقش به همین بحث نزدیکه.</p>
+</div>
+<figure class="sdm" id="sda-new" data-s="0">
+<div class="sdm-h"><p class="sdm-t">پنج تا سایت، چند تا حرف متفاوت؟</p><button class="sdm-b" type="button">توقف حرکت</button></div>
+<p class="sdm-sub">روی هر سایت بزن و به ردیف آخر نگاه کن.</p>
+<div class="sdf">
+<span class="sdf-n"></span><button type="button" class="sdf-h on" data-k="0" aria-pressed="true">سایت 1</button><button type="button" class="sdf-h" data-k="1" aria-pressed="false">سایت 2</button><button type="button" class="sdf-h" data-k="2" aria-pressed="false">سایت 3</button><button type="button" class="sdf-h" data-k="3" aria-pressed="false">سایت 4</button><button type="button" class="sdf-h" data-k="4" aria-pressed="false">سایت 5</button>
+<span class="sdf-n">قیمت</span><span class="c on" data-k="0"><u class="f"></u></span><span class="c" data-k="1"><u class="r"></u></span><span class="c" data-k="2"><u class="r"></u></span><span class="c" data-k="3"><u class="r"></u></span><span class="c" data-k="4"><u class="r"></u></span>
+<span class="sdf-n">روش ها</span><span class="c on" data-k="0"><u class="f"></u></span><span class="c" data-k="1"><u class="r"></u></span><span class="c" data-k="2"><u class="r"></u></span><span class="c" data-k="3"><u class="r"></u></span><span class="c" data-k="4"><u></u></span>
+<span class="sdf-n">مراقبت</span><span class="c on" data-k="0"><u class="f"></u></span><span class="c" data-k="1"><u class="r"></u></span><span class="c" data-k="2"><u class="r"></u></span><span class="c" data-k="3"><u></u></span><span class="c" data-k="4"><u></u></span>
+<span class="sdf-n">زمان</span><span class="c on" data-k="0"><u class="f"></u></span><span class="c" data-k="1"><u class="r"></u></span><span class="c" data-k="2"><u class="r"></u></span><span class="c" data-k="3"><u class="r"></u></span><span class="c" data-k="4"><u class="r"></u></span>
+<span class="sdf-n">نتیجه بیمارها</span><span class="c on" data-k="0"><u></u></span><span class="c" data-k="1"><u></u></span><span class="c" data-k="2"><u></u></span><span class="c" data-k="3"><u></u></span><span class="c" data-k="4"><u class="w"></u></span>
+<span class="sdf-n">حرف تازه</span><span class="c t on" data-k="0">4</span><span class="c t" data-k="1">0</span><span class="c t" data-k="2">0</span><span class="c t" data-k="3">0</span><span class="c t" data-k="4">1</span>
+</div>
+<div class="sdf-l" aria-hidden="true"><span style="--q:var(--bl)">بار اول گفته شده</span><span style="--q:color-mix(in srgb,var(--nu) 42%,var(--s2))">تکراری</span><span style="--q:var(--am)">فقط همین سایت داره</span></div>
+<ol class="sdm-c">
+<li class="on two" data-k="0"><span class="sdm-g"></span><b class="n">سایت 1</b><p>قیمت، روش ها، مراقبت و زمان رو گفته.</p><p class="x">اولین سایتیه که مدل میبینه و جوابش کامله.</p></li>
+<li class="two" data-k="1"><span class="sdm-g"></span><b class="n">سایت 2</b><p>همون چهار تا حرف رو با کلمه های دیگه گفته.</p><p class="x">لینک دادن بهش چیزی به جواب اضافه نمیکنه.</p></li>
+<li class="two" data-k="2"><span class="sdm-g"></span><b class="n">سایت 3</b><p>باز هم همون چهار تا حرف، فقط طولانی تر.</p><p class="x">طولانی بودن متن دلیلی برای لینک گرفتن نیست.</p></li>
+<li class="two" data-k="3"><span class="sdm-g"></span><b class="n">سایت 4</b><p>سه تا از همون حرف ها رو زده و یکی رو جا انداخته.</p><p class="x">از سایت اول هم کامل تر نیست.</p></li>
+<li class="two" data-k="4"><span class="sdm-g"></span><b class="n">سایت 5</b><p>فقط دو تا از حرف های بقیه رو زده، ولی نتیجه پیگیری بیمارهای خودش رو هم آورده.</p><p class="x">تنها سایتیه که بدون اون جواب ناقصه.</p></li>
+</ol>
+<figcaption>این نمودار یه مثال فرضیه و منطق حرف تازه رو نشون میده، نه فرمول گوگل رو.</figcaption>
+</figure>
+<div class="l-prose">
+<p><span class="l-ev l-ev-inf">برداشت من</span> تو <bdi>AI Overview</bdi> فقط برای چند تا لینک جا هست. اگه پنج تا سایت یه حرف رو بزنن، گوگل دلیلی نداره به هر پنج تا لینک بده. بازنویسی محتوای رقیب که سال ها جواب میداد، اینجا کمترین شانس رو داره.</p>
+<h3>فایل های لو رفته چی میگن؟</h3>
+<p><span class="l-ev l-ev-leak">لو رفته</span> تو فایل های لو رفته <bdi>Content Warehouse</bdi> یه فیلد به اسم <code class="l-fld" dir="ltr">contentEffort</code> هست که با کمک یه مدل زبانی تخمین میزنه برای نوشتن مقاله چقدر زحمت کشیده شده. فیلد دیگه ای به اسم <code class="l-fld" dir="ltr">deltaSubchunkAdjustment</code> هم نشون میده امتیاز قسمت های مختلف صفحه روی کل صفحه اثر میذاره.</p>
+<p>هیچ سندی نداریم که بگه <bdi>AI Overview</bdi> از این فیلدها استفاده میکنه. وزنشون هم معلوم نیست.</p>
+</div>
+</section>
+
+<section class="l-chapter" data-short="شرط های اولیه" id="ch7">
+<div class="l-ch-head"><div class="l-ch-num">فصل 07</div><h2>اول مطمئن شو اصلا میتونی منبع بشی</h2></div>
+<div class="l-prose">
+<p>قبل از اینکه یه کلمه بنویسی، این چهار مورد رو بررسی کن. <span class="l-ev l-ev-doc">گوگل</span> اگه یکیش مشکل داشته باشه، حتی با بهترین محتوا هم تو <bdi>AI Overview</bdi> و <bdi>AI Mode</bdi> لینک نمیگیری.</p>
+</div>
+<div class="sdm cta" id="sda-ready" data-form>
+<div class="sdm-pg"><b aria-live="polite">4 مورد</b><span><i></i></span><button type="button">پاک کردن تیک ها</button></div>
+<ul class="sdm-ck">
+<li><label><input type="checkbox"><span>صفحه ایندکس شده و تو نتایج عادی گوگل پیدا میشه</span></label></li>
+<li><label><input type="checkbox"><span>تگ <code class="l-fld" dir="ltr">nosnippet</code> نداره و گوگل اجازه داره خلاصه اش رو نشون بده</span></label></li>
+<li><label><input type="checkbox"><span>متن اصلی صفحه برای ربات گوگل باز هست و جلوی خزشش گرفته نشده</span></label></li>
+<li><label><input type="checkbox"><span>تو تنظیمات سرچ کنسول، گزینه <bdi>Search</bdi> generative <bdi>AI</bdi> روی حالت <bdi>Include</bdi> هست</span></label></li>
+</ul>
+</div>
+<div class="l-prose">
+<p>گزینه آخر از 31 آگوست 2026 برای همه سایت ها فعال شده و پیش فرضش <bdi>Include</bdi> هست. ولی اگه چند نفر به سرچ کنسول دسترسی دارن، یه بار چکش کن.</p>
+</div>
+</section>
+
+<section class="l-chapter" data-short="کارهای بی فایده" id="ch8">
+<div class="l-ch-head"><div class="l-ch-num">فصل 08</div><h2>کارهایی که لازم نیست انجام بدی</h2></div>
+<table class="sdt">
+<thead><tr><th scope="col">توصیه رایج</th><th scope="col">گوگل چی میگه</th><th scope="col">به جاش چیکار کنی</th></tr></thead>
+<tbody>
+<tr><th scope="row">متن رو تیکه تیکه کن تا مدل راحت تر برداره</th><td><small>گوگل چی میگه</small>لازم نیست. گوگل چند تا موضوع رو تو یه صفحه میفهمه</td><td><small>به جاش چیکار کنی</small>هر قسمت رو طوری بنویس که خواننده راحت بفهمه</td></tr>
+<tr><th scope="row">فایل <bdi>llms.txt</bdi> بساز</th><td><small>گوگل چی میگه</small>گوگل تو <bdi>Search</bdi> ازش استفاده نمیکنه، نه فایده داره نه ضرر</td><td><small>به جاش چیکار کنی</small>وقتش رو بذار روی خود محتوا</td></tr>
+<tr><th scope="row">اسکیمای مخصوص هوش مصنوعی بذار</th><td><small>گوگل چی میگه</small>همچین اسکیمایی وجود نداره</td><td><small>به جاش چیکار کنی</small>اسکیمای معمول صفحه رو درست پیاده کن</td></tr>
+<tr><th scope="row">برای هر سوال کوچیک یه صفحه بساز</th><td><small>گوگل چی میگه</small>اگه هدف دستکاری نتایج باشه، مصداق تولید انبوه و خلاف سیاست های اسپمه</td><td><small>به جاش چیکار کنی</small>جواب ها رو تو یه صفحه خوب جمع کن</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="l-chapter" data-short="گزارش سرچ کنسول" id="ch9">
+<div class="l-ch-head"><div class="l-ch-num">فصل 09</div><h2>از سرچ کنسول چطور بفهمی دیده شدی؟</h2></div>
+<div class="l-prose">
+<p><span class="l-ev l-ev-doc">گوگل</span> گزارش <bdi>Generative AI</bdi> از 31 آگوست 2026 برای همه سایت ها فعال شده. اولش فقط ایمپرشن داشت، ولی از اول دسامبر کلیک و نرخ کلیک هم بهش اضافه شده.</p>
+</div>
+<div class="sdb"><div style="--q:var(--sd-emerald)"><p>چی رو میبینی</p><ul><li>ایمپرشن، کلیک و نرخ کلیک از <bdi>AI Overview</bdi> و <bdi>AI Mode</bdi></li><li>صفحه، کشور، دستگاه و روز</li><li>گروه سوال ها و سهم ایمپرشن که کم کم برای سایت ها فعال میشه</li></ul></div><div style="--q:var(--sd-rose)"><p>چی رو نمیبینی</p><ul><li>متن دقیق سوال هایی که کاربر پرسیده</li><li>جایگاه لینکت تو جواب</li><li>سوال های کوچیکی که خود مدل ساخته</li></ul></div></div>
+<div class="l-prose">
+<p>اول نرخ کلیک این گزارش رو با نرخ کلیک کل سایت مقایسه کن. بعد ببین کدوم صفحه ها ایمپرشن دارن ولی کلیک نمیگیرن. از همون ها شروع کن.</p>
+</div>
+</section>
+
+<section class="l-chapter" data-short="از فردا چیکار کنی؟" id="ch10">
+<div class="l-ch-head"><div class="l-ch-num">فصل 10</div><h2>از فردا چیکار کنی؟</h2></div>
+<ol class="l-steps">
+<li>پنج تا عبارتی که بیشترین درآمد رو برات دارن انتخاب کن، نه پرترافیک ترین ها رو.</li>
+<li>برای هر کدوم هشت تا ده تا سوال کوچیک بنویس. قیمت، مقایسه، شرایط، زمان، عوارض، جایگزین و تجربه واقعی.</li>
+<li>ببین تو سایتت برای هر سوال جوابی داری که بدون خوندن بقیه صفحه هم معنی بده یا نه.</li>
+<li>جلوی هر سوال بنویس چی داری که بقیه ندارن. عدد، عکس، تست یا نمونه واقعی.</li>
+<li>جایی که حرف تازه ای نداری، فعلا ننویس. اول برو سراغ جمع کردن داده.</li>
+</ol>
+<div class="l-prose">
+<p>این جدول رو برای عبارت «هزینه کاشت مو» پر کردم. کلینیک فرضیه، ولی روش کار همینه:</p>
+</div>
+<table class="sdt">
+<thead><tr><th scope="col">سوال کوچیک</th><th scope="col">جواب داریم؟</th><th scope="col">چیزی که فقط ما داریم</th><th scope="col">کار بعدی</th></tr></thead>
+<tbody>
+<tr><th scope="row">فرق قیمت روش ها</th><td><small>جواب داریم؟</small>آره، تو صفحه خدمات</td><td><small>چیزی که فقط ما داریم</small>جدول قیمت با تاریخ</td><td><small>کار بعدی</small>کاری لازم نیست</td></tr>
+<tr><th scope="row">چند جلسه لازمه</th><td><small>جواب داریم؟</small>نه، وسط یه متن بلند گم شده</td><td><small>چیزی که فقط ما داریم</small>نداریم</td><td><small>کار بعدی</small>یه پاراگراف جدا</td></tr>
+<tr><th scope="row">عوارض و دوره نقاهت</th><td><small>جواب داریم؟</small>نه</td><td><small>چیزی که فقط ما داریم</small>پیگیری بیمارهای خودمون</td><td><small>کار بعدی</small>یه صفحه کامل با نظر پزشک</td></tr>
+<tr><th scope="row">مقایسه با ترکیه</th><td><small>جواب داریم؟</small>نه</td><td><small>چیزی که فقط ما داریم</small>نداریم</td><td><small>کار بعدی</small>فعلا هیچی، اول جمع کردن داده</td></tr>
+</tbody>
+</table>
+<div class="l-prose">
+<p>اگه بیشتر خونه های ستون سوم خالی موند، مشکلت تکنیکال نیست. باید ببینی چی میتونی تولید کنی که بقیه ندارن. تو <a href="/articles/seo-content-guide">آموزش سئو محتوا</a> قدم به قدم توضیح دادم از کجا شروع کنی.</p>
+</div>
+</section>
+
+<section class="l-chapter" data-short="اعتبار هر سند" id="trust">
+<div class="l-ch-head"><div class="l-ch-num">سندها</div><h2>به هر سند چقدر میشه تکیه کرد؟</h2></div>
+<table class="sdt">
+<thead><tr><th scope="col">برچسب</th><th scope="col">چقدر محکمه</th><th scope="col">حواست به چی باشه</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span class="l-ev l-ev-court">دادگاه</span></th><td><small>چقدر محکمه</small>محکم ترین سندی که داریم</td><td><small>حواست به چی باشه</small>حرف قاضی با ادعای یکی از دو طرف پرونده فرق داره</td></tr>
+<tr><th scope="row"><span class="l-ev l-ev-doc">گوگل</span></th><td><small>چقدر محکمه</small>قابل استناد</td><td><small>حواست به چی باشه</small>کامل نیست و گاهی مبهمه</td></tr>
+<tr><th scope="row"><span class="l-ev l-ev-pat">پتنت</span></th><td><small>چقدر محکمه</small>ایده ثبت شده</td><td><small>حواست به چی باشه</small>ثبت شدن یعنی مالکیت، نه استفاده</td></tr>
+<tr><th scope="row"><span class="l-ev l-ev-leak">لو رفته</span></th><td><small>چقدر محکمه</small>اسم و توضیح فیلدها رو داریم</td><td><small>حواست به چی باشه</small>وزن و فعال بودنشون معلوم نیست</td></tr>
+<tr><th scope="row"><span class="l-ev l-ev-expert">مطالعه</span></th><td><small>چقدر محکمه</small>عدد واقعی از بیرون گوگل</td><td><small>حواست به چی باشه</small>به کشور، زبان و زمان جمع آوری داده دقت کن</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="l-chapter" data-short="حرف آخر" id="end">
+<div class="l-ch-head"><div class="l-ch-num">پایان</div><h2>حرف آخر</h2></div>
+<div class="l-prose">
+<p>تا چند وقت پیش کارت این بود که بین ده تا لینک بالاتر بری. الان یه کار دیگه هم داری. باید چیزی داشته باشی که جواب گوگل بدون اون ناقص باشه.</p>
+<p>رتبه هنوز مهمه، چون جواب هوش مصنوعی هم از ایندکس و سیستم های رتبه بندی گوگل شروع میشه. ولی قدم دوم با ابزار حل نمیشه. باید چیزی تولید کنی که فقط خودت داری.</p>
+</div>
+</section>
+<script>(function(){
+var still=matchMedia("(prefers-reduced-motion:reduce)").matches,A=[].slice;
+A.call(document.querySelectorAll("figure.sdm")).forEach(function(f){
+var B=f.querySelector(".sdm-b"),n=f.querySelectorAll(".sdm-c>li").length,all=A.call(f.querySelectorAll("[data-k]")),st=A.call(f.querySelectorAll("[data-i]")),k=0;
+function go(i){k=i;f.dataset.s=i;f.style.setProperty("--s",i);all.forEach(function(e){var on=+e.dataset.k===i;e.classList.toggle("on",on);if(e.hasAttribute("aria-pressed"))e.setAttribute("aria-pressed",on)});st.forEach(function(e){e.classList.toggle("done",+e.dataset.i<i)})}
+function play(on){f.classList.toggle("go",on);B.textContent=on?"توقف حرکت":"ادامه حرکت"}
+f.addEventListener("click",function(e){if(e.target===B)return play(!f.classList.contains("go"));var x=e.target.closest("[data-k]");if(x){play(false);go(+x.dataset.k)}});
+f.addEventListener("animationend",function(e){if(e.target.classList.contains("sdm-g"))go((k+1)%n)});
+if(still||!("IntersectionObserver" in window))return;
+f.classList.add("js","off");play(true);
+new IntersectionObserver(function(e){f.classList.toggle("off",!e[e.length-1].isIntersecting)},{threshold:.35}).observe(f)});
+A.call(document.querySelectorAll("[data-form]")).forEach(function(q){var I=A.call(q.querySelectorAll("input")),n=q.querySelector(".sdm-pg b"),K="sd-"+q.id,v=[];
+try{v=JSON.parse(localStorage.getItem(K))||[]}catch(e){}
+function up(save){var d=I.filter(function(x){return x.checked}).length;n.textContent=d===I.length?"تکمیل شد":d+" از "+I.length;q.style.setProperty("--d",d/I.length);if(save)try{localStorage.setItem(K,JSON.stringify(I.map(function(y){return y.checked?1:0})))}catch(e){}}
+I.forEach(function(x,i){x.checked=!!v[i];x.addEventListener("change",function(){up(1)})});
+q.querySelector("button").addEventListener("click",function(){I.forEach(function(x){x.checked=false});up(1)});up()});
+})()</script>
 </div>{% endraw %}
