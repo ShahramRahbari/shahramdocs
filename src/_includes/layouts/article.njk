@@ -9,6 +9,7 @@ hasToc: true
 {%- set counts = sources | evidenceCounts(site.evidence) -%}
 {%- set mins = content | readingTime -%}
 {%- set figs = content | figCount -%}
+{%- set favUrl = "https://www.google.com/preferences/favorites?q=shahramdocs.com" -%}
 <main id="main" class="tone-{{ topic.tone }}">
   <header class="relative isolate overflow-hidden border-b border-line">
     <div class="hero-deco" aria-hidden="true"></div>
@@ -48,6 +49,37 @@ hasToc: true
   <div class="container-x grid gap-10 pt-10 lg:grid-cols-[minmax(0,1fr)_17.5rem] lg:gap-12">
     <article class="article-body min-w-0" id="article">
 {{ content | safe }}
+      <section class="fav cta mt-14" aria-labelledby="h-fav" data-fav-box>
+        <style>
+          .fav{position:relative;display:grid;gap:1.4rem;align-items:center;padding:1.4rem;border-radius:1.5rem;background:var(--sd-surface);border:1px solid color-mix(in srgb,var(--sd-amber-2) 45%,var(--sd-line));box-shadow:var(--sd-shadow);transition:border-color .25s}
+          .fav:hover{border-color:var(--sd-amber-2)}
+          .fav h2{font-size:1.35rem;font-weight:900;line-height:1.7}
+          .fav p{margin-top:.35rem;font-size:1rem;line-height:2;color:var(--sd-ink-2)}
+          .fav-btn{display:flex;align-items:center;justify-content:center;gap:.6rem;min-height:3.4rem;margin-top:1.1rem;padding:.6rem 1.5rem;border-radius:1rem;font-size:1.08rem;font-weight:800;background:#fbbf24;color:#1a1405;transition:background-color .2s}
+          .fav-btn::after{content:"";position:absolute;inset:0;border-radius:1.5rem}
+          .fav:hover .fav-btn{background:#fcd34d}.fav:active .fav-btn{background:#f59e0b}
+          .fav-btn svg{width:1.3rem;height:1.3rem;flex:none}
+          .fav .fav-hint{margin-top:.6rem;font-size:.88rem;line-height:1.9}
+          .fav-row{display:flex;align-items:center;gap:.8rem;direction:ltr;padding:.9rem 1rem;border-radius:1rem;background:var(--sd-surface-2);border:1px solid var(--sd-line)}
+          .fav-row img{width:2.25rem;height:2.25rem;border-radius:50%}
+          .fav-row b{flex:1;font-size:.98rem;font-weight:700;text-align:left}
+          .fav-row i{position:relative;flex:none;width:1.6rem;height:1.6rem;border-radius:.35rem;background:var(--sd-amber);color:var(--sd-surface);box-shadow:0 0 0 0 color-mix(in srgb,var(--sd-amber) 45%,transparent)}
+          .fav-row svg{width:100%;height:100%;padding:.15rem;stroke-width:3}
+          .fav-row path{stroke-dasharray:26;stroke-dashoffset:0}
+          @media (prefers-reduced-motion:no-preference){.fav-row i{animation:fav-p 3.2s ease-out infinite}.fav-row path{animation:fav-t 3.2s ease-out infinite}}
+          @keyframes fav-t{0%,15%{stroke-dashoffset:26}35%,100%{stroke-dashoffset:0}}
+          @keyframes fav-p{0%,30%{box-shadow:0 0 0 0 color-mix(in srgb,var(--sd-amber) 45%,transparent)}60%,100%{box-shadow:0 0 0 .8rem transparent}}
+          @media (min-width:48rem){.fav{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:2rem;padding:1.8rem}.fav-btn{display:inline-flex}}
+          @media print{.fav{display:none}}
+        </style>
+        <div class="min-w-0">
+          <h2 id="h-fav">این مقاله به کارت اومد؟</h2>
+          <p>شهرام داکس رو به سایت های دلخواهت تو گوگل اضافه کن تا مقاله هام رو تو نتایج بیشتر ببینی.</p>
+          <a class="fav-btn" href="{{ favUrl }}" target="_blank" rel="noopener" data-fav>{{ icon("check") }}اضافه کردن به گوگل</a>
+          <p class="fav-hint">صفحه گوگل باز میشه، تیک کنار <bdi>shahramdocs.com</bdi> رو بزن.</p>
+        </div>
+        <div class="fav-row" aria-hidden="true"><img src="/assets/icons/icon-192.png" alt="" width="36" height="36" loading="lazy"><b>shahramdocs.com</b><i>{{ icon("check") }}</i></div>
+      </section>
       {%- if sources and sources.length %}
       <section class="refs mt-14" id="refs" aria-labelledby="h-refs">
         <div class="flex flex-wrap items-end justify-between gap-2">
@@ -96,6 +128,7 @@ hasToc: true
           </ol>
         </nav>
         <a class="btn btn-tg w-full" href="{{ site.social.telegram }}" target="_blank" rel="noopener">{{ icon("tg") }}تحلیل بعدی تو تلگرام</a>
+        <a class="btn btn-ghost w-full" href="{{ favUrl }}" target="_blank" rel="noopener" data-fav>{{ icon("check") }}اضافه کردن به گوگل</a>
       </div>
     </aside>
   </div>
@@ -139,3 +172,6 @@ hasToc: true
     </ol>
   </div>
 </div>
+<script>(function(){var K="sd-fav",b=document.querySelector("[data-fav-box]");if(!b)return;function done(){b.querySelector("h2").textContent="تیک رو زدی؟ دمت گرم";b.querySelector("p").textContent="اگه هنوز تیک کنار شهرام داکس رو نزدی، از همین جا دوباره صفحه گوگل رو باز کن.";b.querySelector(".fav-btn").lastChild.textContent="باز کردن دوباره صفحه گوگل"}
+try{if(localStorage.getItem(K))done()}catch(e){}
+document.querySelectorAll("[data-fav]").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem(K,"1")}catch(e){}setTimeout(done,600)})})})()</script>
