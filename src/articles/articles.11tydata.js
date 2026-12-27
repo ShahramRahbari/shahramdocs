@@ -18,7 +18,7 @@ export default {
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": "TechArticle", "@id": `${url}#article`, headline: data.h1, description: data.description,
+            "@type": "TechArticle", "@id": `${url}#article`, headline: data.h1, ...(data.altHeadline ? { alternativeHeadline: data.altHeadline } : {}), description: data.description,
             inLanguage: "fa-IR", mainEntityOfPage: url, url,
             datePublished: new Date(data.date).toISOString().slice(0, 10),
             dateModified: new Date(data.updated || data.date).toISOString().slice(0, 10),
